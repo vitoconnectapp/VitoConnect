@@ -1,0 +1,174 @@
+name: Android CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      provenance:
+        description: Attest the unsigned release APKs from the default branch
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  MAVEN_CENTRAL_MIRROR: https://maven-central.storage-download.googleapis.com/maven2/
+
+jobs:
+  verify:
+    name: Android verification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Select JDK 21
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-provider: basic
+
+      - name: Install Android SDK 36
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+          log-accepted-android-sdk-licenses: false
+
+      - name: Build, test and lint Android apps
+        run: |
+          bash ./gradlew --no-daemon \
+            :app:assembleDebug :app:testDebugUnitTest :app:lintDebug \
+            :receiver:assembleDebug :receiver:testDebugUnitTest :receiver:lintDebug :receiver:lintPlayRelease
+
+      - name: Report lint errors
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          for report in Path(".").glob("*/build/reports/lint-results-*.xml"):
+              for issue in ET.parse(report).getroot().findall("issue"):
+                  if issue.get("severity") in {"Fatal", "Error"}:
+                      location = issue.find("location")
+                      print(f"{location.get('file')}:{location.get('line')}: {issue.get('id')} {issue.get('message')}")
+          PY
+
+  emulator:
+    name: Android UI tests (API ${{ matrix.api }})
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 31, 36]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Select JDK 21
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-provider: basic
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+          log-accepted-android-sdk-licenses: false
+      - name: Allow emulator access to KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Test the supported roles at the selected API
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          working-directory: android
+          script: >-
+            bash ./gradlew --no-daemon --max-workers=1 :app:connectedDebugAndroidTest :receiver:connectedDebugAndroidTest
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: android-ui-api-${{ matrix.api }}
+          path: android/*/build/reports/androidTests/connected/debug/
+          if-no-files-found: ignore
+
+  unsigned-release:
+    name: Build unsigned Android releases
+    if: github.event_name == 'workflow_dispatch'
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Select JDK 21
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-provider: basic
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+          log-accepted-android-sdk-licenses: false
+      - name: Assemble release variants
+        working-directory: android
+        run: |
+          bash ./gradlew --no-daemon :app:assembleRelease :receiver:assembleRelease :receiver:bundlePlayRelease
+          mkdir "$RUNNER_TEMP/ezcall-apks"
+          cp app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/ezcall-apks/ezcall-sender-unsigned.apk"
+          cp receiver/build/outputs/apk/release/receiver-release-unsigned.apk "$RUNNER_TEMP/ezcall-apks/ezcall-receiver-unsigned.apk"
+          bash ./gradlew --no-daemon :app:assembleRelease :receiver:assembleRelease -PsenderAbi=arm64 -PreceiverAbi=arm64
+          cp app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/ezcall-apks/ezcall-sender-arm64-unsigned.apk"
+          cp receiver/build/outputs/apk/release/receiver-release-unsigned.apk "$RUNNER_TEMP/ezcall-apks/ezcall-receiver-arm64-unsigned.apk"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ezcall-android-unsigned
+          path: ${{ runner.temp }}/ezcall-apks/*.apk
+          if-no-files-found: error
+          retention-days: 1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ezcall-receiver-play-unsigned
+          path: android/receiver/build/outputs/bundle/playRelease/receiver-playRelease.aab
+          if-no-files-found: error
+          retention-days: 1
+
+  attest:
+    name: Attest unsigned release APKs
+    if: github.event_name == 'workflow_dispatch' && inputs.provenance && github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
+    needs: unsigned-release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ezcall-android-unsigned
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: '*.apk'

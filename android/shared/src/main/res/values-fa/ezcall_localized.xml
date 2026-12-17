@@ -1,0 +1,22 @@
+<resources>
+    <string name="ez_language">زبان برنامه</string>
+    <string name="ez_settings">تنظیمات</string>
+    <string name="ez_pair_phones">جفت‌سازی گوشی‌ها</string>
+    <string name="ez_cancel_pairing">لغو جفت‌سازی</string>
+    <string name="ez_test_passed">آزمایش اتصال موفق بود.</string>
+    <string name="ez_cancel">لغو</string>
+    <string name="ez_forget">حذف اتصال</string>
+    <string name="ez_close">بستن</string>
+    <string name="ez_continue">ادامه</string>
+    <string name="ez_contacts">مخاطبان</string>
+    <string name="ez_brand">ایزی‌کال</string>
+    <string name="ez_sim_default">سیم‌کارت پیش‌فرض</string>
+    <string name="ez_sim_choose">انتخاب سیم‌کارت</string>
+    <string name="ez_sim_unavailable">سیم‌کارت در دسترس نیست</string>
+    <string name="ez_sim_slot">سیم‌کارت %1$d</string>
+    <string name="ez_sim_current">سیم‌کارت · %1$s</string>
+    <string name="ez_sim_system">پیش‌فرض اندروید</string>
+    <string name="ez_sms_checking">در حال بررسی وضعیت پیامک روی گوشی فرستنده…</string>
+    <string name="ez_sms_older">پیام‌های قدیمی‌تر</string>
+    <string name="ez_sms_newer">پیام‌های جدیدتر</string>
+</resources>

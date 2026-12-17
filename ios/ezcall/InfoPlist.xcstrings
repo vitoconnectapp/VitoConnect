@@ -1,0 +1,98 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSLocalNetworkUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Sync messages and carry call audio over the local Wi-Fi network with your paired Android." } },
+        "fa": { "stringUnit": { "state": "translated", "value": "پیامک‌ها را با گوشی اندرویدی جفت‌شده همگام کنید و صدای تماس را از طریق شبکهٔ محلی وای‌فای منتقل کنید." } }
+      }
+    },
+    "NSContactsUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show matching iPhone contacts, find people for Siri calls, and let you copy shared contacts to the EasyCall group."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مخاطبان آیفون را برای شماره‌گیری و تماس با سیری پیدا کنید و در صورت تمایل، مخاطبان اشتراکی را در گروه EasyCall کپی کنید."
+          }
+        }
+      }
+    },
+    "NSBluetoothAlwaysUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect to your Android and receive the calls, SMS, and contacts you share."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "به گوشی اندرویدی وصل شوید تا تماس‌ها، پیامک‌ها و مخاطبانی را که به اشتراک می‌گذارید دریافت کنید."
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan the pairing code on your Android."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کد جفت‌سازی را از روی گوشی اندرویدی اسکن کنید."
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Talk on calls that you answer or place through your Android."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "در تماس‌هایی که از طریق گوشی اندرویدی پاسخ می‌دهید یا برقرار می‌کنید، صحبت کنید."
+          }
+        }
+      }
+    },
+    "NSSiriUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let Siri place calls through the SIM in your paired Android phone."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "به Siri اجازه دهید با سیم‌کارت گوشی اندرویدیِ جفت‌شده تماس بگیرد."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

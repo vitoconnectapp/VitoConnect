@@ -1,0 +1,21 @@
+{
+  "name": "ezcall-connect-domains",
+  "main": "domains.mjs",
+  "compatibility_date": "2026-03-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": {
+    "enabled": false
+  },
+  "ratelimits": [{"name":"PROOF_LIMIT","namespace_id":"7287","simple":{"limit":60,"period":60}}],
+  "routes": [
+    {
+      "pattern": "connect.nian.trade",
+      "custom_domain": true
+    },
+    {
+      "pattern": "connect-backup.nian.trade",
+      "custom_domain": true
+    }
+  ]
+}
