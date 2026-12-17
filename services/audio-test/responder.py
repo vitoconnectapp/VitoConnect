@@ -1,4 +1,4 @@
-"""Local-only Asterisk AudioSocket responder for attended EZcall lab calls."""
+"""Local-only Asterisk AudioSocket responder for attended VitoConnect lab calls."""
 import asyncio
 import math
 import struct

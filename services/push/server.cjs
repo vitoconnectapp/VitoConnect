@@ -374,24 +374,24 @@ function loadApnsKey() {
 }
 
 function main() {
-    const {APNS_TEAM, APNS_KEY_ID, PORT, HOST, EZCALL_PUSH_DATABASE, EZCALL_REPORT_READ_KEY_SHA256} = process.env;
+    const {APNS_TEAM, APNS_KEY_ID, PORT, HOST, VITOCONNECT_PUSH_DATABASE, VITOCONNECT_REPORT_READ_KEY_SHA256} = process.env;
     const key = loadApnsKey();
     if (!APNS_TEAM || !APNS_KEY_ID || !key) throw new Error('Missing APNs configuration');
     process.umask(0o077);
-    const database = new DatabaseSync(EZCALL_PUSH_DATABASE || 'push.sqlite');
+    const database = new DatabaseSync(VITOCONNECT_PUSH_DATABASE || 'push.sqlite');
     database.exec('PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL; PRAGMA busy_timeout = 5000;');
     const deliver = apnsSender(APNS_TEAM, APNS_KEY_ID, key);
-    const server = pushServer(database, deliver, Date.now, EZCALL_REPORT_READ_KEY_SHA256, {
+    const server = pushServer(database, deliver, Date.now, VITOCONNECT_REPORT_READ_KEY_SHA256, {
         trustProxy: integerSetting('TRUST_PROXY', defaults.trustProxy),
-        maxRoutes: integerSetting('EZCALL_MAX_ROUTES', undefined),
-        routesPerClient: integerSetting('EZCALL_ROUTES_PER_CLIENT', undefined),
+        maxRoutes: integerSetting('VITOCONNECT_MAX_ROUTES', undefined),
+        routesPerClient: integerSetting('VITOCONNECT_ROUTES_PER_CLIENT', undefined),
         apnsPerSecond: integerSetting('APNS_RATE_PER_SECOND', undefined),
         apnsBurst: integerSetting('APNS_RATE_BURST', undefined),
     });
     server.headersTimeout = 10_000;
     server.requestTimeout = 12_000;
     server.keepAliveTimeout = 5_000;
-    server.maxConnections = integerSetting('EZCALL_MAX_CONNECTIONS', 1024);
+    server.maxConnections = integerSetting('VITOCONNECT_MAX_CONNECTIONS', 1024);
     server.listen(Number(PORT || 3000), HOST || '127.0.0.1');
 
     let stopping = false;

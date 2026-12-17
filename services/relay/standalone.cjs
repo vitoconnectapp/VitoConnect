@@ -6,7 +6,7 @@ const { readFileSync } = require('node:fs')
 const { isIP } = require('node:net')
 const { WebSocketServer, WebSocket } = require('ws')
 
-function extraRelays(file='/run/ezcall/extra-turn.json') {
+function extraRelays(file='/run/vitoconnect/extra-turn.json') {
   try {
     const list=JSON.parse(readFileSync(file,'utf8'))
     if (!Array.isArray(list) || !list.every(r=>
@@ -163,7 +163,7 @@ if (require.main === module) {
   const turnKey = process.env.EZ_TURN_KEY_FILE ? readFileSync(process.env.EZ_TURN_KEY_FILE,'utf8').trim() : ''
   const {Access}=require('./guard.cjs')
   const usage=process.env.EZ_TURN_METER==='1'?require('./meter.cjs').snapshot:null
-  const access=new Access('/state/access.sqlite',readFileSync('/run/ezcall/signer.pem'),undefined,usage)
+  const access=new Access('/state/access.sqlite',readFileSync('/run/vitoconnect/signer.pem'),undefined,usage)
   setInterval(()=>access.clean(),60000).unref()
   const {overflow}=require('./overflow.cjs')
   createHub({proxy,turnKey,access,extras:extraRelays(),overflow:overflow(access)}).server.listen(8841,proxy?'0.0.0.0':'127.0.0.1')

@@ -5,6 +5,6 @@
     android:viewportHeight="256">
     <group android:translateX="32" android:translateY="32">
         <path android:fillColor="@color/launcher_background"
-            android:pathData="@string/ezcall_mark_path" />
+            android:pathData="@string/vitoconnect_mark_path" />
     </group>
 </vector>

@@ -1,11 +1,11 @@
-# ezcall security and device verification
+# vitoconnect security and device verification
 
 The Android phone owner controls the relay. Android provides the approved call, SMS and contact data. Authenticated sessions carry enabled categories to the linked receiver over Bluetooth or the internet. The iPhone keeps its local copy in app-private storage. Both apps support unlinking, which should be performed on both phones when decommissioning a pair.
 
 ```mermaid
 flowchart LR
   Data[Android phone data] -->|Owner-approved categories| Relay[Visible Android relay]
-  Relay <-->|Authenticated encrypted BLE| Phone[ezcall receiver on iPhone or Android]
+  Relay <-->|Authenticated encrypted BLE| Phone[vitoconnect receiver on iPhone or Android]
   Phone -->|Protected copy| Cache[iPhone storage]
   Phone -->|System-controlled preview| Notifications[iOS notifications]
 ```
@@ -23,15 +23,15 @@ flowchart LR
 
 ## Call control and call audio
 
-Call control uses Android's answer-calls and phone permissions under the separate **Call control** switch. Call audio needs a component that ezcall starts through the phone's own Wireless debugging connection. It runs as the shell user until Android restarts, because Android lets that user capture call audio. On phones with Android's call audio interception devices, it can also send the iPhone microphone into the call.
+Call control uses Android's answer-calls and phone permissions under the separate **Call control** switch. Call audio needs a component that vitoconnect starts through the phone's own Wireless debugging connection. It runs as the shell user until Android restarts, because Android lets that user capture call audio. On phones with Android's call audio interception devices, it can also send the iPhone microphone into the call.
 
 | Risk | Control | Check |
 | --- | --- | --- |
-| Another app uses the shell-user component | It listens only on loopback. A 32-byte token in app-private storage authenticates both sides with HMAC before audio flows. It accepts only start, stop, audio and shutdown. | Connect from another app or with a wrong token and verify that no audio flows. Check that `ps -A` lists one `ezcall_audio` |
+| Another app uses the shell-user component | It listens only on loopback. A 32-byte token in app-private storage authenticates both sides with HMAC before audio flows. It accepts only start, stop, audio and shutdown. | Connect from another app or with a wrong token and verify that no audio flows. Check that `ps -A` lists one `vitoconnect_audio` |
 | Nearby observer hears a call | Each call gets a fresh 32-byte audio key over the authenticated link. Packets use AES-256-GCM with direction-separated nonces and replay rejection. | Capture BLE traffic during a call and verify that no audio is recoverable |
 | Audio reaches the iPhone without the owner's intent | Only a call answered or placed from the iPhone moves its audio. Calls answered on Android keep their audio there. | Answer on Android while linked and verify that the iPhone shows the call ended elsewhere |
 | Caller identity appears on the iPhone lock screen | The iOS call screen shows the name and number when **Caller number** is enabled, like a normal phone call. Fallback call notifications stay generic. | Ring a locked iPhone with and without **Caller number** |
-| The component outlives the owner's wish | Restarting Android stops it. Removing ezcall under **Paired devices** in Wireless debugging prevents restarts. | Restart Android and verify that call audio reports stopped |
+| The component outlives the owner's wish | Restarting Android stops it. Removing vitoconnect under **Paired devices** in Wireless debugging prevents restarts. | Restart Android and verify that call audio reports stopped |
 
 An onlooker who captures the live pairing QR obtains the pairing credential. Treat it like a password and unpair on Android if it is exposed. Separate session keys protect earlier captured traffic from later exposure of the pairing credential. Device access, Android battery policy, iOS background limits and intentional radio interference affect availability.
 
@@ -45,7 +45,7 @@ The signaling Worker sees connection times, IP addresses, opaque room identifier
 
 ### Call wake-up server
 
-An iPhone that cannot keep its Bluetooth link alive registers a wake-up route with the push server (`services/push`). The route ID is a SHA-256 hash of a bearer derived from the pair secret with HMAC (`ezcall-voip-route-v1`), so it is stable for a pair and reveals nothing about either phone number. When a call arrives and the iPhone is not connected, the Android Sender asks the server to ring that route. The server forwards `{call, at, proof}` to Apple as a VoIP push. `call` is a random call ID, `at` is the Sender's clock in milliseconds and `proof` is an HMAC of both under the pair secret. The iPhone accepts the push only with a valid proof within its time window.
+An iPhone that cannot keep its Bluetooth link alive registers a wake-up route with the push server (`services/push`). The route ID is a SHA-256 hash of a bearer derived from the pair secret with HMAC (`vitoconnect-voip-route-v1`), so it is stable for a pair and reveals nothing about either phone number. When a call arrives and the iPhone is not connected, the Android Sender asks the server to ring that route. The server forwards `{call, at, proof}` to Apple as a VoIP push. `call` is a random call ID, `at` is the Sender's clock in milliseconds and `proof` is an HMAC of both under the pair secret. The iPhone accepts the push only with a valid proof within its time window.
 
 | Party | Learns | Does not learn |
 | --- | --- | --- |
@@ -77,6 +77,6 @@ The Android apps check the project's GitHub Releases through `api.github.com` an
 
 ### Bluetooth advertising
 
-The Sender advertises a fixed EZcall service UUID and service data. iOS needs a stable UUID to reconnect in the background, so a nearby scanner can tell that an EZcall Sender is present and can follow the phone while it advertises. Android rotates the Bluetooth address, which limits long-term tracking by address alone. The Sender includes its Bluetooth device name only while a pairing window is open, so the name does not identify the owner outside pairing. Advertisements carry no phone number, pair key or account identifier.
+The Sender advertises a fixed VitoConnect service UUID and service data. iOS needs a stable UUID to reconnect in the background, so a nearby scanner can tell that an VitoConnect Sender is present and can follow the phone while it advertises. Android rotates the Bluetooth address, which limits long-term tracking by address alone. The Sender includes its Bluetooth device name only while a pairing window is open, so the name does not identify the owner outside pairing. Advertisements carry no phone number, pair key or account identifier.
 
 Before public distribution, verify incoming SMS including multipart messages, outgoing SMS history, contact edit/deletion after sync, caller identity when permitted, hidden caller ID, consecutive calls, notification privacy, consent revocation, unpairing, and recovery from stale pair state. Run on Android 12 and a recent Android release with a physical iPhone, including protection of locked-device data and lock-screen notification behavior.

@@ -1,6 +1,6 @@
 # بررسی مسیر صوت و اتصال LineFerry Gateway
 
-**مبنای مقایسه** — فایل `LineFerry-Gateway-30.apk`، بستهٔ `com.lineferry.android` نسخهٔ ۱٫۴٫۰ با کد ساخت ۳۰، `minSdk=28` و `targetSdk=34`. مبنای EZcall شاخهٔ `audio-routing` در commit `ef81dc9` است که ارسال ۲۰ میلی‌ثانیه‌ای را برای تماس واقعی دارد. تغییرات این بررسی روی شاخهٔ محلی `lineferry-audio` انجام شد.
+**مبنای مقایسه** — فایل `LineFerry-Gateway-30.apk`، بستهٔ `com.lineferry.android` نسخهٔ ۱٫۴٫۰ با کد ساخت ۳۰، `minSdk=28` و `targetSdk=34`. مبنای VitoConnect شاخهٔ `audio-routing` در commit `ef81dc9` است که ارسال ۲۰ میلی‌ثانیه‌ای را برای تماس واقعی دارد. تغییرات این بررسی روی شاخهٔ محلی `lineferry-audio` انجام شد.
 
 SHA-256 فایل بررسی‌شده: `767ad8cef8365df4edb9a4fb49c3117d3941d4940c076a0b0f09b7788eeb859a`.
 
@@ -15,7 +15,7 @@ LineFerry
 موتور ↔ RTP محلی ↔ bridge.py ↔ UDP رمز‌شده ↔ آیفون
 کنترل آیفون ↔ WebSocket محلی یا relay ↔ bridge.py
 
-EZcall
+VitoConnect
 تماس سیم‌کارت → RelayService → مذاکرهٔ آمادگی با Receiver
 صدا ↔ مسیر دریافت/تزریق مودم ↔ helper احراز هویت‌شده روی loopback
 helper ↔ Opus و AES-GCM در Sender ↔ کانال رسانهٔ BLE ↔ Receiver
@@ -26,27 +26,27 @@ helper ↔ Opus و AES-GCM در Sender ↔ کانال رسانهٔ BLE ↔ Recei
 
 ## مقایسهٔ یافته‌ها و تصمیم
 
-| موضوع | LineFerry Gateway | مقایسه و تصمیم برای EZcall |
+| موضوع | LineFerry Gateway | مقایسه و تصمیم برای VitoConnect |
 | --- | --- | --- |
 | انتقال صدا | RTP/UDP روی IP، با مسیر مستقیم محلی و مسیر دوردست. برای شاخهٔ آیفون، bridge آدرس مقصد را پس از دریافت بستهٔ معتبر به‌روزرسانی می‌کند. | IP ظرفیت بیشتری برای جداسازی رسانه از کنترل فراهم می‌کند، با نیاز به دسترسی شبکه و مذاکره در هر دو سمت. افزودن آن به Sender به‌تنهایی مسیر قابل‌استفاده نمی‌سازد. Opus و BLE در این تغییر برای تماس فعلی استفاده می‌شوند. |
 | تأخیر صف و بازیابی گفتار | `RtpSession` صف FIFO با ظرفیت ۱۲ بسته دارد، در سرریز از ابتدای صف حذف می‌کند، در playout هنگام افزایش طول صف یک مورد دیگر حذف می‌کند و در نبود ورودی سکوت می‌نویسد. در متد بررسی‌شده مرتب‌سازی صف با sequence دیده نشد. | Sender از قبل صف پنج‌جایگاهی، سکوت و fade در تزریق دارد. از LineFerry اصل حذف صدای عقب‌افتاده را گرفتیم و معیار را به سن هر فریم تغییر دادیم. کپی اندازهٔ صف RTP با cadence و بافرهای BLE مطابقت ندارد. |
 | پاک‌سازی مسیر تماس | `RtpSession.stop` خاموش‌کردن مسیر HAL را پیش از انتظار برای workerها آغاز می‌کند. `CallOrchestrator` برای پروفایل‌های لازم با فاصلهٔ ۱۰۰ ms آماده‌شدن دوبارهٔ HAL را می‌سنجد و timeout پروفایل دارد. | توقف `AudioTrack` و `AudioRecord` در Sender قبل از انتظار برای workerها انجام می‌شود. آزادسازی منابع در `finally` است. در قطع IPC، socket زودتر بسته می‌شود تا نوشتن روی اتصال بسته بتواند برگردد. زمان آمادگی دوبارهٔ HAL باید روی دستگاه سنجیده شود. |
-| تنوع دستگاه و مسیر صوتی | `DeviceProfile` برای برخی مسیرها نرخ، تأخیر، gain و ترتیب شروع ضبط و پخش را تعیین می‌کند. `CallStream.openRecord` حالت redirect، downlink و voice call را دارد. مسیرهای root PCM نیز وجود دارند. | EZcall از مسیرهای استخراج و تزریق Android، دو حالت Normal و Redirect، و آزمایش هدایت‌شده استفاده می‌کند. افزودن مسیر سخت‌افزاری تازه به نمونهٔ واقعی همان مدل و ROM نیاز دارد. نام پروفایل و اعلان مجوز شاهد سازگاری دوطرفه نیست. [AOSP AudioManager](https://android.googlesource.com/platform/frameworks/base/%2B/c03ab432b762d16b20fd5f9366ebb9207be76820/media/java/android/media/AudioManager.java) |
+| تنوع دستگاه و مسیر صوتی | `DeviceProfile` برای برخی مسیرها نرخ، تأخیر، gain و ترتیب شروع ضبط و پخش را تعیین می‌کند. `CallStream.openRecord` حالت redirect، downlink و voice call را دارد. مسیرهای root PCM نیز وجود دارند. | VitoConnect از مسیرهای استخراج و تزریق Android، دو حالت Normal و Redirect، و آزمایش هدایت‌شده استفاده می‌کند. افزودن مسیر سخت‌افزاری تازه به نمونهٔ واقعی همان مدل و ROM نیاز دارد. نام پروفایل و اعلان مجوز شاهد سازگاری دوطرفه نیست. [AOSP AudioManager](https://android.googlesource.com/platform/frameworks/base/%2B/c03ab432b762d16b20fd5f9366ebb9207be76820/media/java/android/media/AudioManager.java) |
 | وضعیت، شماره‌گیری و DTMF | `GsmCallService` یک `InCallService` است، callback از شیء Telecom `Call` می‌گیرد و DTMF را در مسیر مربوط از `Call.playDtmfTone` به تماس می‌دهد. شاخهٔ RTP رویداد telephone-event را هم پردازش می‌کند. | داشتن شیء تماس، وضعیت برقراری تماس و DTMF شبکه را دقیق‌تر در دسترس می‌گذارد. برای Sender فعلی، افزودن نقش شماره‌گیر سیستم یک تغییر محصول است. کنترل فعلی و DTMF صوتی حفظ شد. [Android InCallService](https://developer.android.com/reference/android/telecom/InCallService) · [RFC 4733](https://www.rfc-editor.org/rfc/rfc4733.html) |
-| بازیابی اتصال | `GatewayService` تغییر شبکه، IP و از دست رفتن ثبت SIP را رصد می‌کند. در callback بررسی‌شده در تماس جاری از reconnect خودکار صرف‌نظر می‌کند. bridge نیز کنترل شبکه و رسانه را جدا نگه می‌دارد. | وضعیت شبکه و آمادگی رسانه باید دو وضعیت مستقل بمانند. Sender اکنون آمادگی Receiver و مسیر تلفنی را جدا می‌سنجد و تغییر شبکه را از BLE کنترل می‌کند. بازیابی ثبت SIP به همان مسیر IP وابسته است. [قرارداد EZcall](protocol-v1.md) |
+| بازیابی اتصال | `GatewayService` تغییر شبکه، IP و از دست رفتن ثبت SIP را رصد می‌کند. در callback بررسی‌شده در تماس جاری از reconnect خودکار صرف‌نظر می‌کند. bridge نیز کنترل شبکه و رسانه را جدا نگه می‌دارد. | وضعیت شبکه و آمادگی رسانه باید دو وضعیت مستقل بمانند. Sender اکنون آمادگی Receiver و مسیر تلفنی را جدا می‌سنجد و تغییر شبکه را از BLE کنترل می‌کند. بازیابی ثبت SIP به همان مسیر IP وابسته است. [قرارداد VitoConnect](protocol-v1.md) |
 | عیب‌یابی | `RtpSession.timeoutLoop` شمار بسته، افت، trim، underrun، سطح سیگنال و مسیر ضبط را گزارش می‌کند. | Sender از قبل شکاف توالی و زمان صف BLE را ثبت می‌کند. اکنون انقضا قبل از helper، انقضای PCM در helper، سرریز صف PCM و underrun گزارش‌شده توسط `AudioTrack` نیز قابل تفکیک‌اند. |
 
 ## تغییرات اجراشده در Sender
 
-۱. **پیش از decode و ارسال IPC.** زمان دریافت بستهٔ میکروفون از ساعت monotonic Sender گرفته می‌شود. ورودی که در صف decode یا تا نوبت نوشتن IPC به ۱۰۰ ms رسیده، حذف می‌شود. شمار حذف در گزارش پایان جریان BLE ثبت می‌شود. عدد ۱۰۰ ms از زمان صف زندهٔ موجود EZcall می‌آید. [CallAudio.kt](../android/app/src/main/java/app/ezcall/android/CallAudio.kt)
+۱. **پیش از decode و ارسال IPC.** زمان دریافت بستهٔ میکروفون از ساعت monotonic Sender گرفته می‌شود. ورودی که در صف decode یا تا نوبت نوشتن IPC به ۱۰۰ ms رسیده، حذف می‌شود. شمار حذف در گزارش پایان جریان BLE ثبت می‌شود. عدد ۱۰۰ ms از زمان صف زندهٔ موجود VitoConnect می‌آید. [CallAudio.kt](../android/app/src/main/java/app/vitoconnect/android/CallAudio.kt)
 
-۲. **پیش از تزریق در helper.** PCM هنگام دریافت timestamp محلی می‌گیرد. فریم‌های با سن ۱۰۰ ms یا بیشتر پیش از قضاوت دربارهٔ ذخیرهٔ سه‌فریمی حذف می‌شوند. در نتیجه یک فریم مانده نمی‌تواند به‌تنهایی شروع تزریق را جلو بیندازد. رفتار پرکردن شکاف با سکوت و fade از همان مسیر موجود استفاده می‌کند. سن در این دو مرحله جداگانه اندازه‌گیری می‌شود. جمع این اعداد سقف تأخیر تماس، زمان تحویل BLE، جریان TCP یا بافر HAL را تعیین نمی‌کند. [AudioBridge.kt](../android/app/src/main/java/app/ezcall/android/AudioBridge.kt) · [CallAudioServer.kt](../android/app/src/main/java/app/ezcall/android/CallAudioServer.kt)
+۲. **پیش از تزریق در helper.** PCM هنگام دریافت timestamp محلی می‌گیرد. فریم‌های با سن ۱۰۰ ms یا بیشتر پیش از قضاوت دربارهٔ ذخیرهٔ سه‌فریمی حذف می‌شوند. در نتیجه یک فریم مانده نمی‌تواند به‌تنهایی شروع تزریق را جلو بیندازد. رفتار پرکردن شکاف با سکوت و fade از همان مسیر موجود استفاده می‌کند. سن در این دو مرحله جداگانه اندازه‌گیری می‌شود. جمع این اعداد سقف تأخیر تماس، زمان تحویل BLE، جریان TCP یا بافر HAL را تعیین نمی‌کند. [AudioBridge.kt](../android/app/src/main/java/app/vitoconnect/android/AudioBridge.kt) · [CallAudioServer.kt](../android/app/src/main/java/app/vitoconnect/android/CallAudioServer.kt)
 
-۳. **پایان تماس و مشاهده‌پذیری.** بعد از توقف مسیر و پیش از انتظار برای workerها، هر دو stream سخت‌افزاری متوقف می‌شوند. `AudioTrack` می‌تواند هنگام توقف یا pause یک write در حال اجرا را کوتاه برگرداند و worker از قبل وضعیت جریان را دوباره بررسی می‌کند. گزارش helper برای جداکردن سرریز، انقضا و underrun فقط شمارنده‌ها را ثبت می‌کند. [CallAudioServer.kt](../android/app/src/main/java/app/ezcall/android/CallAudioServer.kt) · [Android AudioTrack](https://developer.android.com/reference/android/media/AudioTrack)
+۳. **پایان تماس و مشاهده‌پذیری.** بعد از توقف مسیر و پیش از انتظار برای workerها، هر دو stream سخت‌افزاری متوقف می‌شوند. `AudioTrack` می‌تواند هنگام توقف یا pause یک write در حال اجرا را کوتاه برگرداند و worker از قبل وضعیت جریان را دوباره بررسی می‌کند. گزارش helper برای جداکردن سرریز، انقضا و underrun فقط شمارنده‌ها را ثبت می‌کند. [CallAudioServer.kt](../android/app/src/main/java/app/vitoconnect/android/CallAudioServer.kt) · [Android AudioTrack](https://developer.android.com/reference/android/media/AudioTrack)
 
 ## بررسی ساخت و آزمون تماس
 
-- `:app:testDebugUnitTest` و `:app:assembleDebug` موفق بودند. ۸۴ تست پاس شد و امضای APK آزمایشی Sender با `apksigner` بررسی شد. تست جدید مرز ۱۰۰ ms، ترتیب نمونه‌های تازه و خارج‌کردن فریم منقضی از ذخیرهٔ شروع را بررسی می‌کند. [CallAudioTest.kt](../android/app/src/test/java/app/ezcall/android/CallAudioTest.kt)
+- `:app:testDebugUnitTest` و `:app:assembleDebug` موفق بودند. ۸۴ تست پاس شد و امضای APK آزمایشی Sender با `apksigner` بررسی شد. تست جدید مرز ۱۰۰ ms، ترتیب نمونه‌های تازه و خارج‌کردن فریم منقضی از ذخیرهٔ شروع را بررسی می‌کند. [CallAudioTest.kt](../android/app/src/test/java/app/vitoconnect/android/CallAudioTest.kt)
 - برای سنجش اثر روی مودم، همان Sender و Receiver را روی دو build مقایسه کنید. ورودی و خروجی سیم‌کارت را در Normal و Redirect بررسی کنید، سپس تماس پشت‌سرهم، رفت‌وبرگشت به صدای Sender و یک قطع کوتاه BLE را تکرار کنید. معیارها زمان تا شنیدن نخستین صدا در هر جهت، برگشت صدای گوشی، نشنیدن گفتار کهنه بعد از وصل‌شدن و شمار انقضا و underrun هستند. این تماس‌های سخت‌افزاری در این بررسی اجرا نشده‌اند.
 - اگر انتقال IP در دستور کار قرار بگیرد، آزمایش کوچک آن به Sender و یک Receiver با مذاکره روی کانال امن فعلی، UDP احراز هویت‌شده روی LAN، و مسیر برگشت به BLE نیاز دارد. سنجش LAN مسیر مقایسهٔ مستقیم ظرفیت و تأخیر است. TURN و push پروژهٔ جداگانه‌ای برای دسترسی دوردست هستند.
 

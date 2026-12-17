@@ -107,7 +107,7 @@ export default {
         return fail(429)
       if (!await verifyTicket(req.headers.get('X-EZ-Ticket'),req.headers.get('Authorization'))) return fail(401)
     } else return fail(404)
-    return env.HUB.get(env.HUB.idFromName('ezcall-v1')).fetch(req)
+    return env.HUB.get(env.HUB.idFromName('vitoconnect-v1')).fetch(req)
   }
 }
 

@@ -135,21 +135,21 @@ jobs:
         working-directory: android
         run: |
           bash ./gradlew --no-daemon :app:assembleRelease :receiver:assembleRelease :receiver:bundlePlayRelease
-          mkdir "$RUNNER_TEMP/ezcall-apks"
-          cp app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/ezcall-apks/ezcall-sender-unsigned.apk"
-          cp receiver/build/outputs/apk/release/receiver-release-unsigned.apk "$RUNNER_TEMP/ezcall-apks/ezcall-receiver-unsigned.apk"
+          mkdir "$RUNNER_TEMP/vitoconnect-apks"
+          cp app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/vitoconnect-apks/vitoconnect-sender-unsigned.apk"
+          cp receiver/build/outputs/apk/release/receiver-release-unsigned.apk "$RUNNER_TEMP/vitoconnect-apks/vitoconnect-receiver-unsigned.apk"
           bash ./gradlew --no-daemon :app:assembleRelease :receiver:assembleRelease -PsenderAbi=arm64 -PreceiverAbi=arm64
-          cp app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/ezcall-apks/ezcall-sender-arm64-unsigned.apk"
-          cp receiver/build/outputs/apk/release/receiver-release-unsigned.apk "$RUNNER_TEMP/ezcall-apks/ezcall-receiver-arm64-unsigned.apk"
+          cp app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/vitoconnect-apks/vitoconnect-sender-arm64-unsigned.apk"
+          cp receiver/build/outputs/apk/release/receiver-release-unsigned.apk "$RUNNER_TEMP/vitoconnect-apks/vitoconnect-receiver-arm64-unsigned.apk"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ezcall-android-unsigned
-          path: ${{ runner.temp }}/ezcall-apks/*.apk
+          name: vitoconnect-android-unsigned
+          path: ${{ runner.temp }}/vitoconnect-apks/*.apk
           if-no-files-found: error
           retention-days: 1
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ezcall-receiver-play-unsigned
+          name: vitoconnect-receiver-play-unsigned
           path: android/receiver/build/outputs/bundle/playRelease/receiver-playRelease.aab
           if-no-files-found: error
           retention-days: 1
@@ -168,7 +168,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: ezcall-android-unsigned
+          name: vitoconnect-android-unsigned
       - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: '*.apk'

@@ -5,10 +5,10 @@ const WebSocket = require('ws')
 const local = !process.argv[2] || process.argv[2].startsWith('--')
 let endpoint = process.argv[2], hub, access
 const forceRelay=process.argv.includes('--relay')
-const secret = local && !forceRelay ? randomBytes(32) : Buffer.from(process.env.EZCALL_TEST_KEY || '', 'hex')
+const secret = local && !forceRelay ? randomBytes(32) : Buffer.from(process.env.VITOCONNECT_TEST_KEY || '', 'hex')
 assert.equal(secret.length,32)
 const mac = label => createHmac('sha256',secret).update(label).digest()
-const room = mac('ezcall/v1/room').toString('hex')
+const room = mac('vitoconnect/v1/room').toString('hex')
 if (process.argv.includes('--room')) {
   assert.ok(forceRelay)
   process.stdout.write(room)
@@ -59,7 +59,7 @@ async function exchange(role,sdp) {
 }
 function run(role) {
   return new Promise((resolve,reject)=>{
-    const url = !local && role === 'r' && process.env.EZCALL_TEST_RECEIVER || endpoint
+    const url = !local && role === 'r' && process.env.VITOCONNECT_TEST_RECEIVER || endpoint
     const auth='EZ '+role+' '+room
     let ticket
     if (local) {
@@ -67,7 +67,7 @@ function run(role) {
       ticket=prefix+'.'+require('node:crypto').sign(null,Buffer.from(prefix+'\n'+auth),access.signer).toString('base64url')
     } else {
       assert.equal(new URL(url).protocol,'wss:')
-      ticket=process.env['EZCALL_TEST_TICKET_'+role.toUpperCase()]
+      ticket=process.env['VITOCONNECT_TEST_TICKET_'+role.toUpperCase()]
       assert.ok(ticket,'Supply fresh sender and receiver tickets for this test room')
     }
     const headers={Authorization:auth,'X-EZ-Ticket':ticket}
@@ -77,7 +77,7 @@ function run(role) {
     let id
     function send(sdp) {
       const iv=randomBytes(12)
-      const box=createCipheriv('aes-256-gcm',mac('ezcall/v1/sdp/'+id+'/'+role),iv)
+      const box=createCipheriv('aes-256-gcm',mac('vitoconnect/v1/sdp/'+id+'/'+role),iv)
       ws.send(Buffer.concat([iv,box.update(sdp),box.final(),box.getAuthTag()]).toString('base64'))
     }
     ws.on('unexpected-response',(_,r)=>reject(Error('HTTP '+r.statusCode)))
@@ -90,10 +90,10 @@ function run(role) {
         if (forceRelay) {
           if (!hello.username || !hello.credential) throw Error('TURN grant unavailable')
           configs[role]={username:hello.username,credential:hello.credential,
-            urls:(process.env.EZCALL_TEST_TURN || 'turn.cloudflare.com').split(',').flatMap(host=>[
+            urls:(process.env.VITOCONNECT_TEST_TURN || 'turn.cloudflare.com').split(',').flatMap(host=>[
               'turn:'+host+':3478?transport=udp','turn:'+host+':3478?transport=tcp',
               'turns:'+host+':5349?transport=tcp','turns:'+host+':443?transport=tcp'])
-              .filter(url=>!process.env.EZCALL_TURN_MODE || url.includes(process.env.EZCALL_TURN_MODE))}
+              .filter(url=>!process.env.VITOCONNECT_TURN_MODE || url.includes(process.env.VITOCONNECT_TURN_MODE))}
         }
         id=hello.id
         assert.equal(id.length,randomUUID().length)
@@ -102,7 +102,7 @@ function run(role) {
       }
       const other = role==='s'?'r':'s'
       const bytes=Buffer.from(message.toString(),'base64')
-      const box=createDecipheriv('aes-256-gcm',mac('ezcall/v1/sdp/'+id+'/'+other),bytes.subarray(0,12))
+      const box=createDecipheriv('aes-256-gcm',mac('vitoconnect/v1/sdp/'+id+'/'+other),bytes.subarray(0,12))
       box.setAuthTag(bytes.subarray(-16))
       const response=await exchange(role,Buffer.concat([box.update(bytes.subarray(12,-16)),box.final()]).toString())
       if (role==='r') send(response)

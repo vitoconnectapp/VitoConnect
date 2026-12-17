@@ -1,7 +1,7 @@
 // Each hostname is an alias of one existing room namespace. Only the two public proof endpoints can reach the fixed issuer.
 const origins = new Map([
-  ['connect.nian.trade', 'ezcall-connect.ehsatnb.workers.dev'],
-  ['connect-backup.nian.trade', 'ezcall-connect-backup.e1gszq85ysqhuo635nweegodhk-wo.workers.dev']
+  ['connect.nian.trade', 'vitoconnect-connect.ehsatnb.workers.dev'],
+  ['connect-backup.nian.trade', 'vitoconnect-connect-backup.e1gszq85ysqhuo635nweegodhk-wo.workers.dev']
 ])
 
 export async function forward(request, upstream = fetch, limiter) {

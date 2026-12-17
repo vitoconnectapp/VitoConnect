@@ -1,5 +1,5 @@
 # app_process invokes this entry point outside Android component discovery.
--keep class app.ezcall.android.CallAudioServer {
+-keep class app.vitoconnect.android.CallAudioServer {
     public static void main(java.lang.String[]);
 }
 
@@ -13,10 +13,10 @@
 -dontwarn java.awt.Window
 
 # Preserve the JNI bindings, ADB pairing protocol and reflective TLS provider lookup.
--keep class app.ezcall.android.NativeCallOpus** { *; }
+-keep class app.vitoconnect.android.NativeCallOpus** { *; }
 -keep class io.github.muntashirakon.adb.** { *; }
 -keep class org.conscrypt.** { *; }
--keep class app.ezcall.android.IShizukuAudioLauncher** { *; }
+-keep class app.vitoconnect.android.IShizukuAudioLauncher** { *; }
 
 # Native WebRTC resolves callback classes and methods by their original names.
 -keep class org.webrtc.** { *; }

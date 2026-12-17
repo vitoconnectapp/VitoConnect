@@ -1,4 +1,4 @@
-# EZcall push service
+# VitoConnect push service
 
 ## Local compatibility dashboard
 
@@ -8,7 +8,7 @@ From this directory run `./report-summary.ps1 -OutputPath ./compatibility.html` 
 
 ## Deployment
 
-The service speaks plain HTTP and listens on `HOST` (default `127.0.0.1`) and `PORT` (default `3000`). Always run it behind a reverse proxy that terminates TLS for `ezcall-push.chbkn.dev`, such as Caddy, nginx or a managed load balancer. Do not expose the Node.js port directly: clients send pair-derived bearer tokens and APNs device tokens, and those must only travel over HTTPS. Set `HOST=0.0.0.0` only when the proxy runs on another host of a private network, and firewall the port to that proxy.
+The service speaks plain HTTP and listens on `HOST` (default `127.0.0.1`) and `PORT` (default `3000`). Always run it behind a reverse proxy that terminates TLS for `vitoconnect-push.chbkn.dev`, such as Caddy, nginx or a managed load balancer. Do not expose the Node.js port directly: clients send pair-derived bearer tokens and APNs device tokens, and those must only travel over HTTPS. Set `HOST=0.0.0.0` only when the proxy runs on another host of a private network, and firewall the port to that proxy.
 
 Per-client limits key on the client address, grouped by IPv4 address or IPv6 /64. The proxy must append the client address to `X-Forwarded-For`. When `TRUST_PROXY` is unset, the server trusts one `X-Forwarded-For` hop only from a proxy on the same host (a loopback peer) and otherwise uses the connecting address. When the proxy runs on another host, set `TRUST_PROXY` to the number of proxies you operate in front of the service (normally `1`); the server then uses the right-most `X-Forwarded-For` hop that a trusted proxy did not append. Set `TRUST_PROXY=0` to ignore the header. Without a correctly configured proxy header, every client shares one rate budget.
 
@@ -19,12 +19,12 @@ Per-client limits key on the client address, grouped by IPv4 address or IPv6 /64
 | `APNS_KEY_BASE64` | — | Base64 of the `.p8` file, used when `APNS_KEY_FILE` is unset. The server removes it from `process.env` after reading. |
 | `HOST`, `PORT` | `127.0.0.1`, `3000` | Listening address. |
 | `TRUST_PROXY` | one hop from loopback | Number of trusted reverse proxies that append `X-Forwarded-For`. |
-| `EZCALL_PUSH_DATABASE` | `push.sqlite` | SQLite file on a persistent volume. The server enables WAL mode. |
-| `EZCALL_REPORT_READ_KEY_SHA256` | — | Enables technical reports. See below. |
-| `EZCALL_MAX_ROUTES` | `10000` | Route table size. |
-| `EZCALL_ROUTES_PER_CLIENT` | `64` | Never-reached routes one client network may hold. |
+| `VITOCONNECT_PUSH_DATABASE` | `push.sqlite` | SQLite file on a persistent volume. The server enables WAL mode. |
+| `VITOCONNECT_REPORT_READ_KEY_SHA256` | — | Enables technical reports. See below. |
+| `VITOCONNECT_MAX_ROUTES` | `10000` | Route table size. |
+| `VITOCONNECT_ROUTES_PER_CLIENT` | `64` | Never-reached routes one client network may hold. |
 | `APNS_RATE_PER_SECOND`, `APNS_RATE_BURST` | `50`, `200` | Global outbound APNs request budget. |
-| `EZCALL_MAX_CONNECTIONS` | `1024` | Concurrent HTTP connections. |
+| `VITOCONNECT_MAX_CONNECTIONS` | `1024` | Concurrent HTTP connections. |
 
 The server stops cleanly on `SIGTERM` and `SIGINT`: it stops accepting connections, finishes open requests, then closes the APNs connections and the database. `GET /health` returns 200 only while the database answers.
 
@@ -37,11 +37,11 @@ The server stops cleanly on `SIGTERM` and `SIGINT`: it stops accepting connectio
 
 ## Connection reports
 
-Deploy `server.cjs`, `limits.cjs` and `reports.cjs` together in the existing Node.js push service. Keep `EZCALL_PUSH_DATABASE` pointed at the existing SQLite file on the persistent volume. The server creates the report table on startup. Generate a random 32-byte read token, format it as lowercase hex, and set `EZCALL_REPORT_READ_KEY_SHA256` to the lowercase SHA-256 hash of that 64-character string. Keep the token in the operator’s secret store. Report routes return HTTP 503 until the hash is configured.
+Deploy `server.cjs`, `limits.cjs` and `reports.cjs` together in the existing Node.js push service. Keep `VITOCONNECT_PUSH_DATABASE` pointed at the existing SQLite file on the persistent volume. The server creates the report table on startup. Generate a random 32-byte read token, format it as lowercase hex, and set `VITOCONNECT_REPORT_READ_KEY_SHA256` to the lowercase SHA-256 hash of that 64-character string. Keep the token in the operator’s secret store. Report routes return HTTP 503 until the hash is configured.
 
 **Sender → Connection → Send connection report** sends a schema 1 report after acknowledgment. Sender collects recent diagnostic observations from up to two connected Receivers that advertise support. The Receiver apps answer over the authenticated Bluetooth link. Reconnect any offline receivers before uploading if their observations are needed. The server also accepts standalone schema 2 connection tests from older versions and schema 3 iPhone support reports from **Settings → Support → Send Bug Report**. The server validates the diagnostic fields, caps report size at 16 KB, applies network token buckets (bursts of 6 per minute and 50 per day) and caps accepted reports at 60 per minute globally, keeps the newest 5,000 reports and removes reports after 30 days. The report rows contain no client IP or installation ID.
 
-Each installation can upload one successful report per rolling 24 hours. Local checks, calls and push routes are independent. Send a random UUIDv4 as `X-Ezcall-Report-ID`. The app stores it locally and the server keeps a keyed digest in a separate SQLite quota table. Older clients without the header share a fallback quota by network, role and model. The server returns 429 with `X-Ezcall-Limit: report-day` and `Retry-After` in seconds until the next upload. Failed writes and invalid bodies do not consume the daily upload. Network abuse limits still count attempts. IDs are resettable and do not authenticate a person. Keep both ID and authorization headers out of proxy logs.
+Each installation can upload one successful report per rolling 24 hours. Local checks, calls and push routes are independent. Send a random UUIDv4 as `X-VitoConnect-Report-ID`. The app stores it locally and the server keeps a keyed digest in a separate SQLite quota table. Older clients without the header share a fallback quota by network, role and model. The server returns 429 with `X-VitoConnect-Limit: report-day` and `Retry-After` in seconds until the next upload. Failed writes and invalid bodies do not consume the daily upload. Network abuse limits still count attempts. IDs are resettable and do not authenticate a person. Keep both ID and authorization headers out of proxy logs.
 
 On a private container network, verify that the TLS proxy overwrites or appends the client hop before setting `TRUST_PROXY`. Configure `HOST=0.0.0.0` if the private ingress cannot reach loopback. Keep the original persistent database and its WAL files together. Confirm health and access controls before switching traffic.
 

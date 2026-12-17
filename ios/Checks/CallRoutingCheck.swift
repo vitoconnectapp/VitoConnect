@@ -2,7 +2,7 @@ import Foundation
 
 // Check call-routing source on hosts without CallKit.
 func read(_ file: String) throws -> String {
-    try String(contentsOfFile: "ios/ezcall/\(file).swift", encoding: .utf8)
+    try String(contentsOfFile: "ios/vitoconnect/\(file).swift", encoding: .utf8)
         .replacingOccurrences(of: "\r\n", with: "\n")
 }
 
@@ -31,7 +31,7 @@ let wifiPreparation = method(relay, "private func prepareLanAudio(")
 expect(wifiPreparation, "pendingHangUp?.id != id")
 expect(wifiPreparation, "audioCallID != id")
 expectOrder(wifiPreparation, "guard ringing || acceptsCallAudio(id)", "let path = LanAudio(")
-let app = try read("EzcallApp")
+let app = try read("VitoConnectApp")
 let phoneTools = try read("PhoneToolsView")
 let view = try read("InCallView")
 expect(app, "IncomingSMSReply(relay: relay)")
@@ -257,7 +257,7 @@ expect(composeMessage, "RelayController.shared.siriDestination = .message")
 precondition(!composeMessage.contains("relay.sendSMS"))
 let sendSiriSMS = method(siri, "struct SendAndroidSMSIntent: AppIntent", at: "")
 expectOrder(sendSiriSMS, "guard !relay.sendingSMS", "relay.sendSMS(to: number")
-expectOrder(sendSiriSMS, "guard let (sent, detail) = result", "EasyCall couldn’t start sending this SMS")
+expectOrder(sendSiriSMS, "guard let (sent, detail) = result", "VitoConnect couldn’t start sending this SMS")
 let openSiri = method(app, "func openSiriDestinationIfReady()")
 expectOrder(openSiri, "UIApplication.shared.isProtectedDataAvailable", "relay.siriDestination = nil")
 expectOrder(openSiri, "case .call:", "choosingCallRecipient = true")
@@ -351,7 +351,7 @@ expectOrder(connectionTest, "relay.start()", "relay.testConnection()")
 expectOrder(connectionTest, "relay.testConnection()", "relay.testResult")
 precondition(!connectionTest.contains("connectedSiriRelay"))
 expect(app, "ContactImportReview(relay: relay, target: .sender)")
-expect(app, "ContactImportReview(relay: relay, target: .easyCall)")
+expect(app, "ContactImportReview(relay: relay, target: .vitoConnect)")
 let contactImport = try read("ContactViews")
 expectOrder(contactImport, "requestAccess(for: .contacts)", "fetchPhoneContacts(excludingManagedCopies: true)")
 expectOrder(contactImport, "guard !started, !contacts.isEmpty, canImport", "relay.importDeviceContacts(contacts)")
@@ -394,9 +394,9 @@ expectOrder(phoneControl, "let enabled = requestedValue ?? !current", "usePhoneT
 expectOrder(phoneControl, "usePhoneTool(command)", "waitForSenderControl(enabled) { tool.switchValue(in: liveStatusState) }")
 expectOrder(method(relay, "func waitForSenderControl("), "while status == .connected, value() != enabled",
             "guard value() == enabled")
-let phoneIntents = try String(contentsOfFile: "ios/ezcallWidgets/SetEasyCallHotspotIntent.swift", encoding: .utf8)
+let phoneIntents = try String(contentsOfFile: "ios/vitoconnectWidgets/SetVitoConnectHotspotIntent.swift", encoding: .utf8)
     .replacingOccurrences(of: "\r\n", with: "\n")
-let hotspotControl = method(phoneIntents, "struct SetEasyCallHotspotIntent: SetValueIntent, LiveActivityIntent", at: "")
+let hotspotControl = method(phoneIntents, "struct SetVitoConnectHotspotIntent: SetValueIntent, LiveActivityIntent", at: "")
 let controlCenterSwitch = method(phoneIntents, "struct SetPhoneToolIntent: SetValueIntent, LiveActivityIntent", at: "")
 for control in [hotspotControl, controlCenterSwitch] {
     expect(control, "static let openAppWhenRun = false")
@@ -404,7 +404,7 @@ for control in [hotspotControl, controlCenterSwitch] {
     expect(control, "IntentAuthenticationPolicy = .requiresLocalDeviceAuthentication")
 }
 expect(hotspotControl, "RelayController.shared.setPhoneToolFromControl(.hotspot, enabled: value)")
-let widgetConnection = try String(contentsOfFile: "ios/ezcallWidgets/WidgetConnection.swift", encoding: .utf8)
+let widgetConnection = try String(contentsOfFile: "ios/vitoconnectWidgets/WidgetConnection.swift", encoding: .utf8)
     .replacingOccurrences(of: "\r\n", with: "\n")
 let publishWidgetSnapshot = method(widgetConnection, "static func publish(_ newSnapshot: Snapshot)")
 expect(publishWidgetSnapshot, "oldValue = tool == .wifi ? previousStatus?.wifiEnabled : previous?.phoneValue(tool.rawValue")
@@ -414,7 +414,7 @@ let prepareControl = method(relay, "private func prepareSenderControl(")
 expectOrder(prepareControl, "let pairingID = widgetPairingID", "tryConnect()")
 expectOrder(prepareControl, "handshake == .authenticated", "guard widgetPairingID == pairingID")
 expectOrder(prepareControl, "guard widgetPairingID == pairingID", "try Task.checkCancellation()")
-let widgets = try String(contentsOfFile: "ios/ezcallWidgets/EzcallWidgets.swift", encoding: .utf8)
+let widgets = try String(contentsOfFile: "ios/vitoconnectWidgets/VitoConnectWidgets.swift", encoding: .utf8)
     .replacingOccurrences(of: "\r\n", with: "\n")
 precondition(!widgets.contains("QuickPhoneToolsWidget") && !phoneIntents.contains("SetWidgetPhoneToolIntent"))
 let statusIndicators = method(widgets, "private func statusIndicators(")
@@ -507,16 +507,16 @@ func plist(_ file: String) throws -> [String: Any] {
     return try PropertyListSerialization.propertyList(from: data, format: nil) as! [String: Any]
 }
 
-let appInfo = try plist("ezcall/Info.plist")
+let appInfo = try plist("vitoconnect/Info.plist")
 let scenes = appInfo["UIApplicationSceneManifest"] as! [String: Any]
 let configs = scenes["UISceneConfigurations"] as! [String: [[String: String]]]
 let carPlayScene = configs["CPTemplateApplicationSceneSessionRoleApplication"]?.first
 precondition(carPlayScene?["UISceneClassName"] == "CPTemplateApplicationScene")
 precondition(carPlayScene?["UISceneDelegateClassName"] == "$(PRODUCT_MODULE_NAME).CarPlaySceneDelegate")
 let carPlayGrant = "com.apple.developer.carplay-communication"
-var carPlayEntitlements = try plist("EzcallCarPlay.entitlements")
+var carPlayEntitlements = try plist("VitoConnectCarPlay.entitlements")
 precondition(carPlayEntitlements.removeValue(forKey: carPlayGrant) as? Bool == true)
-let releaseEntitlements = try plist("EzcallDefaultCalling.entitlements")
+let releaseEntitlements = try plist("VitoConnectDefaultCalling.entitlements")
 precondition(NSDictionary(dictionary: carPlayEntitlements).isEqual(to: releaseEntitlements))
 
 print("Call routing checks passed.")

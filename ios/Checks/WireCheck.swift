@@ -476,7 +476,7 @@ struct WireCheck {
         precondition(deleteJSON?["type"] as? String == "sms_delete")
         precondition((deleteJSON?["items"] as? [[String: Any]])?.first?["row"] as? Int == 9)
 
-        let suite = "ezcall.sms-tone-check.\(UUID().uuidString)"
+        let suite = "vitoconnect.sms-tone-check.\(UUID().uuidString)"
         guard let preferences = UserDefaults(suiteName: suite) else { throw CheckFailure.invalidFixture }
         defer { preferences.removePersistentDomain(forName: suite) }
         try check(SMSAlertTone.selected(in: preferences).fileName == nil, "Existing installs use the system sound")
@@ -626,7 +626,7 @@ struct WireCheck {
         let fullReady = try JSONEncoder().encode(RelayWire.readyCapabilities)
         try check(RelayWire.readyCapabilities["call_end_ack"] == "1" && compactReady.count < fullReady.count / 2,
                   "An existing authenticated connection can send a short ready message")
-        #if EZCALL_LIBOPUS
+        #if VITOCONNECT_LIBOPUS
         let expectedLibOpus: String? = "1"
         #else
         let expectedLibOpus: String? = nil

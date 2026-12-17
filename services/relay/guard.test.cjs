@@ -6,14 +6,14 @@ const {validatePlay,validateAndroid,hash}=require('./identity.cjs')
 const {AsnSerializer,OctetString}=require('@peculiar/asn1-schema')
 const {AttestationApplicationId,AttestationPackageInfo}=require('@peculiar/asn1-android')
 test('Android hardware proof checks binary APK package, signer, boot state and nonce',()=>{
-  const pkg='app.ezcall.android'
+  const pkg='app.vitoconnect.android'
   const apk=new AttestationApplicationId({packageInfos:[new AttestationPackageInfo({packageName:new TextEncoder().encode(pkg).buffer,version:79})],
     signatureDigests:[Uint8Array.from(Buffer.from('e8b230b36850cb4933e36ef878cb21b0c7684b90657b39cc9e79a213b3c37a8e','hex')).buffer]})
   const desc={attestationSecurityLevel:1,keymasterSecurityLevel:1,attestationChallenge:new OctetString(Buffer.from('nonce')),
     teeEnforced:{origin:0,rootOfTrust:{verifiedBootState:0,deviceLocked:true}},
     softwareEnforced:{attestationApplicationId:new OctetString(AsnSerializer.serialize(apk))}}
   validateAndroid(desc,pkg,'nonce')
-  assert.throws(()=>validateAndroid(desc,'app.ezcall.receiver','nonce'))
+  assert.throws(()=>validateAndroid(desc,'app.vitoconnect.receiver','nonce'))
   assert.throws(()=>validateAndroid(desc,pkg,'wrong'))
   desc.teeEnforced.rootOfTrust.deviceLocked=false
   assert.throws(()=>validateAndroid(desc,pkg,'nonce'))
@@ -43,7 +43,7 @@ test('challenge and signed socket ticket each work once and only for the chosen 
 test('unverified installation, incorrect role and stale nonce get no ticket',async t=>{
   const g=fixture(t,true)
   const {nonce}=g.challenge(id,ip)
-  await assert.rejects(g.issue({id,nonce,auth,platform:'android',pkg:'app.ezcall.android'},ip))
+  await assert.rejects(g.issue({id,nonce,auth,platform:'android',pkg:'app.vitoconnect.android'},ip))
   const f=fixture(t)
   await assert.rejects(f.issue({id,nonce:f.challenge(id,ip).nonce,auth:'EZ r '+room},ip))
   const expired=f.challenge(id,ip).nonce
@@ -61,7 +61,7 @@ for(const platform of ['android','ios'])test(platform+' receiver signs a fresh c
   g.run('INSERT INTO devices VALUES(?,?,?)',hash(id).toString('hex'),JSON.stringify(record),Math.floor(Date.now()/1000)+300)
   function request(auth,counter){
     const {nonce}=g.challenge(id,ip)
-    const payload=Buffer.from('ezcall/v2\n'+nonce+'\n'+id+'\n'+auth)
+    const payload=Buffer.from('vitoconnect/v2\n'+nonce+'\n'+id+'\n'+auth)
     let signature
     if(apple){
       const data=Buffer.concat([hash('SB858X98F2.app.xcall.relay'),Buffer.from([0,0,0,0,counter])])
@@ -70,7 +70,7 @@ for(const platform of ['android','ios'])test(platform+' receiver signs a fresh c
       signature=Buffer.concat([Buffer.from([0xa2,0x69]),Buffer.from('signature'),Buffer.from([0x58,sig.length]),sig,
         Buffer.from([0x71]),Buffer.from('authenticatorData'),Buffer.from([0x58,data.length]),data])
     }else signature=sign('sha256',payload,privateKey)
-    return g.issue({id,nonce,auth,platform,signature:signature.toString('base64'),publicKey:record.key,pkg:'app.ezcall.receiver'},ip)
+    return g.issue({id,nonce,auth,platform,signature:signature.toString('base64'),publicKey:record.key,pkg:'app.vitoconnect.receiver'},ip)
   }
   const receive='EZ r '+room
   const {ticket}=await request(receive,1)
@@ -158,7 +158,7 @@ test('metered overflow is opt-in, checks measured usage and limits each device',
   assert.equal(await issue('a','b','id'),null)
 })
 test('Play Integrity requires freshness, app and device verdict and request binding',()=>{
-  const pkg='app.ezcall.android',payload=Buffer.from('test')
+  const pkg='app.vitoconnect.android',payload=Buffer.from('test')
   const result={requestDetails:{requestPackageName:pkg,requestHash:hash(payload).toString('base64url'),timestampMillis:10000},
     appIntegrity:{appRecognitionVerdict:'PLAY_RECOGNIZED',packageName:pkg,certificateSha256Digest:[Buffer.from('e8b230b36850cb4933e36ef878cb21b0c7684b90657b39cc9e79a213b3c37a8e','hex').toString('base64url')]},
     deviceIntegrity:{deviceRecognitionVerdict:['MEETS_DEVICE_INTEGRITY']}}
@@ -168,7 +168,7 @@ test('Play Integrity requires freshness, app and device verdict and request bind
   const play=Buffer.from('5ed6f3a28b3858647296e1f7cedc4c4e1f15070c8ffb22fb8b98834b58da3ab3','hex').toString('base64url')
   result.appIntegrity.certificateSha256Digest=[play]
   assert.throws(()=>validatePlay(result,pkg,payload,10000))
-  const receiver='app.ezcall.receiver'
+  const receiver='app.vitoconnect.receiver'
   result.appIntegrity.packageName=result.requestDetails.requestPackageName=receiver
   validatePlay(result,receiver,payload,10000)
   result.appIntegrity.certificateSha256Digest.push(randomBytes(32).toString('base64url'))

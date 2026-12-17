@@ -11,7 +11,7 @@ const bytes=v=>Buffer.from(v instanceof ArrayBuffer?v:v.buffer,v.byteOffset||0,v
 const androidRoots=new Set(['CE:DB:1C:B6:DC:89:6A:E5:EC:79:73:48:BC:E9:28:67:53:C2:B3:8E:E7:1C:E0:FB:E3:4A:9A:12:48:80:0D:FC',
   '6D:9D:B4:CE:6C:5C:0B:29:31:66:D0:89:86:E0:57:74:A8:77:6C:EB:52:5D:9E:43:29:52:0D:E1:2B:A4:BC:C0'])
 const release='e8b230b36850cb4933e36ef878cb21b0c7684b90657b39cc9e79a213b3c37a8e'
-const packages={'app.ezcall.android':'s','app.ezcall.receiver':'r'}
+const packages={'app.vitoconnect.android':'s','app.vitoconnect.receiver':'r'}
 // Play re-signs Receiver bundles. These SHA-256 pins come from its active
 // deployment and hybrid signing certificates, never the upload certificate.
 const receiverPlay=new Set([
@@ -22,7 +22,7 @@ const receiverPlay=new Set([
 function allowedSigners(pkg,digests){
   if (!Object.hasOwn(packages,pkg) || !digests.length) return false
   if (digests.length===1 && digests[0]===release) return true
-  return pkg==='app.ezcall.receiver' && digests.every(d=>receiverPlay.has(d))
+  return pkg==='app.vitoconnect.receiver' && digests.every(d=>receiverPlay.has(d))
 }
 const apple={teamIdentifier:'SB858X98F2',bundleIdentifier:'app.xcall.relay',allowDevelopmentEnvironment:false}
 let crl,refreshing
@@ -73,13 +73,13 @@ async function checkSerials(serials){
   const revoked=await revocations()
   ok(!serials.some(s=>Object.hasOwn(revoked,s)))
 }
-const googleKey='/run/ezcall/google.pem'
+const googleKey='/run/vitoconnect/google.pem'
 let oauth
 const b64=obj=>Buffer.from(JSON.stringify(obj)).toString('base64url')
 async function googleToken(){
   if(oauth && oauth.exp>Date.now())return oauth.value
   const iat=Math.floor(Date.now()/1000), aud='https://oauth2.googleapis.com/token'
-  const jwt=b64({alg:'RS256',typ:'JWT'})+'.'+b64({iss:'ezcall-verifier@ezcall-integrity.iam.gserviceaccount.com',
+  const jwt=b64({alg:'RS256',typ:'JWT'})+'.'+b64({iss:'vitoconnect-verifier@vitoconnect-integrity.iam.gserviceaccount.com',
     scope:'https://www.googleapis.com/auth/playintegrity',aud,iat,exp:iat+3600})
   const assertion=jwt+'.'+sign('sha256',Buffer.from(jwt),readFileSync(googleKey)).toString('base64url')
   const response=await fetch(aud,{method:'POST',body:new URLSearchParams({grant_type:'urn:ietf:params:oauth:grant-type:jwt-bearer',assertion}),

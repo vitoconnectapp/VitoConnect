@@ -110,7 +110,7 @@ test('stores both observations of a connection attempt and bounded audio and dis
     const token = randomBytes(32).toString('hex');
     const client = await fixture(t, () => assert.fail('Unexpected call delivery'), undefined, undefined, token);
     const send = async report => (await client.request('/v1/reports', {
-        method: 'POST', headers: {'Content-Type': 'application/json', 'X-Ezcall-Report-ID': randomUUID()}, body: JSON.stringify(report),
+        method: 'POST', headers: {'Content-Type': 'application/json', 'X-VitoConnect-Report-ID': randomUUID()}, body: JSON.stringify(report),
     })).status;
     const attemptId = randomUUID();
     const initiator = {schema: 2, test: {role: 'sender', model: 'Sender', os: '17', firmware: 'test-build', app_build: '66'},
@@ -174,7 +174,7 @@ test('wireless reports separate live permissions, previous snapshots and in-call
     const token = hex();
     const client = await fixture(t, () => assert.fail('Unexpected call delivery'), undefined, undefined, token);
     const send = async report => (await client.request('/v1/reports', {
-        method: 'POST', headers: {'Content-Type': 'application/json', 'X-Ezcall-Report-ID': randomUUID()},
+        method: 'POST', headers: {'Content-Type': 'application/json', 'X-VitoConnect-Report-ID': randomUUID()},
         body: JSON.stringify(report),
     })).status;
     const component = {identity: 'shell', bridge: 56, call_audio_interception: true, telephony_tx: false};
@@ -214,7 +214,7 @@ test('one Sender upload links Pong delivery and directional audio evidence to bo
     const audio = randomUUID();
     const receiverOnly = randomUUID();
     const send = async report => (await client.request('/v1/reports', {
-        method: 'POST', headers: {'Content-Type': 'application/json', 'X-Ezcall-Report-ID': randomUUID()}, body: JSON.stringify(report),
+        method: 'POST', headers: {'Content-Type': 'application/json', 'X-VitoConnect-Report-ID': randomUUID()}, body: JSON.stringify(report),
     })).status;
     const attempt = {attempt_id: ping, observation: 'initiator', stage: 'round_trip', elapsed_ms: 6000,
         error: 'timeout', milestones: ['round_trip'], timeline: [{step: 'ping_sent', elapsed_ms: 0}]};
@@ -249,7 +249,7 @@ test('iPhone bug reports contain only bounded technical events and read back by 
     const token = randomBytes(32).toString('hex');
     const client = await fixture(t, () => assert.fail('Unexpected call delivery'), undefined, undefined, token);
     const send = async report => (await client.request('/v1/reports', {
-        method: 'POST', headers: {'Content-Type': 'application/json', 'X-Ezcall-Report-ID': randomUUID()}, body: JSON.stringify(report),
+        method: 'POST', headers: {'Content-Type': 'application/json', 'X-VitoConnect-Report-ID': randomUUID()}, body: JSON.stringify(report),
     })).status;
     const read = query => client.request(`/v1/reports?${query}`, {headers: {Authorization: `Bearer ${token}`}});
     const drop = {code: 'ble_disconnected', at_ms: client.now, status: 6, during_call: true, system_reconnecting: true};
@@ -612,7 +612,7 @@ test('report cooldown follows an installation across networks, counts only accep
     const report = {schema: 1, profile: {device: {model: 'Test Phone', sdk: 36}}, journal: {}, recent_events: []};
     const send = (id, address = '192.0.2.1', body = report) => client.request('/v1/reports', {
         method: 'POST', headers: {'Content-Type': 'application/json', 'X-Forwarded-For': address,
-            ...(id ? {'X-Ezcall-Report-ID': id} : {})}, body: JSON.stringify(body)});
+            ...(id ? {'X-VitoConnect-Report-ID': id} : {})}, body: JSON.stringify(body)});
     const id = randomUUID();
     assert.equal((await send('invalid')).status, 400);
     assert.equal((await send(id, undefined, {})).status, 400);
@@ -626,7 +626,7 @@ test('report cooldown follows an installation across networks, counts only accep
     const last = await send(id, '192.0.2.2');
     assert.equal(last.status, 429);
     assert.equal(last.headers.get('retry-after'), '1');
-    assert.equal(last.headers.get('x-ezcall-limit'), 'report-day');
+    assert.equal(last.headers.get('x-vitoconnect-limit'), 'report-day');
     client.advance(1);
     assert.equal((await send(id)).status, 204);
     assert.equal(db.prepare('SELECT count(*) AS n FROM report_quota WHERE digest=?').get(id).n, 0);
@@ -639,7 +639,7 @@ test('report quota survives handler restart and a failed database write does not
     const id = randomUUID();
     const body = JSON.stringify({schema: 1, profile: {device: {model: 'Test Phone', sdk: 36}},
         journal: {}, recent_events: []});
-    const options = {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Ezcall-Report-ID': id}, body};
+    const options = {method: 'POST', headers: {'Content-Type': 'application/json', 'X-VitoConnect-Report-ID': id}, body};
     db.exec("CREATE TRIGGER broken BEFORE INSERT ON connection_reports BEGIN SELECT RAISE(FAIL, 'test'); END");
     assert.ok((await client.request('/v1/reports', options)).status >= 500);
     db.exec('DROP TRIGGER broken');

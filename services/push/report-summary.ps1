@@ -6,10 +6,10 @@ $target = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPat
 if ([IO.Path]::GetExtension($target) -ne '.html' -or [IO.File]::Exists($target)) { throw 'Choose a new .html file.' }
 function Read-ReportPages {
     $bytes = [Security.Cryptography.ProtectedData]::Unprotect(
-        [IO.File]::ReadAllBytes("$HOME\.codex\secrets\ezcall\connection-report-read.dpapi"), $null, 'CurrentUser')
+        [IO.File]::ReadAllBytes("$HOME\.codex\secrets\vitoconnect\connection-report-read.dpapi"), $null, 'CurrentUser')
     try {
         $headers = @{ Authorization = 'Bearer ' + [Convert]::ToHexString($bytes).ToLowerInvariant() }
-        $base = 'https://ezcall-push.chbkn.dev/v1/reports'
+        $base = 'https://vitoconnect-push.chbkn.dev/v1/reports'
         $url = $base
         $before = [long]::MaxValue
         do {

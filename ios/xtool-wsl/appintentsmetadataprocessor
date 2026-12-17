@@ -32,7 +32,7 @@ def normalize(records):
 
 def main(args):
     sweetpad = Path.home() / '.local/opt/sweetpad-cli-0.1.36/sweetpad'
-    with TemporaryDirectory(prefix='ezcall-appintents-') as tmp:
+    with TemporaryDirectory(prefix='vitoconnect-appintents-') as tmp:
         directory = Path(tmp)
         for index, flag in enumerate(args[:-1]):
             if flag not in ('--swift-const-vals-list', '-scl'):

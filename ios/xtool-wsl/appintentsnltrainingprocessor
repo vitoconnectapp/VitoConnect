@@ -40,7 +40,7 @@ def main(args):
 
     base = f'Payload/{product.name}/'
     files = {}
-    with ZipFile(os.environ['EZCALL_XCODE_REFERENCE']) as reference:
+    with ZipFile(os.environ['VITOCONNECT_XCODE_REFERENCE']) as reference:
         expected = json.loads(reference.read(base + 'Metadata.appintents/extract.actionsdata'))
         for key in ('autoShortcuts', 'autoShortcutProviderMangledName', 'negativePhrases', 'entities', 'enums', 'queries'):
             if actual.get(key) != expected.get(key):
@@ -104,4 +104,4 @@ if __name__ == '__main__':
     try:
         sys.exit(main(sys.argv[1:]))
     except (OSError, KeyError, ValueError) as error:
-        sys.exit(f'App Shortcuts training: {error}. Provide a matching Xcode IPA in EZCALL_XCODE_REFERENCE.')
+        sys.exit(f'App Shortcuts training: {error}. Provide a matching Xcode IPA in VITOCONNECT_XCODE_REFERENCE.')

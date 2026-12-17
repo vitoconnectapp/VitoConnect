@@ -1,10 +1,10 @@
-# ezcall Bluetooth protocol v1
+# vitoconnect Bluetooth protocol v1
 
-Android advertises a connectable BLE GATT service. The receiving phone (iPhone or Android) is the central and enables TX indications before writing to RX. These UUIDs are public and the same on every Sender. They contain no personal data, but the fixed service UUID, which iOS needs for background reconnection, lets a nearby scanner recognize an advertising EZcall Sender. The Sender includes its device name in advertisements only while a pairing window is open. See [Bluetooth advertising](security.md#bluetooth-advertising).
+Android advertises a connectable BLE GATT service. The receiving phone (iPhone or Android) is the central and enables TX indications before writing to RX. These UUIDs are public and the same on every Sender. They contain no personal data, but the fixed service UUID, which iOS needs for background reconnection, lets a nearby scanner recognize an advertising VitoConnect Sender. The Sender includes its device name in advertisements only while a pairing window is open. See [Bluetooth advertising](security.md#bluetooth-advertising).
 
 | Attribute | UUID | Operation |
 | --- | --- | --- |
-| ezcall | `1C79EA10-64D7-4F93-94EE-881ACB0D5E74` | Discover |
+| vitoconnect | `1C79EA10-64D7-4F93-94EE-881ACB0D5E74` | Discover |
 | RX | `1C79EA11-64D7-4F93-94EE-881ACB0D5E74` | Write with response |
 | TX | `1C79EA12-64D7-4F93-94EE-881ACB0D5E74` | Indicate with standard CCCD |
 | Audio RX | `1C79EA13-64D7-4F93-94EE-881ACB0D5E74` | Write without response |
@@ -103,11 +103,11 @@ If Android advertises `resume_call: true` in capabilities, the receiver can reta
 
 With `persistent_call: "1"` in authenticated Receiver `ready` and `persistent_call: true` in Sender capabilities, recovery of an eligible real call can outlast the short reconnect timer while the same live SIM call is still owned by that receiver. A managed held call can confirm recovery without opening audio. An expired queued hangup is discarded.
 
-With `ring_presented: true` in Sender capabilities, the Receiver can acknowledge presentation of an incoming call after receiving its authenticated ringing state. The Sender can silence its system ringtone if the owner enabled the setting, the acknowledgment matches the single current non-emergency ring, and EZcall holds the Phone role. A Push wake alone does not authorize silence.
+With `ring_presented: true` in Sender capabilities, the Receiver can acknowledge presentation of an incoming call after receiving its authenticated ringing state. The Sender can silence its system ringtone if the owner enabled the setting, the acknowledgment matches the single current non-emergency ring, and VitoConnect holds the Phone role. A Push wake alone does not authorize silence.
 
 ### Managed call controls
 
-The Receiver advertises `call_controls: "1"` in the authenticated `ready` command. The Sender advertises `call_controls: true` when sharing and call control are enabled and EZcall holds Android’s optional Phone role. `take_call: true` also requires the Sender’s two-way audio bridge. The Sender may send managed state to a capable Receiver while call control is disabled so that the Receiver can still show shared call alerts.
+The Receiver advertises `call_controls: "1"` in the authenticated `ready` command. The Sender advertises `call_controls: true` when sharing and call control are enabled and VitoConnect holds Android’s optional Phone role. `take_call: true` also requires the Sender’s two-way audio bridge. The Sender may send managed state to a capable Receiver while call control is disabled so that the Receiver can still show shared call alerts.
 
 Managed `call` events carry `managed: true`, the existing per-call `id`, a state that can also be `held`, `owner` (`sender`, `receiver` for the authenticated recipient, or `other`), and booleans `hold`, `take`, and `incoming`. The optional integer `sim` identifies the Sender subscription when known. A capable Receiver tracks calls by ID. The Sender projects one call at a time for older Receivers. Ownership decides who may control a connected call and receive bridged audio. Each Receiver identity must come from the authenticated link. Raw Receiver identities stay on the Sender.
 
@@ -160,7 +160,7 @@ The receiver may also send its last `contactsVersion`. Android returns a contact
 
 For an interrupted SMS send, query the original UUID after reconnecting. The sender keeps recent outcomes for the life of its relay service and can still return the final result of a pending send. A status request never submits an SMS. If the sender returns `unknown`, show that confirmation is unavailable and have the user check the sender before manually retrying.
 
-An optional `sim_routes` object in `sender_status` reports `lines` with `id`, `label`, and `calls`, optional system defaults `call_default` and `sms_default`, and optional `configured` for the owner's EasyCall default. `call_selection_required: true` means the Receiver must send an explicit callable line because the Sender has multiple selectable lines and no default. An absent field leaves older Sender selection behavior in place. Omit `sim` to use the Sender's configured line or Android default. The Receiver can also offer a local preference to choose a line before each call. A requested SIM that is inactive or cannot perform the action is rejected so the operation cannot switch to another line.
+An optional `sim_routes` object in `sender_status` reports `lines` with `id`, `label`, and `calls`, optional system defaults `call_default` and `sms_default`, and optional `configured` for the owner's VitoConnect default. `call_selection_required: true` means the Receiver must send an explicit callable line because the Sender has multiple selectable lines and no default. An absent field leaves older Sender selection behavior in place. Omit `sim` to use the Sender's configured line or Android default. The Receiver can also offer a local preference to choose a line before each call. A requested SIM that is inactive or cannot perform the action is rejected so the operation cannot switch to another line.
 
 ### Session capability and ready flags
 

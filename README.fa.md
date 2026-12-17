@@ -98,20 +98,20 @@ JDK ۲۱ و Android SDK ۳۶ را نصب کنید و این فرمان را در
 
 </div>
 
-[website]: https://ehsatn.github.io/EZcall/
-[guide]: https://ehsatn.github.io/EZcall/guide.html#pairing
-[audio]: https://ehsatn.github.io/EZcall/guide.html#audio
-[sms]: https://ehsatn.github.io/EZcall/guide.html#sms
-[internet]: https://ehsatn.github.io/EZcall/guide.html#internet
-[faq]: https://ehsatn.github.io/EZcall/FAQ.html
-[background]: https://ehsatn.github.io/EZcall/FAQ.html#background
-[server]: https://ehsatn.github.io/EZcall/FAQ.html#server-use
-[support]: https://ehsatn.github.io/EZcall/#support
-[download-sender]: https://github.com/ehsatn/EZcall/releases/download/android-0.1.81-0.1.58/ezcall-sender-0.1.81-release.apk
-[download-receiver]: https://github.com/ehsatn/EZcall/releases/download/android-0.1.81-0.1.58/ezcall-receiver-0.1.58-release.apk
-[releases]: https://github.com/ehsatn/EZcall/releases
+[website]: https://vitoconnectapp.github.io/VitoConnect/
+[guide]: https://vitoconnectapp.github.io/VitoConnect/guide.html#pairing
+[audio]: https://vitoconnectapp.github.io/VitoConnect/guide.html#audio
+[sms]: https://vitoconnectapp.github.io/VitoConnect/guide.html#sms
+[internet]: https://vitoconnectapp.github.io/VitoConnect/guide.html#internet
+[faq]: https://vitoconnectapp.github.io/VitoConnect/FAQ.html
+[background]: https://vitoconnectapp.github.io/VitoConnect/FAQ.html#background
+[server]: https://vitoconnectapp.github.io/VitoConnect/FAQ.html#server-use
+[support]: https://vitoconnectapp.github.io/VitoConnect/#support
+[download-sender]: https://github.com/vitoconnectapp/VitoConnect/releases/download/android-0.1.81-0.1.58/vitoconnect-sender-0.1.81-release.apk
+[download-receiver]: https://github.com/vitoconnectapp/VitoConnect/releases/download/android-0.1.81-0.1.58/vitoconnect-receiver-0.1.58-release.apk
+[releases]: https://github.com/vitoconnectapp/VitoConnect/releases
 [app-store]: https://apps.apple.com/app/id6839342016
-[telegram]: https://t.me/ezcallapp
+[telegram]: https://t.me/vitoconnectapp
 [youtube]: https://www.youtube.com/@EhsanTheMagician
-[instagram]: https://www.instagram.com/ezcall.app/
-[issues]: https://github.com/ehsatn/EZcall/issues
+[instagram]: https://www.instagram.com/vitoconnect.app/
+[issues]: https://github.com/vitoconnectapp/VitoConnect/issues

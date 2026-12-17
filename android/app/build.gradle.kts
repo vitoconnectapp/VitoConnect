@@ -2,7 +2,7 @@ plugins {
     id("com.android.application")
 }
 android {
-    namespace = "app.ezcall.android"
+    namespace = "app.vitoconnect.android"
     compileSdk = 36
     sourceSets["main"].kotlin.srcDir("../shared/src/main/java")
     sourceSets["main"].res.srcDir("../shared/src/main/res")
@@ -36,7 +36,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "app.ezcall.android"
+        applicationId = "app.vitoconnect.android"
         minSdk = 26
         targetSdk = 36
         versionCode = 84

@@ -1,4 +1,4 @@
 <resources>
-    <color name="sender_surface">@color/ezcall_surface</color>
-    <color name="sender_card">@color/ezcall_surface_container_low</color>
+    <color name="sender_surface">@color/vitoconnect_surface</color>
+    <color name="sender_card">@color/vitoconnect_surface_container_low</color>
 </resources>

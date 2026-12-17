@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "app.ezcall.receiver"
+    namespace = "app.vitoconnect.receiver"
     compileSdk = 36
     sourceSets["main"].kotlin.srcDir("../shared/src/main/java")
     sourceSets["main"].res.srcDir("../shared/src/main/res")
@@ -21,7 +21,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "app.ezcall.receiver"
+        applicationId = "app.vitoconnect.receiver"
         minSdk = 29
         targetSdk = 36
         versionCode = 59

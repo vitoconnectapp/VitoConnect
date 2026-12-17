@@ -6,7 +6,7 @@ services:
     environment:
       EZ_PROXY: "1"
       EZ_TURN_METER: "1"
-      EZ_TURN_KEY_FILE: /run/ezcall/key
+      EZ_TURN_KEY_FILE: /run/vitoconnect/key
     ports:
       - "127.0.0.1:8841:8841"
     user: "65534:65534"
@@ -18,7 +18,7 @@ services:
     pids_limit: 32
     volumes:
       - ./app:/app:ro
-      - ./access:/run/ezcall:ro
+      - ./access:/run/vitoconnect:ro
       - ./state:/state:rw
     logging:
       driver: local
@@ -46,9 +46,9 @@ services:
     restart: unless-stopped
     network_mode: host
     entrypoint: ["/usr/bin/turnserver"]
-    command: ["-c", "/run/ezcall/turn.conf"]
+    command: ["-c", "/run/vitoconnect/turn.conf"]
     volumes:
-      - ./turn:/run/ezcall:ro
+      - ./turn:/run/vitoconnect:ro
     read_only: true
     tmpfs: ["/tmp:size=8m,noexec,nosuid"]
     user: "65534:65534"

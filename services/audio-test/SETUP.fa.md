@@ -25,34 +25,34 @@ pjsip show endpoints
 ```sh
 /usr/bin/python3 --version
 /usr/bin/python3 -B -m unittest -v
-sudo install -d -m 0755 /opt/ezcall-audio-test
-sudo install -m 0644 responder.py check_line.py /opt/ezcall-audio-test/
-sudo install -m 0644 ezcall-audio-test.service /etc/systemd/system/
+sudo install -d -m 0755 /opt/vitoconnect-audio-test
+sudo install -m 0644 responder.py check_line.py /opt/vitoconnect-audio-test/
+sudo install -m 0644 vitoconnect-audio-test.service /etc/systemd/system/
 sudo systemctl daemon-reload
-sudo systemctl enable --now ezcall-audio-test
-/usr/bin/python3 -B /opt/ezcall-audio-test/check_line.py
+sudo systemctl enable --now vitoconnect-audio-test
+/usr/bin/python3 -B /opt/vitoconnect-audio-test/check_line.py
 ```
 
 خروجی آخر باید ۱۲ بررسی محلی موفق نشان بدهد. این آزمایش هیچ شماره‌ای نمی‌گیرد و به شبکهٔ موبایل متصل نیست.
 
-۳. تنظیمات ترانک PJSIP را با اطلاعات شرکت تلفنی روی میزبان انجام دهید. رسانه باید از Asterisk عبور کند. تنظیمات احراز هویت و اطلاعات مشترک را خارج از مخزن نگه دارید. برای نمونهٔ اول مسیر خروجی را به شمارهٔ آزمایشگاه محدود کنید و سقف اعتبار بگذارید. فایل [مسیر تست](extensions-ezcall-test.conf) را در پوشهٔ تنظیمات Asterisk قرار دهید و در فایل extensions.conf آن را با دستور زیر وارد کنید. این بخش را به مسیر تماس‌های ورودی عمومی متصل نکنید.
+۳. تنظیمات ترانک PJSIP را با اطلاعات شرکت تلفنی روی میزبان انجام دهید. رسانه باید از Asterisk عبور کند. تنظیمات احراز هویت و اطلاعات مشترک را خارج از مخزن نگه دارید. برای نمونهٔ اول مسیر خروجی را به شمارهٔ آزمایشگاه محدود کنید و سقف اعتبار بگذارید. فایل [مسیر تست](extensions-vitoconnect-test.conf) را در پوشهٔ تنظیمات Asterisk قرار دهید و در فایل extensions.conf آن را با دستور زیر وارد کنید. این بخش را به مسیر تماس‌های ورودی عمومی متصل نکنید.
 
 ```ini
-#include "extensions-ezcall-test.conf"
+#include "extensions-vitoconnect-test.conf"
 ```
 
 ۴. در کنسول Asterisk با دستورهای زیر وجود مسیر و دسترسی به ترانک را بررسی کنید. نام TRUNK را با نام واقعی endpoint جایگزین کنید.
 
 ```text
 dialplan reload
-dialplan show ezcall-test-connected
+dialplan show vitoconnect-test-connected
 pjsip show endpoint TRUNK
 ```
 
 ۵. پس از هماهنگی با صاحب سیم‌کارت و اطمینان از نبود تماس دیگر، در فرستنده تست خودکار را شروع کنید. وقتی پیام انتظار را دیدید فقط یک تماس با هزینهٔ خط به شمارهٔ آزمایشی بگیرید. نمونهٔ زیر از endpoint با AOR و نشانی تماس از پیش تنظیم‌شده استفاده می‌کند. NUMBER باید مطابق قالب ارائه‌دهنده باشد. این دستور برای کنسول مدیریت Asterisk است.
 
 ```text
-channel originate PJSIP/NUMBER@TRUNK extension s@ezcall-test-connected
+channel originate PJSIP/NUMBER@TRUNK extension s@vitoconnect-test-connected
 ```
 
 ۶. تماس را در گیرندهٔ جفت‌شده پاسخ دهید. به صحبت، اسپیکر یا گوشی سوم نیاز نیست. پاسخ‌گو فرکانس‌ها را تغییر می‌دهد تا پژواک ساده پذیرفته نشود. قطع خودکار در برنامه اختیاری است. زمان تست سندر حداکثر ۶۰ ثانیه و سقف کانال پاسخ‌گو ۹۰ ثانیه است. قطع ارتباط AudioSocket نیز مسیر را به Hangup می‌رساند.

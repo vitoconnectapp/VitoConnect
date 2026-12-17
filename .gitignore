@@ -9,7 +9,7 @@ local.properties
 *.xcuserstate
 .kotlin/
 android/releases/
-ezcall-landing/
+vitoconnect-landing/
 docs/reference-app.md
 *.ipa
 *.apk

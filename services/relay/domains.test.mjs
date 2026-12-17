@@ -27,7 +27,7 @@ test('shared cross-zone traffic uses distinct server-supplied rate buckets only 
 })
 
 test('each alias reaches its existing hub with a restricted WebSocket handshake', async () => {
-  for (const [prefix, target] of [['connect','ezcall-connect.ehsatnb'], ['connect-backup','ezcall-connect-backup.e1gszq85ysqhuo635nweegodhk-wo']]) {
+  for (const [prefix, target] of [['connect','vitoconnect-connect.ehsatnb'], ['connect-backup','vitoconnect-connect-backup.e1gszq85ysqhuo635nweegodhk-wo']]) {
     const authorization = 'EZ r ' + 'c'.repeat(64)
     const headers = {authorization, upgrade:'websocket', 'x-ez-ticket':'fixture', cookie:'omit'}
     const reply = await forward(new Request('https://' + prefix + '.nian.trade/v1/link',{headers}), async (url, opts) => {

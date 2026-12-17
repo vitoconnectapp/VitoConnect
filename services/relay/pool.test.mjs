@@ -9,8 +9,8 @@ const raw = JSON.parse(fs.readFileSync(new URL('./wrangler.jsonc',import.meta.ur
 function setup() {
   const config = JSON.parse(raw)
   config.accounts.other = {...config.accounts.team}
-  config.servers.push({name:'second',account:'team',origin:'https://test.example'},
-    {name:'third',account:'other',origin:'https://other.example'})
+  config.servers.push({name:'worker-b',account:'team',origin:'https://test.example'},
+    {name:'worker-c',account:'other',origin:'https://other.example'})
   return [configure(JSON.stringify(config)),rollover({},now)]
 }
 
@@ -19,8 +19,8 @@ test('drain every worker on one account before daily cutoff, admit healthy alter
   charge(state,'team',{requests:84999})
   assert.equal(fits(pool,state,'team',admission),false)
   charge(state,'team',{requests:1})
-  assert.deepEqual(active(pool,state,now).map(s=>s.name),['third'])
-  assert.equal(reserve(pool,state,now).name,'third')
+  assert.deepEqual(active(pool,state,now).map(s=>s.name),['worker-c'])
+  assert.equal(reserve(pool,state,now).name,'worker-c')
   assert.equal(active(pool,rollover(state,now+1000),now+1000).length,3)
 })
 test('writes, duration and DO requests independently close admission',()=>{
@@ -67,12 +67,12 @@ test('month survives midnight, cannot decrease reported use, no allocation past 
 })
 test('rotate, cool down failed node, restore and respect administrative disable',()=>{
   const [pool,state]=setup()
-  assert.equal(reserve(pool,state,now).name,'ezcall-connect')
-  assert.equal(reserve(pool,state,now).name,'second')
+  assert.equal(reserve(pool,state,now).name,'vitoconnect-connect')
+  assert.equal(reserve(pool,state,now).name,'worker-b')
   pool.servers[1].enabled=false
-  state.failures.third=now+1000
-  assert.equal(reserve(pool,state,now).name,'ezcall-connect')
-  assert.equal(reserve(pool,state,now+1001).name,'third')
+  state.failures['worker-c']=now+1000
+  assert.equal(reserve(pool,state,now).name,'vitoconnect-connect')
+  assert.equal(reserve(pool,state,now+1001).name,'worker-c')
 })
 test('admin endpoints and invalid sockets fail closed',async()=>{
   for (const path of ['status','usage','link']) {
@@ -92,7 +92,7 @@ test('monthly TURN exhaustion keeps direct signaling available',()=>{
   const [pool,state]=setup()
   charge(state,'team',{turnMB:1000000})
   assert.equal(fits(pool,state,'team',admission),true)
-  assert.deepEqual(active(pool,state,now).map(s=>s.name),['third'])
+  assert.deepEqual(active(pool,state,now).map(s=>s.name),['worker-c'])
 })
 test('disabled TURN ignores stale provider keys for health and issuance',async()=>{
   const env={TURN_KEY_ID:'unused',TURN_TOKEN:'unused',TURN_ENABLED:'no'}

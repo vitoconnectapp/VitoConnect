@@ -14,7 +14,7 @@
         app:navigationIcon="@drawable/ic_sender_back"
         app:navigationIconTint="?attr/colorOnSurfaceVariant"
         app:title="@string/ez_support_title"
-        app:titleTextAppearance="@style/TextAppearance.ezcall.TitleLarge" />
+        app:titleTextAppearance="@style/TextAppearance.vitoconnect.TitleLarge" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -33,7 +33,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/ez_support_intro"
-                android:textAppearance="@style/TextAppearance.ezcall.BodyMedium"
+                android:textAppearance="@style/TextAppearance.vitoconnect.BodyMedium"
                 android:textColor="?attr/colorOnSurfaceVariant" />
 
             <com.google.android.material.button.MaterialButton
@@ -52,11 +52,11 @@
                 android:layout_marginTop="12dp"
                 android:accessibilityHeading="true"
                 android:text="@string/s_redesign_wallets"
-                android:textAppearance="@style/TextAppearance.ezcall.LabelLarge"
+                android:textAppearance="@style/TextAppearance.vitoconnect.LabelLarge"
                 android:textColor="?attr/colorOnSurfaceVariant" />
 
             <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.ezcall.SenderWallet"
+                style="@style/Widget.vitoconnect.SenderWallet"
                 android:layout_marginTop="8dp">
 
                 <LinearLayout
@@ -70,7 +70,7 @@
                         android:layout_height="wrap_content"
                         android:accessibilityHeading="true"
                         android:text="@string/ez_wallet_usdt_tron"
-                        android:textAppearance="@style/TextAppearance.ezcall.TitleMedium"
+                        android:textAppearance="@style/TextAppearance.vitoconnect.TitleMedium"
                         android:textDirection="ltr" />
 
                     <com.google.android.material.textview.MaterialTextView
@@ -78,17 +78,17 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:text="@string/ez_network_tron"
-                        android:textAppearance="@style/TextAppearance.ezcall.BodyMedium"
+                        android:textAppearance="@style/TextAppearance.vitoconnect.BodyMedium"
                         android:textColor="?attr/colorOnSurfaceVariant" />
 
                     <com.google.android.material.textview.MaterialTextView
-                        style="@style/Widget.ezcall.WalletAddress"
+                        style="@style/Widget.vitoconnect.WalletAddress"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:text="@string/ez_wallet_tron" />
 
-                    <app.ezcall.android.SupportCopyButton
+                    <app.vitoconnect.android.SupportCopyButton
                         style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -101,7 +101,7 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.ezcall.SenderWallet"
+                style="@style/Widget.vitoconnect.SenderWallet"
                 android:layout_marginTop="8dp">
 
                 <LinearLayout
@@ -115,7 +115,7 @@
                         android:layout_height="wrap_content"
                         android:accessibilityHeading="true"
                         android:text="@string/ez_wallet_ethereum_assets"
-                        android:textAppearance="@style/TextAppearance.ezcall.TitleMedium"
+                        android:textAppearance="@style/TextAppearance.vitoconnect.TitleMedium"
                         android:textDirection="ltr" />
 
                     <com.google.android.material.textview.MaterialTextView
@@ -123,17 +123,17 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:text="@string/ez_network_mainnet"
-                        android:textAppearance="@style/TextAppearance.ezcall.BodyMedium"
+                        android:textAppearance="@style/TextAppearance.vitoconnect.BodyMedium"
                         android:textColor="?attr/colorOnSurfaceVariant" />
 
                     <com.google.android.material.textview.MaterialTextView
-                        style="@style/Widget.ezcall.WalletAddress"
+                        style="@style/Widget.vitoconnect.WalletAddress"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:text="@string/ez_wallet_ethereum" />
 
-                    <app.ezcall.android.SupportCopyButton
+                    <app.vitoconnect.android.SupportCopyButton
                         style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -150,7 +150,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:text="@string/ez_support_network"
-                android:textAppearance="@style/TextAppearance.ezcall.BodyMedium"
+                android:textAppearance="@style/TextAppearance.vitoconnect.BodyMedium"
                 android:textColor="?attr/colorOnSurfaceVariant" />
 
             <com.google.android.material.button.MaterialButton

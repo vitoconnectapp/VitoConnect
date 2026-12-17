@@ -11,7 +11,7 @@ static int configure_encoder(OpusEncoder *encoder, int bitrate) {
     return 1;
 }
 
-JNIEXPORT jlong JNICALL Java_app_ezcall_android_NativeCallOpus_open(JNIEnv *env, jobject self, jint bitrate) {
+JNIEXPORT jlong JNICALL Java_app_vitoconnect_android_NativeCallOpus_open(JNIEnv *env, jobject self, jint bitrate) {
     int error;
     OpusEncoder *encoder = opus_encoder_create(48000, 1, OPUS_APPLICATION_VOIP, &error);
     if (!encoder) return 0;
@@ -22,7 +22,7 @@ JNIEXPORT jlong JNICALL Java_app_ezcall_android_NativeCallOpus_open(JNIEnv *env,
     return (jlong)(intptr_t)encoder;
 }
 
-JNIEXPORT jint JNICALL Java_app_ezcall_android_NativeCallOpus_encodeFrame(
+JNIEXPORT jint JNICALL Java_app_vitoconnect_android_NativeCallOpus_encodeFrame(
         JNIEnv *env, jobject self, jlong state, jbyteArray pcm, jbyteArray packet) {
     opus_int16 samples[960];
     unsigned char output[1275];
@@ -35,16 +35,16 @@ JNIEXPORT jint JNICALL Java_app_ezcall_android_NativeCallOpus_encodeFrame(
     return written;
 }
 
-JNIEXPORT void JNICALL Java_app_ezcall_android_NativeCallOpus_close(JNIEnv *env, jobject self, jlong state) {
+JNIEXPORT void JNICALL Java_app_vitoconnect_android_NativeCallOpus_close(JNIEnv *env, jobject self, jlong state) {
     opus_encoder_destroy((OpusEncoder *)(intptr_t)state);
 }
 
-JNIEXPORT jlong JNICALL Java_app_ezcall_android_NativeCallOpus_00024Decoder_open(JNIEnv *env, jobject self) {
+JNIEXPORT jlong JNICALL Java_app_vitoconnect_android_NativeCallOpus_00024Decoder_open(JNIEnv *env, jobject self) {
     int error;
     return (jlong)(intptr_t)opus_decoder_create(48000, 1, &error);
 }
 
-JNIEXPORT jboolean JNICALL Java_app_ezcall_android_NativeCallOpus_00024Decoder_decodeFrame(
+JNIEXPORT jboolean JNICALL Java_app_vitoconnect_android_NativeCallOpus_00024Decoder_decodeFrame(
         JNIEnv *env, jobject self, jlong state, jbyteArray packet, jbyteArray pcm) {
     unsigned char input[1275];
     opus_int16 samples[960];
@@ -60,6 +60,6 @@ JNIEXPORT jboolean JNICALL Java_app_ezcall_android_NativeCallOpus_00024Decoder_d
     return JNI_TRUE;
 }
 
-JNIEXPORT void JNICALL Java_app_ezcall_android_NativeCallOpus_00024Decoder_close(JNIEnv *env, jobject self, jlong state) {
+JNIEXPORT void JNICALL Java_app_vitoconnect_android_NativeCallOpus_00024Decoder_close(JNIEnv *env, jobject self, jlong state) {
     opus_decoder_destroy((OpusDecoder *)(intptr_t)state);
 }

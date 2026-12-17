@@ -1,4 +1,4 @@
-"""Collect EZcall connection-test logs and local Bluetooth controller metadata."""
+"""Collect VitoConnect connection-test logs and local Bluetooth controller metadata."""
 
 import argparse
 import os
@@ -106,12 +106,12 @@ def main():
         boot_versions = {} if has_vendor_firmware else qualcomm_versions(
             adb("logcat", "-d", "-v", "brief", "-s", *QUALCOMM_BOOT_TAGS)
         )
-        logcat = adb("logcat", "-d", "-v", "threadtime", "-s", "EzcallPong:I")
+        logcat = adb("logcat", "-d", "-v", "threadtime", "-s", "VitoConnectPong:I")
         version = capture_version(args.hci_capture) if args.hci_capture else None
     except (OSError, ValueError, BadZipFile, subprocess.SubprocessError) as error:
         parser.exit(1, f"Could not collect Bluetooth diagnostics: {error}\n")
 
-    print("EZcall Bluetooth controller metadata")
+    print("VitoConnect Bluetooth controller metadata")
     for key in DEVICE_PROPERTIES:
         print(f"{key}={values[key] or 'unavailable'}")
     for key in FIRMWARE_PROPERTIES + CONTROLLER_PROPERTIES:
@@ -122,7 +122,7 @@ def main():
     if not has_vendor_firmware and "patch_version" not in boot_versions:
         print("vendor_firmware=unavailable")
     print(f"hci_local_version={version or ('unavailable' if args.hci_capture else 'not_collected')}")
-    print("\nEZcall connection-test log")
+    print("\nVitoConnect connection-test log")
     print(logcat)
 
 

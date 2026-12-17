@@ -1,0 +1,21 @@
+[Unit]
+Description=VitoConnect lab AudioSocket responder
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+WorkingDirectory=/opt/vitoconnect-audio-test
+ExecStart=/usr/bin/python3 -B /opt/vitoconnect-audio-test/responder.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_INET
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

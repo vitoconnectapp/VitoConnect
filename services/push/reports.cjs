@@ -355,7 +355,7 @@ function connectionReports(database, clock, readKeyHash, limits = {}) {
         }
         if (req.method !== 'POST') return res.writeHead(405, {Allow: 'GET, POST'}).end();
         if (req.headers['content-type']?.split(';')[0].trim() !== 'application/json') return res.writeHead(415).end();
-        const installation = req.headers['x-ezcall-report-id'];
+        const installation = req.headers['x-vitoconnect-report-id'];
         if (installation !== undefined && !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(installation)) {
             return res.writeHead(400, {Connection: 'close'}).end();
         }
@@ -390,7 +390,7 @@ function connectionReports(database, clock, readKeyHash, limits = {}) {
             if (remaining > 0) {
                 database.exec('ROLLBACK');
                 return res.writeHead(429, {'Retry-After': String(Math.ceil(remaining / 1000)),
-                    'X-Ezcall-Limit': 'report-day'}).end();
+                    'X-VitoConnect-Limit': 'report-day'}).end();
             }
             if (recent.get(now - minute).total >= (limits.globalPerMinute ?? 60)) {
                 database.exec('ROLLBACK');

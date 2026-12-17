@@ -48,14 +48,14 @@
         <package android:name="com.samsung.android.telephonyui" />
     </queries>
     <application
-        android:name="app.ezcall.android.EzcallApplication"
+        android:name="app.vitoconnect.android.VitoConnectApplication"
         android:supportsRtl="true"
-        android:localeConfig="@xml/ezcall_locales"
+        android:localeConfig="@xml/vitoconnect_locales"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_sender_launcher"
         android:label="@string/s_sender_name"
-        android:theme="@style/Theme.ezcall.Sender">
+        android:theme="@style/Theme.vitoconnect.Sender">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -80,8 +80,8 @@
             <meta-data android:name="android.telecom.IN_CALL_SERVICE_UI" android:value="true" />
             <intent-filter><action android:name="android.telecom.InCallService" /></intent-filter>
         </service>
-        <activity android:name="app.ezcall.android.SenderSupportActivity" android:exported="false" />
-        <provider android:name="app.ezcall.android.UpdateFileProvider" android:authorities="${applicationId}.updates"
+        <activity android:name="app.vitoconnect.android.SenderSupportActivity" android:exported="false" />
+        <provider android:name="app.vitoconnect.android.UpdateFileProvider" android:authorities="${applicationId}.updates"
             android:exported="false" android:grantUriPermissions="true">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/ez_update_paths" />
         </provider>
@@ -107,7 +107,7 @@
         <receiver android:name=".ProbeReceiver" android:exported="true"
             android:permission="android.permission.DUMP">
             <intent-filter>
-                <action android:name="app.ezcall.android.PROBE" />
+                <action android:name="app.vitoconnect.android.PROBE" />
             </intent-filter>
         </receiver>
         <provider android:name="rikka.shizuku.ShizukuProvider"

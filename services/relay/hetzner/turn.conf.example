@@ -23,8 +23,8 @@ no-stdout-log
 log-file=/dev/null
 pidfile=/tmp/turnserver.pid
 userdb=/tmp/turn.sqlite
-cert=/run/ezcall/fullchain.pem
-pkey=/run/ezcall/privkey.pem
+cert=/run/vitoconnect/fullchain.pem
+pkey=/run/vitoconnect/privkey.pem
 total-quota=120
 user-quota=3
 max-bps=48000

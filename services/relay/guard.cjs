@@ -74,7 +74,7 @@ class Access {
     if(!event&&!link.test(auth))fail()
     const saved=this.lookup(id)
     if(this.busy>=12 || !this.take('proof'+ip,90,60) || (!saved&&!this.take('new'+ip,12,60)))fail(429)
-    const payload=Buffer.from('ezcall/v2\n'+nonce+'\n'+id+'\n'+auth)
+    const payload=Buffer.from('vitoconnect/v2\n'+nonce+'\n'+id+'\n'+auth)
     this.busy++
     let record
     try {

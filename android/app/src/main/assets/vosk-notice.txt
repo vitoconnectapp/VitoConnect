@@ -1,6 +1,6 @@
 Vosk Persian small model 0.42 and Vosk Android by Alpha Cephei
 https://alphacephei.com/vosk/models/vosk-model-small-fa-0.42.zip
-EZcall modified the Persian model for guided tests by replacing graph/Gr.fst with a digit-only
+VitoConnect modified the Persian model for guided tests by replacing graph/Gr.fst with a digit-only
 graph and omitting example test files. Acoustic model and speaker adaptation weights are unchanged.
 https://github.com/alphacep/vosk-api
 JNA by the JNA contributors https://github.com/java-native-access/jna

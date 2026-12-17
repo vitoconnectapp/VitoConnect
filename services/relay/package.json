@@ -1,5 +1,5 @@
 {
-  "name": "ezcall-connect",
+  "name": "vitoconnect-connect",
   "private": true,
   "scripts": {
     "test": "node --test pool.test.mjs domains.test.mjs standalone.test.cjs guard.test.cjs",

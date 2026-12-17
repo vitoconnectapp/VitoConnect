@@ -4,7 +4,7 @@
     <string name="r_pair_connecting">در حال اتصال…</string>
     <string name="r_pair_keep_nearby">هر دو گوشی را نزدیک هم نگه دارید و بلوتوث را روشن کنید.</string>
     <string name="r_pair_invalid_code">کد QR شناسایی نشد</string>
-    <string name="r_pair_scan_sender">کد QR نمایش‌داده‌شده در فرستندهٔ ezcall را اسکن کنید.</string>
+    <string name="r_pair_scan_sender">کد QR نمایش‌داده‌شده در فرستندهٔ vitoconnect را اسکن کنید.</string>
     <string name="r_pair_scan_again">اسکن دوباره</string>
     <string name="r_pair_timed_out">زمان جفت‌سازی تمام شد</string>
     <string name="r_pair_back">بازگشت به جفت‌سازی</string>

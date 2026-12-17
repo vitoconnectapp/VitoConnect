@@ -1,4 +1,4 @@
-name: Build ezcall IPA
+name: Build vitoconnect IPA
 
 on:
   pull_request:
@@ -40,46 +40,46 @@ jobs:
 
       - name: Verify the Swift relay protocol
         run: |
-          xcrun --sdk macosx swiftc ios/ezcall/RelayWire.swift ios/ezcall/LocalData.swift ios/ezcall/DialLink.swift ios/ezcall/SmsWorkflow.swift ios/ezcall/RelayPasscode.swift ios/Checks/WireCheck.swift -o "$RUNNER_TEMP/ezcall-wire-check"
-          "$RUNNER_TEMP/ezcall-wire-check" tests/protocol-v1.json tests/protocol-scenario.json
+          xcrun --sdk macosx swiftc ios/vitoconnect/RelayWire.swift ios/vitoconnect/LocalData.swift ios/vitoconnect/DialLink.swift ios/vitoconnect/SmsWorkflow.swift ios/vitoconnect/RelayPasscode.swift ios/Checks/WireCheck.swift -o "$RUNNER_TEMP/vitoconnect-wire-check"
+          "$RUNNER_TEMP/vitoconnect-wire-check" tests/protocol-v1.json tests/protocol-scenario.json
 
       - name: Verify call playback buffering
         run: |
-          xcrun --sdk macosx swiftc ios/ezcall/RelayWire.swift ios/ezcall/CallAudio.swift ios/Checks/AudioJitterCheck.swift -o "$RUNNER_TEMP/ezcall-audio-check"
-          "$RUNNER_TEMP/ezcall-audio-check"
+          xcrun --sdk macosx swiftc ios/vitoconnect/RelayWire.swift ios/vitoconnect/CallAudio.swift ios/Checks/AudioJitterCheck.swift -o "$RUNNER_TEMP/vitoconnect-audio-check"
+          "$RUNNER_TEMP/vitoconnect-audio-check"
 
       - name: Verify contact-copy rules
         run: |
-          xcrun --sdk macosx swiftc ios/ezcall/ContactRules.swift tests/contact-rules.swift -o "$RUNNER_TEMP/ezcall-contact-check"
-          "$RUNNER_TEMP/ezcall-contact-check"
+          xcrun --sdk macosx swiftc ios/vitoconnect/ContactRules.swift tests/contact-rules.swift -o "$RUNNER_TEMP/vitoconnect-contact-check"
+          "$RUNNER_TEMP/vitoconnect-contact-check"
 
       - name: Verify wake-up and replay decisions
         run: |
-          xcrun --sdk macosx swiftc ios/ezcall/WakeSafety.swift tests/wake-safety.swift -o "$RUNNER_TEMP/ezcall-wake-check"
-          "$RUNNER_TEMP/ezcall-wake-check"
+          xcrun --sdk macosx swiftc ios/vitoconnect/WakeSafety.swift tests/wake-safety.swift -o "$RUNNER_TEMP/vitoconnect-wake-check"
+          "$RUNNER_TEMP/vitoconnect-wake-check"
 
       - name: Verify CallKit routing
         run: xcrun swift ios/Checks/CallRoutingCheck.swift
 
       - name: Verify default calling and messaging links
         run: |
-          xcrun --sdk macosx swiftc ios/ezcall/DialLink.swift ios/Checks/DialLinkCheck.swift -o "$RUNNER_TEMP/ezcall-link-check"
-          "$RUNNER_TEMP/ezcall-link-check"
+          xcrun --sdk macosx swiftc ios/vitoconnect/DialLink.swift ios/Checks/DialLinkCheck.swift -o "$RUNNER_TEMP/vitoconnect-link-check"
+          "$RUNNER_TEMP/vitoconnect-link-check"
           python3 - <<'PY'
           import plistlib
-          with open("ios/EzcallDefaultCalling.entitlements", "rb") as file:
+          with open("ios/VitoConnectDefaultCalling.entitlements", "rb") as file:
               app = plistlib.load(file)
-          with open("ios/EzcallAppGroup.entitlements", "rb") as file:
+          with open("ios/VitoConnectAppGroup.entitlements", "rb") as file:
               widget = plistlib.load(file)
           for capability in ("calling-app", "messaging-app"):
               key = "com.apple.developer." + capability
               assert app[key] is True and key not in widget, key
-          with open("ios/EzcallAutoFill.entitlements", "rb") as file:
+          with open("ios/VitoConnectAutoFill.entitlements", "rb") as file:
               autofill = plistlib.load(file)
-          with open("ios/Ezcall.entitlements", "rb") as file:
+          with open("ios/VitoConnect.entitlements", "rb") as file:
               debug = plistlib.load(file)
           group = "com.apple.security.application-groups"
-          assert app[group] == widget[group] == autofill[group] == ["group.$(EZCALL_BUNDLE_IDENTIFIER)"]
+          assert app[group] == widget[group] == autofill[group] == ["group.$(VITOCONNECT_BUNDLE_IDENTIFIER)"]
           provider = "com.apple.developer.authentication-services.autofill-credential-provider"
           assert app[provider] is debug[provider] is autofill[provider] is True and provider not in widget
           assert app["com.apple.developer.siri"] is True
@@ -87,24 +87,24 @@ jobs:
 
       - name: Verify Live Activity state
         run: |
-          xcrun --sdk macosx swiftc ios/ezcallWidgets/RelayActivityAttributes.swift ios/ezcallWidgets/WidgetConnection.swift ios/Checks/LiveStatusCheck.swift -o "$RUNNER_TEMP/ezcall-status-check"
-          "$RUNNER_TEMP/ezcall-status-check"
+          xcrun --sdk macosx swiftc ios/vitoconnectWidgets/RelayActivityAttributes.swift ios/vitoconnectWidgets/WidgetConnection.swift ios/Checks/LiveStatusCheck.swift -o "$RUNNER_TEMP/vitoconnect-status-check"
+          "$RUNNER_TEMP/vitoconnect-status-check"
 
       - name: Verify iPhone update policy
         run: |
-          xcrun --sdk macosx swiftc ios/ezcall/IOSUpdatePolicy.swift ios/Checks/UpdatePolicyCheck.swift -o "$RUNNER_TEMP/ezcall-update-check"
-          "$RUNNER_TEMP/ezcall-update-check"
+          xcrun --sdk macosx swiftc ios/vitoconnect/IOSUpdatePolicy.swift ios/Checks/UpdatePolicyCheck.swift -o "$RUNNER_TEMP/vitoconnect-update-check"
+          "$RUNNER_TEMP/vitoconnect-update-check"
 
       - name: Build for a physical iPhone or iPad
         run: |
           python3 ios/prepare-webrtc.py
-          xcodebuild -project ios/ezcall.xcodeproj -scheme ezcall -configuration Release \
-            -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/ezcallBuild" \
+          xcodebuild -project ios/vitoconnect.xcodeproj -scheme vitoconnect -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/vitoconnectBuild" \
             CODE_SIGNING_ALLOWED=NO build
 
       - name: Verify the iOS SDK and localized Siri examples
         run: |
-          app="$RUNNER_TEMP/ezcallBuild/Build/Products/Release-iphoneos/ezcall.app"
+          app="$RUNNER_TEMP/vitoconnectBuild/Build/Products/Release-iphoneos/vitoconnect.app"
           sdk="$(plutil -extract DTSDKName raw "$app/Info.plist")"
           sdk_version="${sdk#iphoneos}"
           test "${sdk_version%%.*}" -ge 27
@@ -123,9 +123,9 @@ jobs:
           (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository &&
            github.base_ref == 'main' && endsWith(github.head_ref, '-release'))
         run: |
-          app="$RUNNER_TEMP/ezcallBuild/Build/Products/Release-iphoneos/ezcall.app"
-          test "$(plutil -extract CFBundleDisplayName raw "$app/Info.plist")" = EasyCall
-          test "$(plutil -extract CFBundleIcons.CFBundlePrimaryIcon.CFBundleIconName raw "$app/Info.plist")" = EzcallAppIcon
+          app="$RUNNER_TEMP/vitoconnectBuild/Build/Products/Release-iphoneos/vitoconnect.app"
+          test "$(plutil -extract CFBundleDisplayName raw "$app/Info.plist")" = VitoConnect
+          test "$(plutil -extract CFBundleIcons.CFBundlePrimaryIcon.CFBundleIconName raw "$app/Info.plist")" = VitoConnectAppIcon
           test "$(plutil -extract CFBundleURLTypes.0.CFBundleURLSchemes.0 raw "$app/Info.plist")" = app.xcall.relay.widget
           test "$(plutil -extract CFBundleURLTypes.1.CFBundleURLSchemes.0 raw "$app/Info.plist")" = im
           test "$(plutil -extract INIntentsSupported.0 raw "$app/Info.plist")" = INStartCallIntent
@@ -137,10 +137,10 @@ jobs:
           test -s "$siri_metadata"
           grep -aFq 'CallThroughAndroidIntent' "$siri_metadata"
           grep -aFq 'SendAndroidSMSIntent' "$siri_metadata"
-          grep -aFq 'SetEasyCallHotspotIntent' "$siri_metadata"
-          xcrun lipo "$app/ezcall" -verify_arch arm64
-          widget="$app/PlugIns/ezcallWidgets.appex"
-          autofill="$app/PlugIns/ezcallAutoFill.appex"
+          grep -aFq 'SetVitoConnectHotspotIntent' "$siri_metadata"
+          xcrun lipo "$app/vitoconnect" -verify_arch arm64
+          widget="$app/PlugIns/vitoconnectWidgets.appex"
+          autofill="$app/PlugIns/vitoconnectAutoFill.appex"
           for bundle in "$app" "$widget" "$autofill"; do
             test "$(plutil -extract MinimumOSVersion raw "$bundle/Info.plist")" = 16.0
             test "$(plutil -extract UIDeviceFamily.0 raw "$bundle/Info.plist")" = 1
@@ -152,43 +152,43 @@ jobs:
               codesign --remove-signature "$bundle/$executable"
             fi
           done
-          test "$(plutil -extract CFBundleDisplayName raw "$widget/Info.plist")" = EasyCall
+          test "$(plutil -extract CFBundleDisplayName raw "$widget/Info.plist")" = VitoConnect
           test "$(plutil -extract NSExtension.NSExtensionPointIdentifier raw "$widget/Info.plist")" = com.apple.widgetkit-extension
           test "$(plutil -extract CFBundleIdentifier raw "$widget/Info.plist")" = "$(plutil -extract CFBundleIdentifier raw "$app/Info.plist").widgets"
-          test "$(plutil -extract EzcallWidgetGroup raw "$widget/Info.plist")" = "group.$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")"
-          test "$(plutil -extract EzcallWidgetGroup raw "$app/Info.plist")" = "$(plutil -extract EzcallWidgetGroup raw "$widget/Info.plist")"
+          test "$(plutil -extract VitoConnectWidgetGroup raw "$widget/Info.plist")" = "group.$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")"
+          test "$(plutil -extract VitoConnectWidgetGroup raw "$app/Info.plist")" = "$(plutil -extract VitoConnectWidgetGroup raw "$widget/Info.plist")"
           test "$(plutil -extract CFBundleShortVersionString raw "$widget/Info.plist")" = "$(plutil -extract CFBundleShortVersionString raw "$app/Info.plist")"
           test "$(plutil -extract CFBundleVersion raw "$widget/Info.plist")" = "$(plutil -extract CFBundleVersion raw "$app/Info.plist")"
-          xcrun lipo "$widget/ezcallWidgets" -verify_arch arm64
-          grep -aFq 'SetEasyCallHotspotIntent' "$widget/Metadata.appintents/extract.actionsdata"
+          xcrun lipo "$widget/vitoconnectWidgets" -verify_arch arm64
+          grep -aFq 'SetVitoConnectHotspotIntent' "$widget/Metadata.appintents/extract.actionsdata"
           test "$(plutil -extract NSExtension.NSExtensionPointIdentifier raw "$autofill/Info.plist")" = com.apple.authentication-services-credential-provider-ui
           test "$(plutil -extract NSExtension.NSExtensionAttributes.ASCredentialProviderExtensionCapabilities.ProvidesOneTimeCodes raw "$autofill/Info.plist")" = true
           test "$(plutil -extract CFBundleIdentifier raw "$autofill/Info.plist")" = "$(plutil -extract CFBundleIdentifier raw "$app/Info.plist").autofill"
-          test "$(plutil -extract EzcallWidgetGroup raw "$autofill/Info.plist")" = "$(plutil -extract EzcallWidgetGroup raw "$app/Info.plist")"
+          test "$(plutil -extract VitoConnectWidgetGroup raw "$autofill/Info.plist")" = "$(plutil -extract VitoConnectWidgetGroup raw "$app/Info.plist")"
           test "$(plutil -extract CFBundleVersion raw "$autofill/Info.plist")" = "$(plutil -extract CFBundleVersion raw "$app/Info.plist")"
-          xcrun lipo "$autofill/ezcallAutoFill" -verify_arch arm64
+          xcrun lipo "$autofill/vitoconnectAutoFill" -verify_arch arm64
           package="$(mktemp -d)"
           mkdir "$package/Payload"
-          ditto "$app" "$package/Payload/ezcall.app"
-          mkdir "$RUNNER_TEMP/ezcall-sideload"
+          ditto "$app" "$package/Payload/vitoconnect.app"
+          mkdir "$RUNNER_TEMP/vitoconnect-sideload"
           version="$(plutil -extract CFBundleShortVersionString raw "$app/Info.plist")"
           build="$(plutil -extract CFBundleVersion raw "$app/Info.plist")"
-          ipa="ezcall-$version-$build-unsigned.ipa"
+          ipa="vitoconnect-$version-$build-unsigned.ipa"
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
-            git rev-parse 'HEAD^{tree}' > "$RUNNER_TEMP/ezcall-sideload/SOURCE_TREE"
+            git rev-parse 'HEAD^{tree}' > "$RUNNER_TEMP/vitoconnect-sideload/SOURCE_TREE"
           fi
-          cd "$RUNNER_TEMP/ezcall-sideload"
+          cd "$RUNNER_TEMP/vitoconnect-sideload"
           ditto -c -k --norsrc --keepParent "$package/Payload" "$ipa"
           unzip -tqq "$ipa"
           shasum -a 256 "$ipa" > SHA256SUMS
           shasum -a 256 -c SHA256SUMS
-          echo "artifact-name=ezcall-unsigned" >> "$GITHUB_OUTPUT"
+          echo "artifact-name=vitoconnect-unsigned" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.package.outputs.artifact-name != ''
         with:
           name: ${{ steps.package.outputs.artifact-name }}
-          path: ${{ runner.temp }}/ezcall-sideload/
+          path: ${{ runner.temp }}/vitoconnect-sideload/
           if-no-files-found: error
           retention-days: 1
 
@@ -206,7 +206,7 @@ jobs:
           ')
           test -n "$udid"
           # The retained-history tests use the simulator's Keychain.
-          xcodebuild -project ios/ezcall.xcodeproj -scheme ezcall -destination "id=$udid" \
+          xcodebuild -project ios/vitoconnect.xcodeproj -scheme vitoconnect -destination "id=$udid" \
             -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/iphone-ui.xcresult" \
             CODE_SIGN_IDENTITY=- test
       - name: Export Settings screenshots
@@ -243,9 +243,9 @@ jobs:
                      for d in devices[key] if model in d["name"] and d["isAvailable"]))
           ')
             result="$RUNNER_TEMP/store-$family.xcresult"
-            xcodebuild -project ios/ezcall.xcodeproj -scheme ezcall -destination "id=$udid" \
+            xcodebuild -project ios/vitoconnect.xcodeproj -scheme vitoconnect -destination "id=$udid" \
               -parallel-testing-enabled NO -resultBundlePath "$result" \
-              -only-testing:ezcallUITests/SettingsPreviewTests/testStoreScreenshots CODE_SIGN_IDENTITY=- test
+              -only-testing:vitoconnectUITests/SettingsPreviewTests/testStoreScreenshots CODE_SIGN_IDENTITY=- test
             xcrun xcresulttool export attachments --path "$result" --output-path "$RUNNER_TEMP/store-$family"
           done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -277,7 +277,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: ezcall-unsigned
+          name: vitoconnect-unsigned
       - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: '*-unsigned.ipa'

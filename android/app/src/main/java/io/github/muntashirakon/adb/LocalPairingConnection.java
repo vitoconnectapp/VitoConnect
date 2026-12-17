@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Adapted from libadb-android 3.1.1 PairingConnectionCtx by Muntashir Al-Islam.
 // https://github.com/MuntashirAkon/libadb-android/blob/3.1.1/libadb/src/main/java/io/github/muntashirakon/adb/PairingConnectionCtx.java
-// EZcall supplies a cancellable IPv4 loopback socket. The ADB pairing exchange is unchanged.
+// VitoConnect supplies a cancellable IPv4 loopback socket. The ADB pairing exchange is unchanged.
 
 package io.github.muntashirakon.adb;
 

@@ -1,5 +1,5 @@
 # JNI bindings for the bundled libopus call codec.
--keep class app.ezcall.android.NativeCallOpus** { *; }
+-keep class app.vitoconnect.android.NativeCallOpus** { *; }
 
 # Native WebRTC resolves callback classes and methods by original name.
 -keep class org.webrtc.** { *; }

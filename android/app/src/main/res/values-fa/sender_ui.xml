@@ -21,7 +21,7 @@
     <string name="s_permission_needed_short">مجوز لازم است</string>
     <string name="s_phone_app_optional">نگه‌داشتن، انتظار و انتقال تماس</string>
     <string name="s_call_alerts_required">اعلان تماس لازم است</string>
-    <string name="s_open_on_receiver">ezcall را روی گیرنده باز کنید.</string>
+    <string name="s_open_on_receiver">vitoconnect را روی گیرنده باز کنید.</string>
     <string name="s_reconnect_receiver">اتصال دوباره به %1$s</string>
     <string name="s_guide_choose_access">موارد اشتراک را انتخاب کنید.</string>
     <string name="s_guide_skip_audio">رد کردن صدای تماس</string>
