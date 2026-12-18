@@ -94,15 +94,15 @@ For a bug report, include both device models, OS and app versions, and the steps
 
 [FAQ][faq] · [Support VitoConnect][support] · [MIT License](LICENSE) · [Third-party notices](THIRD_PARTY.md)
 
-[website]: https://vitoconnectapp.github.io/VitoConnect/en.html
-[guide]: https://vitoconnectapp.github.io/VitoConnect/guide-en.html#pairing
-[audio]: https://vitoconnectapp.github.io/VitoConnect/guide-en.html#audio
-[sms]: https://vitoconnectapp.github.io/VitoConnect/guide-en.html#sms
-[internet]: https://vitoconnectapp.github.io/VitoConnect/guide-en.html#internet
-[faq]: https://vitoconnectapp.github.io/VitoConnect/faq-en.html
-[background]: https://vitoconnectapp.github.io/VitoConnect/faq-en.html#background
-[server]: https://vitoconnectapp.github.io/VitoConnect/faq-en.html#server-use
-[support]: https://vitoconnectapp.github.io/VitoConnect/en.html#support
+[website]: https://vitoconnect.pages.dev/en.html
+[guide]: https://vitoconnect.pages.dev/guide-en.html#pairing
+[audio]: https://vitoconnect.pages.dev/guide-en.html#audio
+[sms]: https://vitoconnect.pages.dev/guide-en.html#sms
+[internet]: https://vitoconnect.pages.dev/guide-en.html#internet
+[faq]: https://vitoconnect.pages.dev/faq-en.html
+[background]: https://vitoconnect.pages.dev/faq-en.html#background
+[server]: https://vitoconnect.pages.dev/faq-en.html#server-use
+[support]: https://vitoconnect.pages.dev/en.html#support
 [download-sender]: https://github.com/vitoconnectapp/VitoConnect/releases/download/android-0.1.81-0.1.58/vitoconnect-sender-0.1.81-release.apk
 [download-receiver]: https://github.com/vitoconnectapp/VitoConnect/releases/download/android-0.1.81-0.1.58/vitoconnect-receiver-0.1.58-release.apk
 [releases]: https://github.com/vitoconnectapp/VitoConnect/releases

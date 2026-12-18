@@ -2493,7 +2493,7 @@ private struct RelaySettings: View {
                 } label: {
                     settingsLabel("Permissions", systemImage: "hand.raised")
                 }
-                Link(destination: URL(string: "https://vitoconnectapp.github.io/VitoConnect/privacy.html")!) {
+                Link(destination: URL(string: "https://vitoconnect.pages.dev/privacy.html")!) {
                     Label(language == .fa ? "حریم خصوصی" : "Privacy Policy", systemImage: "lock.shield")
                 }
                 Button { confirmBugReport = true } label: {

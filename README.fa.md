@@ -98,15 +98,15 @@ JDK ۲۱ و Android SDK ۳۶ را نصب کنید و این فرمان را در
 
 </div>
 
-[website]: https://vitoconnectapp.github.io/VitoConnect/
-[guide]: https://vitoconnectapp.github.io/VitoConnect/guide.html#pairing
-[audio]: https://vitoconnectapp.github.io/VitoConnect/guide.html#audio
-[sms]: https://vitoconnectapp.github.io/VitoConnect/guide.html#sms
-[internet]: https://vitoconnectapp.github.io/VitoConnect/guide.html#internet
-[faq]: https://vitoconnectapp.github.io/VitoConnect/FAQ.html
-[background]: https://vitoconnectapp.github.io/VitoConnect/FAQ.html#background
-[server]: https://vitoconnectapp.github.io/VitoConnect/FAQ.html#server-use
-[support]: https://vitoconnectapp.github.io/VitoConnect/#support
+[website]: https://vitoconnect.pages.dev/
+[guide]: https://vitoconnect.pages.dev/guide.html#pairing
+[audio]: https://vitoconnect.pages.dev/guide.html#audio
+[sms]: https://vitoconnect.pages.dev/guide.html#sms
+[internet]: https://vitoconnect.pages.dev/guide.html#internet
+[faq]: https://vitoconnect.pages.dev/FAQ.html
+[background]: https://vitoconnect.pages.dev/FAQ.html#background
+[server]: https://vitoconnect.pages.dev/FAQ.html#server-use
+[support]: https://vitoconnect.pages.dev/#support
 [download-sender]: https://github.com/vitoconnectapp/VitoConnect/releases/download/android-0.1.81-0.1.58/vitoconnect-sender-0.1.81-release.apk
 [download-receiver]: https://github.com/vitoconnectapp/VitoConnect/releases/download/android-0.1.81-0.1.58/vitoconnect-receiver-0.1.58-release.apk
 [releases]: https://github.com/vitoconnectapp/VitoConnect/releases

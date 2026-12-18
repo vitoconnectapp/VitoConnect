@@ -5,7 +5,7 @@ import FoundationNetworking
 
 struct IOSUpdatePolicy: Decodable {
     static let appStoreURL = URL(string: "https://apps.apple.com/app/id6839342016")!
-    private static let policyURL = URL(string: "https://vitoconnectapp.github.io/VitoConnect/ios-update.json")!
+    private static let policyURL = URL(string: "https://vitoconnect.pages.dev/ios-update.json")!
     static let installedBuild = (Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String).flatMap { Int($0) }
     static let minimumBuildKey = "vitoconnect.minimumSupportedBuild"
     private static let updatedAtKey = "vitoconnect.minimumSupportedBuildCheckedAt"

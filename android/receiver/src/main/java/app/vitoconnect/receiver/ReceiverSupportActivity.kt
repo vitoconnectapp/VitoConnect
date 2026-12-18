@@ -69,7 +69,7 @@ internal class ReceiverSupportActivity : SupportActivity() {
                 setPaddingRelative(dp(12), dp(8), dp(12), dp(8))
                 addView(action(R.string.r_recommend, R.string.r_recommend_detail, R.drawable.ic_support) {
                     val share = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,
-                        "https://vitoconnectapp.github.io/VitoConnect/en.html")
+                        "https://vitoconnect.pages.dev/en.html")
                     startActivity(Intent.createChooser(share, getString(R.string.r_recommend)))
                 })
                 addView(action(R.string.r_rate, R.string.r_rate_detail, android.R.drawable.btn_star_big_on) {
