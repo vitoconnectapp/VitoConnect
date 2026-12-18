@@ -1,6 +1,6 @@
 # Template only. Provision static-auth-secret from access/key before starting coturn.
-realm=turn.nian.trade
-server-name=turn.nian.trade
+realm=turn.vitoconnect.app
+server-name=turn.vitoconnect.app
 listening-ip=5.75.200.102
 relay-ip=5.75.200.102
 listening-port=3478

@@ -45,7 +45,7 @@ function createHub({ capacity = 300, proxy = false, turnKey = '', access, overfl
     const reject = code => stream.end('HTTP/1.1 ' + code + ' Rejected\r\nConnection: close\r\nRetry-After: 30\r\nContent-Length: 0\r\n\r\n')
     const auth = req.headers.authorization || ''
     if (req.url !== '/v1/link' || req.method !== 'GET' ||
-        !/^EZ [sr] [a-f0-9]{64}( [a-f0-9]{64})?$/.test(auth)) return reject(400)
+        !/^VC [sr] [a-f0-9]{64}( [a-f0-9]{64})?$/.test(auth)) return reject(400)
     const [, role, ...keys] = auth.split(' ')
     if (new Set(keys).size !== keys.length) return reject(400)
     const ip = proxy ? req.headers['x-real-ip'] : stream.remoteAddress
@@ -55,9 +55,9 @@ function createHub({ capacity = 300, proxy = false, turnKey = '', access, overfl
     if (!ips.has(ip) && ips.size >= 4096) return reject(429)
     ips.set(ip,bucket)
     if (++bucket.n > 60 || wss.clients.size >= capacity) return reject(429)
-    if (!access || !req.headers['x-ez-ticket']) return reject(401)
+    if (!access || !req.headers['x-vc-ticket']) return reject(401)
     try {
-      const device=await access.redeem(req.headers['x-ez-ticket'],auth)
+      const device=await access.redeem(req.headers['x-vc-ticket'],auth)
       if(!device)return reject(401)
       if(stream.destroyed)return
       let byDevice=0,byIp=0
@@ -69,8 +69,8 @@ function createHub({ capacity = 300, proxy = false, turnKey = '', access, overfl
       wss.handleUpgrade(req, stream, head, ws => {
         ws.device=device
         ws.ip=ip
-        ws.retryRelay=req.headers['x-ez-relay']==='retry'
-        ws.supportsExtras=req.headers['x-ez-turn']==='1'
+        ws.retryRelay=req.headers['x-vc-relay']==='retry'
+        ws.supportsExtras=req.headers['x-vc-turn']==='1'
         register(ws,role,keys)
       })
     } catch {stream.destroy()}
@@ -159,10 +159,10 @@ function createHub({ capacity = 300, proxy = false, turnKey = '', access, overfl
 }
 module.exports={createHub,extraRelays}
 if (require.main === module) {
-  const proxy = process.env.EZ_PROXY === '1'
-  const turnKey = process.env.EZ_TURN_KEY_FILE ? readFileSync(process.env.EZ_TURN_KEY_FILE,'utf8').trim() : ''
+  const proxy = process.env.VITOCONNECT_PROXY === '1'
+  const turnKey = process.env.VITOCONNECT_TURN_KEY_FILE ? readFileSync(process.env.VITOCONNECT_TURN_KEY_FILE,'utf8').trim() : ''
   const {Access}=require('./guard.cjs')
-  const usage=process.env.EZ_TURN_METER==='1'?require('./meter.cjs').snapshot:null
+  const usage=process.env.VITOCONNECT_TURN_METER==='1'?require('./meter.cjs').snapshot:null
   const access=new Access('/state/access.sqlite',readFileSync('/run/vitoconnect/signer.pem'),undefined,usage)
   setInterval(()=>access.clean(),60000).unref()
   const {overflow}=require('./overflow.cjs')

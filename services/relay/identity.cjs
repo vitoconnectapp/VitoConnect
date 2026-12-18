@@ -24,7 +24,7 @@ function allowedSigners(pkg,digests){
   if (digests.length===1 && digests[0]===release) return true
   return pkg==='app.vitoconnect.receiver' && digests.every(d=>receiverPlay.has(d))
 }
-const apple={teamIdentifier:'SB858X98F2',bundleIdentifier:'app.xcall.relay',allowDevelopmentEnvironment:false}
+const apple={teamIdentifier:'SB858X98F2',bundleIdentifier:'app.vitoconnect.ios',allowDevelopmentEnvironment:false}
 let crl,refreshing
 async function revocations(){
   if (crl && crl.until>Date.now()) return crl.entries

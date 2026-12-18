@@ -1,6 +1,6 @@
 #import "ContactHistory.h"
 
-@implementation EZContactHistory
+@implementation VCContactHistory
 
 + (instancetype)readStore:(CNContactStore *)store since:(NSData *)token excludingAuthor:(NSString *)author {
     CNChangeHistoryFetchRequest *request = [CNChangeHistoryFetchRequest new];
@@ -30,7 +30,7 @@
         }
         if (identifier) [changed addObject:identifier];
     }
-    EZContactHistory *history = [EZContactHistory new];
+    VCContactHistory *history = [VCContactHistory new];
     history->_token = result.currentHistoryToken;
     history->_changedIdentifiers = [changed copy];
     return history;

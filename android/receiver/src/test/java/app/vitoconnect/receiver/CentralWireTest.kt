@@ -52,7 +52,7 @@ class CentralWireTest {
     }
 
     @Test fun acceptsExistingQrAndRejectsMalformedCredentials() {
-        val code = "xcall:v1:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+        val code = "vitoconnect:v1:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
         assertArrayEquals(ByteArray(32) { it.toByte() }, PairKey.parseQr(code))
         assertNull(PairKey.parseQr(code + "="))
         assertNull(PairKey.parseQr(code.dropLast(1) + "9"))

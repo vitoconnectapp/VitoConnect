@@ -16,31 +16,31 @@ import java.net.URL
 import java.util.UUID
 
 internal enum class LinkStage(val label: String) {
-    PREREQUISITES("ez_link_check_ready"), DISCOVERY("ez_link_check_discovery"),
-    GATT("ez_link_check_gatt"), SERVICES("ez_link_check_services"),
-    AUTHENTICATION("ez_link_check_auth"), ROUND_TRIP("ez_link_check_round_trip")
+    PREREQUISITES("vitoconnect_link_check_ready"), DISCOVERY("vitoconnect_link_check_discovery"),
+    GATT("vitoconnect_link_check_gatt"), SERVICES("vitoconnect_link_check_services"),
+    AUTHENTICATION("vitoconnect_link_check_auth"), ROUND_TRIP("vitoconnect_link_check_round_trip")
 }
 
 internal enum class LinkIssue(val label: String) {
-    BLUETOOTH_OFF("ez_link_check_bluetooth_off"), PERMISSION_DENIED("ez_link_check_permission"),
-    NOT_PAIRED("ez_link_check_not_paired"), PAUSED("ez_link_check_paused"),
-    RELAY_OFF("ez_link_check_relay_off"), LOCATION_OFF("ez_link_check_location"),
-    SCAN_FAILED("ez_link_check_scan_failed"), GATT_FAILED("ez_link_check_gatt_failed"),
-    SERVICES_FAILED("ez_link_check_services_failed"), AUTH_FAILED("ez_link_check_auth_failed"),
-    LINK_LOST("ez_link_check_link_lost"), TIMEOUT("ez_link_check_timeout"),
-    SEND_FAILED("ez_link_check_send_failed")
+    BLUETOOTH_OFF("vitoconnect_link_check_bluetooth_off"), PERMISSION_DENIED("vitoconnect_link_check_permission"),
+    NOT_PAIRED("vitoconnect_link_check_not_paired"), PAUSED("vitoconnect_link_check_paused"),
+    RELAY_OFF("vitoconnect_link_check_relay_off"), LOCATION_OFF("vitoconnect_link_check_location"),
+    SCAN_FAILED("vitoconnect_link_check_scan_failed"), GATT_FAILED("vitoconnect_link_check_gatt_failed"),
+    SERVICES_FAILED("vitoconnect_link_check_services_failed"), AUTH_FAILED("vitoconnect_link_check_auth_failed"),
+    LINK_LOST("vitoconnect_link_check_link_lost"), TIMEOUT("vitoconnect_link_check_timeout"),
+    SEND_FAILED("vitoconnect_link_check_send_failed")
 }
 
 internal data class LinkSignal(val stage: LinkStage, val issue: LinkIssue? = null, val status: Int? = null)
 
 internal fun LinkSignal.recoveryHint(restricted: Boolean): String? = when (issue) {
-    LinkIssue.PERMISSION_DENIED -> "ez_link_check_allow"
-    LinkIssue.AUTH_FAILED, LinkIssue.NOT_PAIRED -> "ez_link_check_pair"
+    LinkIssue.PERMISSION_DENIED -> "vitoconnect_link_check_allow"
+    LinkIssue.AUTH_FAILED, LinkIssue.NOT_PAIRED -> "vitoconnect_link_check_pair"
     LinkIssue.TIMEOUT, LinkIssue.LINK_LOST, LinkIssue.SCAN_FAILED, LinkIssue.SEND_FAILED,
     LinkIssue.GATT_FAILED, LinkIssue.SERVICES_FAILED -> when {
-        restricted -> "ez_link_check_restricted"
-        stage == LinkStage.ROUND_TRIP -> "ez_link_check_reply"
-        else -> "ez_link_check_near"
+        restricted -> "vitoconnect_link_check_restricted"
+        stage == LinkStage.ROUND_TRIP -> "vitoconnect_link_check_reply"
+        else -> "vitoconnect_link_check_near"
     }
     else -> null
 }
@@ -49,9 +49,9 @@ internal data class LinkAttempt(val signal: LinkSignal, val elapsedMs: Long, val
                                 val id: String, val timeline: List<JSONObject>, val responder: Boolean = false,
                                 val delivery: JSONObject? = null) {
     fun summary(context: Context, number: Int): String {
-        val result = signal.issue?.let { context.linkCheckText(it.label) } ?: context.linkCheckText("ez_test_passed")
+        val result = signal.issue?.let { context.linkCheckText(it.label) } ?: context.linkCheckText("vitoconnect_test_passed")
         val detail = signal.status?.let { "$result ($it)" } ?: result
-        return context.linkCheckText("ez_link_check_attempt", number, context.linkCheckText(signal.stage.label), detail, elapsedMs)
+        return context.linkCheckText("vitoconnect_link_check_attempt", number, context.linkCheckText(signal.stage.label), detail, elapsedMs)
     }
 
     fun json() = JSONObject().put("stage", signal.stage.name.lowercase()).put("elapsed_ms", elapsedMs)
@@ -211,12 +211,12 @@ internal object ConnectionCheck {
         val lines = results.mapIndexed { index, attempt -> attempt.summary(context, index + 1) }.toMutableList()
         if (!running && results.isNotEmpty()) {
             responseMs?.let {
-                lines += context.linkCheckText(if (resent) "ez_link_check_resent" else "ez_link_check_rtt", it)
+                lines += context.linkCheckText(if (resent) "vitoconnect_link_check_resent" else "vitoconnect_link_check_rtt", it)
             }
             results.last().signal.recoveryHint(profile?.optBoolean("background_restricted") == true)
                 ?.let { lines += context.linkCheckText(it) }
         }
-        val progress = if (running) listOf(context.linkCheckText("ez_link_check_testing", context.linkCheckText(stage.label))) else emptyList()
+        val progress = if (running) listOf(context.linkCheckText("vitoconnect_link_check_testing", context.linkCheckText(stage.label))) else emptyList()
         return (lines + progress).takeIf { it.isNotEmpty() }?.joinToString("\n")
     }
 

@@ -20,7 +20,7 @@ class SenderPairingCodeTest {
         val random = Random(27)
         repeat(64) { sample ->
             val secret = random.nextBytes(32)
-            val payload = "xcall:v1:" + Base64.getUrlEncoder().withoutPadding().encodeToString(secret)
+            val payload = "vitoconnect:v1:" + Base64.getUrlEncoder().withoutPadding().encodeToString(secret)
             for (size in intArrayOf(176, 256, 512)) {
                 val pixels = SenderPairingCode(payload, size, brand, logo.width).pixels
                 val rotated = IntArray(pixels.size) { index -> pixels[(size - 1 - index % size) * size + index / size] }

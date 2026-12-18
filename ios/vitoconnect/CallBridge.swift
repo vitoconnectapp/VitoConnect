@@ -19,7 +19,7 @@ final class CallBridge: NSObject {
     private(set) var audioActive = false
     private let provider: CXProvider
     private let controller = CXCallController()
-    private let logger = Logger(subsystem: "app.xcall.relay", category: "CallKit")
+    private let logger = Logger(subsystem: "app.vitoconnect.ios", category: "CallKit")
     private var entries = [UUID: Entry]()
     private var answering: CXAnswerCallAction?
     private var holds = [UUID: CXSetHeldCallAction]()
@@ -275,7 +275,7 @@ extension CallBridge: @preconcurrency CXCallObserverDelegate {
             relay?.callPresentationEnded(call.uuid)
             relay?.phoneCallEnded(call.uuid)
         } else if call.hasConnected {
-            logger.info("iOS reports an active vitoconnect call")
+            logger.info("iOS reports an active VitoConnect call")
         }
     }
 }

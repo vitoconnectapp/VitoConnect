@@ -3,7 +3,7 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface EZContactHistory : NSObject
+@interface VCContactHistory : NSObject
 @property(nonatomic, copy, readonly) NSData *token;
 @property(nonatomic, copy, readonly) NSSet<NSString *> *changedIdentifiers;
 + (nullable instancetype)readStore:(CNContactStore *)store since:(NSData *)token excludingAuthor:(NSString *)author

@@ -67,8 +67,8 @@ private struct RelayWindow<Content: View>: View {
 @main
 @MainActor
 struct VitoConnectApp: App {
-    private static let refreshID = "app.xcall.relay.refresh"
-    private static let navigation = Logger(subsystem: "app.xcall.relay", category: "Navigation")
+    private static let refreshID = "app.vitoconnect.ios.refresh"
+    private static let navigation = Logger(subsystem: "app.vitoconnect.ios", category: "Navigation")
     @UIApplicationDelegateAdaptor(VitoConnectDelegate.self) private var appDelegate
     @StateObject private var relay = RelayController.shared
     @State private var settings = false
@@ -614,7 +614,7 @@ struct VitoConnectApp: App {
         }
         relay.start()
         guard relay.isPaired else {
-            showRedialFailure("Link your Android to vitoconnect, then try again.")
+            showRedialFailure("Link your Android to VitoConnect, then try again.")
             return
         }
         pendingRedial = PendingRedial(number: number, deadline: ContinuousClock.now + .seconds(12))
@@ -633,7 +633,7 @@ struct VitoConnectApp: App {
             guard scenePhase == .active, UIApplication.shared.isProtectedDataAvailable else { return }
             guard relay.isPaired, setupComplete else {
                 pendingRedial = nil
-                showRedialFailure("Link your Android to vitoconnect, then try again.", fallbackNumber: redial.number)
+                showRedialFailure("Link your Android to VitoConnect, then try again.", fallbackNumber: redial.number)
                 return
             }
         }
@@ -1132,7 +1132,7 @@ private struct PairView: View {
                 .padding(.top, 40)
 
                 VStack(alignment: .leading, spacing: 20) {
-                    step("1.circle.fill", "Open vitoconnect on your Android and tap **Start pairing**.")
+                    step("1.circle.fill", "Open VitoConnect on your Android and tap **Start pairing**.")
                     step("2.circle.fill", "Choose what to share and tap **Show QR code**.")
                     step("3.circle.fill", "Keep both phones nearby while they connect.")
                 }
@@ -1231,7 +1231,7 @@ private struct SetupPermissionsView: View {
                     .accessibilityAddTraits(.isHeader)
                 Text(LocalizedStringKey(microphoneStep
                      ? "Allow the microphone so callers can hear you on calls you answer or place through your Android."
-                     : "vitoconnect can notify you when your Android gets a call or SMS. SMS alerts show the sender and message according to your iPhone’s Show Previews setting."))
+                     : "VitoConnect can notify you when your Android gets a call or SMS. SMS alerts show the sender and message according to your iPhone’s Show Previews setting."))
                     .foregroundStyle(.secondary)
             }
             .multilineTextAlignment(.center)
@@ -2723,7 +2723,7 @@ private struct RelaySettings: View {
                     Text(LocalizedStringKey(result))
                 }
                 if relay.status == .connected && !relay.incrementalSync {
-                    Text("Update vitoconnect on Android to enable automatic checks for missed messages and contact changes.")
+                    Text("Update VitoConnect on Android to enable automatic checks for missed messages and contact changes.")
                 }
             }
 

@@ -262,9 +262,9 @@ class CocFallbackRegressionTest {
     @Test fun coCBindingMatchesIosAndSeparatesTheTwoRoles() {
         val token = ByteArray(16) { it.toByte() }
         fun expected(hex: String) = hex.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
-        assertArrayEquals(expected("c228d197db9ab9f49c1c486a1b7c11d4b2f6d261446ff39d13aa543b41930283"),
+        assertArrayEquals(expected("e0812924bb4a31ce4ed3875fdddd1dc590e6fda72b3d784c00eb6fe16f23cfa7"),
             BleAudioChannel.bindingProof(token, initiator = true))
-        assertArrayEquals(expected("6f824a92284240844bb89454e35d54b507301dc5e918388acc829099638ce6fc"),
+        assertArrayEquals(expected("c7df17592fee8e9c807b42a7211d09d8cabef2df6b6978d15a30a70096417473"),
             BleAudioChannel.bindingProof(token, initiator = false))
     }
 

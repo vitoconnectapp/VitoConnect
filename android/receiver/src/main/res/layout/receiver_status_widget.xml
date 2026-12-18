@@ -47,7 +47,7 @@
         android:gravity="center_vertical"
         android:maxLines="2"
         android:minHeight="48dp"
-        android:text="@string/ez_tools_title"
+        android:text="@string/vitoconnect_tools_title"
         android:textColor="@color/receiver_widget_accent"
         android:textSize="14sp"
         android:textStyle="bold" />

@@ -13,7 +13,7 @@
         app:navigationContentDescription="@string/abc_action_bar_up_description"
         app:navigationIcon="@drawable/ic_support_back"
         app:navigationIconTint="?attr/colorOnSurface"
-        app:title="@string/ez_support_title" />
+        app:title="@string/vitoconnect_support_title" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -34,7 +34,7 @@
                 android:layout_height="wrap_content"
                 android:accessibilityHeading="true"
                 android:tag="supportHeading"
-                android:text="@string/ez_support_development"
+                android:text="@string/vitoconnect_support_development"
                 android:textAppearance="@style/TextAppearance.vitoconnect.TitleLarge" />
 
             <com.google.android.material.textview.MaterialTextView
@@ -42,7 +42,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:tag="supportIntro"
-                android:text="@string/ez_support_intro"
+                android:text="@string/vitoconnect_support_intro"
                 android:textAppearance="@style/TextAppearance.vitoconnect.BodyMedium"
                 android:textColor="?attr/colorOnSurfaceVariant" />
 
@@ -51,9 +51,9 @@
                 style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:hint="@string/ez_support_no_browser"
+                android:hint="@string/vitoconnect_support_no_browser"
                 android:minHeight="48dp"
-                android:text="@string/ez_support_star" />
+                android:text="@string/vitoconnect_support_star" />
 
             <com.google.android.material.card.MaterialCardView
                 style="@style/Widget.vitoconnect.SupportCard"
@@ -79,7 +79,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:accessibilityHeading="true"
-                            android:text="@string/ez_wallet_usdt_tron"
+                            android:text="@string/vitoconnect_wallet_usdt_tron"
                             android:textAppearance="@style/TextAppearance.vitoconnect.TitleMedium"
                             android:textDirection="ltr" />
 
@@ -87,7 +87,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="@string/ez_network_tron"
+                            android:text="@string/vitoconnect_network_tron"
                             android:textAppearance="@style/TextAppearance.vitoconnect.LabelMedium"
                             android:textColor="?attr/colorOnSurfaceVariant" />
 
@@ -96,17 +96,17 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
-                            android:text="@string/ez_wallet_tron" />
+                            android:text="@string/vitoconnect_wallet_tron" />
 
                         <app.vitoconnect.android.SupportCopyButton
                             style="@style/Widget.Material3.Button.TextButton"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_gravity="end"
-                            android:hint="@string/ez_support_copied"
+                            android:hint="@string/vitoconnect_support_copied"
                             android:minHeight="48dp"
-                            android:tag="@string/ez_wallet_tron"
-                            android:text="@string/ez_support_copy"
+                            android:tag="@string/vitoconnect_wallet_tron"
+                            android:text="@string/vitoconnect_support_copy"
                             app:icon="@drawable/ic_support_copy" />
                     </LinearLayout>
 
@@ -129,7 +129,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:accessibilityHeading="true"
-                            android:text="@string/ez_wallet_ethereum_assets"
+                            android:text="@string/vitoconnect_wallet_ethereum_assets"
                             android:textAppearance="@style/TextAppearance.vitoconnect.TitleMedium"
                             android:textDirection="ltr" />
 
@@ -137,7 +137,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="@string/ez_network_mainnet"
+                            android:text="@string/vitoconnect_network_mainnet"
                             android:textAppearance="@style/TextAppearance.vitoconnect.LabelMedium"
                             android:textColor="?attr/colorOnSurfaceVariant" />
 
@@ -146,17 +146,17 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
-                            android:text="@string/ez_wallet_ethereum" />
+                            android:text="@string/vitoconnect_wallet_ethereum" />
 
                         <app.vitoconnect.android.SupportCopyButton
                             style="@style/Widget.Material3.Button.TextButton"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_gravity="end"
-                            android:hint="@string/ez_support_copied"
+                            android:hint="@string/vitoconnect_support_copied"
                             android:minHeight="48dp"
-                            android:tag="@string/ez_wallet_ethereum"
-                            android:text="@string/ez_support_copy"
+                            android:tag="@string/vitoconnect_wallet_ethereum"
+                            android:text="@string/vitoconnect_support_copy"
                             app:icon="@drawable/ic_support_copy" />
                     </LinearLayout>
                 </LinearLayout>
@@ -166,7 +166,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="@string/ez_support_network"
+                android:text="@string/vitoconnect_support_network"
                 android:textAppearance="@style/TextAppearance.vitoconnect.BodySmall"
                 android:textColor="?attr/colorOnSurfaceVariant" />
 
@@ -182,7 +182,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
                 android:tag="supportFeedbackNote"
-                android:text="@string/ez_support_feedback"
+                android:text="@string/vitoconnect_support_feedback"
                 android:textAppearance="@style/TextAppearance.vitoconnect.BodyMedium"
                 android:textColor="?attr/colorOnSurfaceVariant" />
 
@@ -192,9 +192,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="end"
-                android:hint="@string/ez_support_no_browser"
+                android:hint="@string/vitoconnect_support_no_browser"
                 android:minHeight="48dp"
-                android:text="@string/ez_support_feedback_action" />
+                android:text="@string/vitoconnect_support_feedback_action" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

@@ -9,7 +9,7 @@ const random=n=>randomBytes(n).toString('hex')
 const time=()=>Math.floor(Date.now()/1000)
 const fail=(code=403)=>{throw Object.assign(Error('rejected'),{status:code})}
 const day=now=>new Date(now*1000).toISOString().slice(0,10)
-const link=/^EZ [sr] [a-f0-9]{64}( [a-f0-9]{64})?$/
+const link=/^VC [sr] [a-f0-9]{64}( [a-f0-9]{64})?$/
 const sample=/^sample ([a-f0-9]{32}) (direct|turn|unknown)$/
 class Access {
   constructor(file,signer,check=verifyDevice,usage=null){

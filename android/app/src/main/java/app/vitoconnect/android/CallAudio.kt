@@ -287,7 +287,7 @@ internal class CallAudio(private val context: Context, private val events: Event
         link = opened
         setStatus(opened?.status ?: Status.NONE)
         if (opened != null) {
-            thread(name = "xcall-audio-link", isDaemon = true) { read(opened) }
+            thread(name = "vitoconnect-audio-link", isDaemon = true) { read(opened) }
             // A user can send a report after Android has already stopped the helper.
             // Use a separate authenticated socket, never block call setup or start another helper.
             thread(name = "vitoconnect-audio-profile", isDaemon = true) {

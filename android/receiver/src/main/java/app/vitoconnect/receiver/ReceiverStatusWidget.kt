@@ -31,11 +31,11 @@ class ReceiverStatusWidget : AppWidgetProvider() {
         private fun views(context: Context, status: Int) = RemoteViews(context.packageName, R.layout.receiver_status_widget).apply {
             val locale = context.vitoconnectContext()
             val wifi = ReceiverState.senderWifi?.takeIf { ReceiverState.connected }?.let {
-                if (it) R.string.ez_tools_wifi_on_status else R.string.ez_tools_wifi_off_status
+                if (it) R.string.vitoconnect_tools_wifi_on_status else R.string.vitoconnect_tools_wifi_off_status
             }
             setTextViewText(R.id.widget_app_title, locale.getString(R.string.r_receiver_name))
             setTextViewText(R.id.widget_connection, locale.getString(status))
-            setTextViewText(R.id.widget_tools, locale.getString(wifi ?: R.string.ez_tools_title))
+            setTextViewText(R.id.widget_tools, locale.getString(wifi ?: R.string.vitoconnect_tools_title))
             setOnClickPendingIntent(R.id.widget_status, PendingIntent.getActivity(context, 0,
                 Intent(context, ReceiverActivity::class.java), PendingIntent.FLAG_IMMUTABLE))
             setOnClickPendingIntent(R.id.widget_tools, toolsIntent(context))
@@ -47,7 +47,7 @@ class ReceiverPhoneToolsTile : TileService() {
     override fun onStartListening() {
         super.onStartListening()
         qsTile?.apply {
-            label = vitoconnectContext().getString(R.string.ez_tools_tile)
+            label = vitoconnectContext().getString(R.string.vitoconnect_tools_tile)
             if (Build.VERSION.SDK_INT >= 29) subtitle = vitoconnectContext().getString(ReceiverStatusWidget.status())
             state = Tile.STATE_INACTIVE
             updateTile()

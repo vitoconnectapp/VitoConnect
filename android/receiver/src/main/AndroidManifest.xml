@@ -54,7 +54,7 @@
         <activity android:name=".ReceiverSupportActivity" android:exported="false" />
         <provider android:name="app.vitoconnect.android.UpdateFileProvider" android:authorities="${applicationId}.updates"
             android:exported="false" android:grantUriPermissions="true">
-            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/ez_update_paths" />
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/vitoconnect_update_paths" />
         </provider>
         <activity android:name=".PhoneToolsActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".PairingScannerActivity" android:exported="false" />
@@ -68,7 +68,7 @@
         </service>
         <service android:name=".ReceiverPhoneToolsTile" android:exported="true"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
-            android:label="@string/ez_tools_tile" android:icon="@drawable/tools_signal">
+            android:label="@string/vitoconnect_tools_tile" android:icon="@drawable/tools_signal">
             <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
         </service>
         <receiver android:name=".ReceiverStatusWidget" android:exported="false">

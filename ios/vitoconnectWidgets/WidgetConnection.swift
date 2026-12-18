@@ -85,7 +85,7 @@ enum WidgetConnection {
 
     struct HistoryAction: Equatable, Sendable {
         enum Kind: String, Sendable { case call, message }
-        private static let scheme = "app.xcall.relay.widget"
+        private static let scheme = "app.vitoconnect.ios.widget"
         let kind: Kind
         let section: HistorySection
         let token: String

@@ -107,7 +107,7 @@ For a bug report, include both device models, OS and app versions, and the steps
 [download-receiver]: https://github.com/vitoconnectapp/VitoConnect/releases/download/android-0.1.81-0.1.58/vitoconnect-receiver-0.1.58-release.apk
 [releases]: https://github.com/vitoconnectapp/VitoConnect/releases
 [app-store]: https://apps.apple.com/app/id6839342016
-[telegram]: https://t.me/vitoconnectapp
-[youtube]: https://www.youtube.com/@EhsanTheMagician
-[instagram]: https://www.instagram.com/vitoconnect.app/
+[telegram]: https://t.me/mhdi_fa8
+[youtube]: https://www.youtube.com/@itsvitomahdi
+[instagram]: https://www.instagram.com/vitoconnectapp/
 [issues]: https://github.com/vitoconnectapp/VitoConnect/issues

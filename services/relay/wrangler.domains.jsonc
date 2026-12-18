@@ -10,11 +10,11 @@
   "ratelimits": [{"name":"PROOF_LIMIT","namespace_id":"7287","simple":{"limit":60,"period":60}}],
   "routes": [
     {
-      "pattern": "connect.nian.trade",
+      "pattern": "connect.vitoconnect.app",
       "custom_domain": true
     },
     {
-      "pattern": "connect-backup.nian.trade",
+      "pattern": "connect-backup.vitoconnect.app",
       "custom_domain": true
     }
   ]

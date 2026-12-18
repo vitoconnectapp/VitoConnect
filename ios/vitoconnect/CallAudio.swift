@@ -70,7 +70,7 @@ final class CallAudio: @unchecked Sendable {
     static let microphoneBudget: Duration = .milliseconds(160)
     // libopus encoding of 20 ms of zero PCM at 48 kHz mono.
     private static let opusSilence = Data([0xf8, 0xff, 0xfe])
-    private static let logger = Logger(subsystem: "app.xcall.relay", category: "CallAudio")
+    private static let logger = Logger(subsystem: "app.vitoconnect.ios", category: "CallAudio")
 
     let uplink: Bool
     let senderDtmf: Bool

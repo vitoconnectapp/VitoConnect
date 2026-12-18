@@ -28,7 +28,7 @@ final class LanAudio {
     private var echo: UInt64 = 0
     private var targetOffset = 0
     private var timer: Task<Void, Never>?
-    private let logger = Logger(subsystem: "app.xcall.relay", category: "LAN audio")
+    private let logger = Logger(subsystem: "app.vitoconnect.ios", category: "LAN audio")
 
     init?(hosts: [String], port: Int, key: Data, onAudio: ((Data) -> Void)? = nil,
           onFallback: @escaping (Data, ContinuousClock.Instant) -> Void = { _, _ in }) {

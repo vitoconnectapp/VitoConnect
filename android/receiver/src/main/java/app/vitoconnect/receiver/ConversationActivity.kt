@@ -448,7 +448,7 @@ internal class ConversationActivity : AppCompatActivity() {
         })
         if (candidates.isNotEmpty()) {
             recipientChoices.addView(TextView(this).apply {
-                text = getString(R.string.ez_contacts)
+                text = getString(R.string.vitoconnect_contacts)
                 setTextAppearance(R.style.TextAppearance_vitoconnect_TitleSmall)
                 setTextColor(tone(M.attr.colorOnSurfaceVariant))
                 setPaddingRelative(dp(8), dp(if (manual == null) 0 else 12), dp(8), dp(6))
@@ -691,7 +691,7 @@ internal class ConversationActivity : AppCompatActivity() {
                 }.show()
         }
         ModalSheetBuilder(this).setTitle(R.string.sms_schedule).setMessage(R.string.sms_schedule_delay).setView(date)
-            .setNegativeButton(android.R.string.cancel, null).setPositiveButton(R.string.ez_continue) { _, _ -> pickTime() }
+            .setNegativeButton(android.R.string.cancel, null).setPositiveButton(R.string.vitoconnect_continue) { _, _ -> pickTime() }
             .show()
     }
 
@@ -833,7 +833,7 @@ internal class ConversationActivity : AppCompatActivity() {
         val atBottom = lastRows == null || !scroll.canScrollVertically(1)
         lastRows = rows
         bubbles.removeAllViews()
-        if (historyPage < lastPage) addHistoryButton(R.string.ez_sms_older, 1)
+        if (historyPage < lastPage) addHistoryButton(R.string.vitoconnect_sms_older, 1)
         var requestedRow: View? = null
         var previous = 0L
         for ((sms, detail) in rows) {
@@ -929,7 +929,7 @@ internal class ConversationActivity : AppCompatActivity() {
             bubbles.addView(box)
             if (sms.id == requestedMessage) requestedRow = box
         }
-        if (historyPage > 0) addHistoryButton(R.string.ez_sms_newer, -1)
+        if (historyPage > 0) addHistoryButton(R.string.vitoconnect_sms_newer, -1)
         if (requestedRow != null) {
             requestedMessage = null
             scroll.post { scroll.scrollTo(0, bubbles.top + requestedRow.top) }

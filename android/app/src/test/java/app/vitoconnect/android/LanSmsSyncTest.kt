@@ -30,12 +30,12 @@ class LanSmsSyncTest {
         val phone = Wire.smsLanSession(key, central = true)
         val sender = Wire.smsLanSession(key)
         val proof = phone.seal(byteArrayOf())
-        assertArrayEquals(hex("030000000000000000e719baa724504ea770569117be3e6a42"), proof)
+        assertArrayEquals(hex("030000000000000000727c46b9288154b78d3e78b5dddd57ad"), proof)
         assertArrayEquals(byteArrayOf(), sender.open(proof))
         assertThrows(IllegalArgumentException::class.java) { sender.open(proof) }
         val message = "synthetic SMS".toByteArray()
         val sealed = sender.seal(message)
-        assertArrayEquals(hex("0300000000000000002b6d52ef7c0aad79ea1a7efe1992dd68545034a02f81dcdbd38820036f"), sealed)
+        assertArrayEquals(hex("030000000000000000426836c3e87761e94d1ed7dd0d8e443e469db2fe6c39aa53c9bff8a91a"), sealed)
         val tampered = sealed.copyOf().apply { this[lastIndex] = (last().toInt() xor 1).toByte() }
         assertThrows(AEADBadTagException::class.java) { phone.open(tampered) }
         assertArrayEquals(message, phone.open(sealed))

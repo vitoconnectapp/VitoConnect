@@ -58,7 +58,7 @@ When **Text messages** is shared, Sender advertises `sms_read_write` only while 
 
 ### Diagnose a missing SMS
 
-Capture `adb logcat -v threadtime -s VitoConnectSms:D` on the Sender and, for an Android Receiver, on the receiving phone. On iPhone, use Console and filter for subsystem `app.xcall.relay` and category `Relay`. Request one real OTP and send an ordinary SMS as a control. Note the times and check whether each message appeared in the Sender's default messaging app. The VitoConnect logs record permission, broadcast, provider page, relay queue, save and notification events. They contain no message text, OTP values or sender addresses. A queued packet or accepted notification is a local result. Check the paired phone to confirm receipt and presentation.
+Capture `adb logcat -v threadtime -s VitoConnectSms:D` on the Sender and, for an Android Receiver, on the receiving phone. On iPhone, use Console and filter for subsystem `app.vitoconnect.ios` and category `Relay`. Request one real OTP and send an ordinary SMS as a control. Note the times and check whether each message appeared in the Sender's default messaging app. The VitoConnect logs record permission, broadcast, provider page, relay queue, save and notification events. They contain no message text, OTP values or sender addresses. A queued packet or accepted notification is a local result. Check the paired phone to confirm receipt and presentation.
 
 Android may reserve the live broadcast for the app targeted by an SMS Retriever hash and delay access to the SMS provider for other apps. Provider sync rechecks recent inbox rows that fit in a page without moving the saved cursor backwards. Connected watchers receive a recheck request every 30 minutes while SMS provider access is available. iPhone processes these requests when it can run its sync routine, including when the app is open. Receivers post a notification for newly synced unread messages received within the last three minutes after initial import. [Android SMS broadcast rules](https://developer.android.com/reference/android/provider/Telephony.Sms.Intents#SMS_RECEIVED_ACTION) · [Android SMS provider access](https://developer.android.com/reference/android/provider/Telephony.Sms)
 
@@ -99,7 +99,7 @@ Compare the Sender and Receiver reports. Queue P95 and maximum use the transmitt
 1. Connect Android to Wi-Fi and enable Developer options. In vitoconnect, open **Settings** and tap **Pair with Wireless debugging** and allow notifications if prompted.
 2. In Developer options, open **Wireless debugging**, enable it, then select **Pair device with pairing code**. Leave the code window open.
 3. Open the notification shade and tap **Enter code** on the vitoconnect notification. Enter the six digits. If discovery fails, enter the digits followed by a colon and the port shown in the same Android dialog, for example `123456:37811`.
-4. Android lists **vitoconnect** under **Paired devices** after a new pairing. An existing authorization may still appear as **Xcall**. Remove that entry in Wireless debugging to revoke the authorization.
+4. Android lists **vitoconnect** under **Paired devices** after a new pairing. Remove an old pairing entry in Wireless debugging to revoke that authorization.
 
 The app pairs with the Android debugger on the same phone using a key in Android Keystore. Call alerts, messages, and contacts use the existing Bluetooth connection with the receiving phone.
 

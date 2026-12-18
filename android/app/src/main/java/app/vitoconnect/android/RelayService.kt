@@ -1008,7 +1008,7 @@ internal class RelayService : Service() {
         ContextCompat.registerReceiver(this, events, callActions, permission.MODIFY_PHONE_STATE, null,
             ContextCompat.RECEIVER_EXPORTED)
         val status = IntentFilter(ACTION_SMS_SENT).apply {
-            addDataScheme("xcall-sms")
+            addDataScheme("vitoconnect-sms")
         }
         ContextCompat.registerReceiver(this, smsSent, status, ContextCompat.RECEIVER_NOT_EXPORTED)
         smsReceiverRegistered = true
@@ -1075,7 +1075,7 @@ internal class RelayService : Service() {
             else -> R.string.s_relay_notice_wait
         }
         val notification = Notification.Builder(this, channel.id).setSmallIcon(R.drawable.ic_vitoconnect_notification)
-            .setContentTitle(vitoconnectContext().getString(R.string.ez_brand))
+            .setContentTitle(vitoconnectContext().getString(R.string.vitoconnect_brand))
             .setContentText(vitoconnectContext().getString(status))
             .setContentIntent(main).setVisibility(Notification.VISIBILITY_SECRET)
             .apply {
@@ -2426,7 +2426,7 @@ internal class RelayService : Service() {
                 val sent = runCatching {
                     for (part in parts.indices) {
                         val intent = Intent(ACTION_SMS_SENT).setPackage(packageName)
-                            .setData(Uri.parse("xcall-sms://sent/${sending.token}/$part"))
+                            .setData(Uri.parse("vitoconnect-sms://sent/${sending.token}/$part"))
                         // Allow the platform to return the exact SMS provider URI in its result.
                         val flags = PendingIntent.FLAG_ONE_SHOT or
                             (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0)
@@ -4336,7 +4336,7 @@ internal fun RelayService.Call.canShowHandsetAudio(routedCall: String?, legacyRi
 
 private fun Context.postResumeNotice(message: Int = R.string.s_relay_resume_notice) =
     resumeNotice(MainActivity::class.java, "relay_resume", R.string.s_relay_resume_channel,
-        R.drawable.ic_vitoconnect_notification, R.string.ez_brand, message)
+        R.drawable.ic_vitoconnect_notification, R.string.vitoconnect_brand, message)
 
 internal class RelayBootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {

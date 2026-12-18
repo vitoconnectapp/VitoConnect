@@ -1240,7 +1240,7 @@ private struct SMSComposer: View {
     private var hint: String? {
         if let problem { return problem }
         if relay.status != .connected { return ezText("Waiting for your Android to connect") }
-        if !relay.canSendSMS { return ezText("Turn on Send SMS in vitoconnect on the sending phone.") }
+        if !relay.canSendSMS { return ezText("Turn on Send SMS in VitoConnect on the sending phone.") }
         if !isNewMessage && smsDestination(address) == nil { return ezText("This sender can’t receive replies.") }
         return nil
     }

@@ -587,7 +587,7 @@ final class RelayController: NSObject, ObservableObject {
     private let audioRx = CBUUID(string: "1C79EA13-64D7-4F93-94EE-881ACB0D5E74")
     private let audioTx = CBUUID(string: "1C79EA14-64D7-4F93-94EE-881ACB0D5E74")
     private let decoder = JSONDecoder()
-    private let logger = Logger(subsystem: "app.xcall.relay", category: "Relay")
+    private let logger = Logger(subsystem: "app.vitoconnect.ios", category: "Relay")
     private let lastSyncPreference = "vitoconnect.lastSuccessfulSync"
 
     @Published private(set) var status = Status.unlinked {
@@ -898,7 +898,7 @@ final class RelayController: NSObject, ObservableObject {
     private var vaultRead = false
     private lazy var calls = CallBridge()
     private var voipRegistry: PKPushRegistry?
-    private let persistQueue = DispatchQueue(label: "app.xcall.relay.persist", qos: .utility)
+    private let persistQueue = DispatchQueue(label: "app.vitoconnect.ios.persist", qos: .utility)
     private var pendingPersist: DispatchWorkItem?
     private var persistWritesInFlight = 0
     private var persistBackgroundTask = UIBackgroundTaskIdentifier.invalid
@@ -1936,7 +1936,7 @@ final class RelayController: NSObject, ObservableObject {
             return
         }
         guard status == .connected, canDial else {
-            report(status == .connected ? "Turn on Call control in vitoconnect on Android to call from iPhone."
+            report(status == .connected ? "Turn on Call control in VitoConnect on Android to call from iPhone."
                 : "Connect to your Android to make calls.")
             return
         }
@@ -2611,7 +2611,7 @@ final class RelayController: NSObject, ObservableObject {
               call.managed == true || outgoingDial == nil,
               (handshake == .authenticated && callControl) || callReconnecting else { return false }
         guard canAnswerWithAudio(call) else {
-            report("Allow the microphone for vitoconnect in iPhone Settings to talk on calls.")
+            report("Allow the microphone for VitoConnect in iPhone Settings to talk on calls.")
             return false
         }
         callMuted(false)
@@ -2628,7 +2628,7 @@ final class RelayController: NSObject, ObservableObject {
         if let call = managedCalls[id] ?? activeCall, !canAnswerWithAudio(call) {
             queuedAnswer = nil
             calls.ended(id, reason: .failed)
-            report("Allow the microphone for vitoconnect in iPhone Settings to talk on calls.")
+            report("Allow the microphone for VitoConnect in iPhone Settings to talk on calls.")
             return
         }
         send(type: "call_answer", id: id.uuidString.lowercased())
@@ -3217,7 +3217,7 @@ final class RelayController: NSObject, ObservableObject {
             centralManagerDidUpdateState(manager)
         } else {
             manager = CBCentralManager(delegate: self, queue: nil, options: [
-                CBCentralManagerOptionRestoreIdentifierKey: "app.xcall.ble.central",
+                CBCentralManagerOptionRestoreIdentifierKey: "app.vitoconnect.ios.ble.central",
                 CBCentralManagerOptionShowPowerAlertKey: false
             ])
         }
@@ -3525,7 +3525,7 @@ final class RelayController: NSObject, ObservableObject {
 
     // UserNotifications can synchronously wait for a daemon reply. Keep those waits off the
     // main actor and preserve enqueue order when a new message follows a clear or re-pair.
-    private let notificationQueue = DispatchQueue(label: "app.xcall.relay.notifications", qos: .userInitiated)
+    private let notificationQueue = DispatchQueue(label: "app.vitoconnect.ios.notifications", qos: .userInitiated)
 
     private func removeNotifications(_ ids: [String], deliveredOnly: Bool = false) {
         guard !ids.isEmpty else { return }
@@ -4931,7 +4931,7 @@ final class RelayController: NSObject, ObservableObject {
         if session != nil, start.uplink, !uplink {
             // Confirming this route would silence the handset before the receiver can send speech.
             feedback = RelayMicrophonePermission.current == .granted
-                ? "Call audio unavailable" : "Allow the microphone for vitoconnect in iPhone Settings to talk on calls."
+                ? "Call audio unavailable" : "Allow the microphone for VitoConnect in iPhone Settings to talk on calls."
             return
         }
         usedAudioKeys.record(keyDigest)
@@ -5043,7 +5043,7 @@ final class RelayController: NSObject, ObservableObject {
             if calls.audioActive { callAudioSession(true) }
             if start.uplink && !uplink {
                 feedback = RelayMicrophonePermission.current == .granted
-                    ? "Connecting…" : "Allow the microphone for vitoconnect in iPhone Settings to talk on calls."
+                    ? "Connecting…" : "Allow the microphone for VitoConnect in iPhone Settings to talk on calls."
             } else if !start.uplink {
                 feedback = "Android couldn’t use the iPhone microphone for this call."
             }
@@ -5675,7 +5675,7 @@ final class RelayController: NSObject, ObservableObject {
             if let codeExpiry, codeExpiry <= Date() { return }
             UNUserNotificationCenter.current().add(request) { @Sendable error in
                 if error != nil {
-                    logger.warning("Could not schedule vitoconnect notification sms=\(messageID != nil, privacy: .public)")
+                    logger.warning("Could not schedule VitoConnect notification sms=\(messageID != nil, privacy: .public)")
                 } else if messageID != nil {
                     logger.info("SMS notification accepted by iOS")
                 } else if id.hasPrefix("call-") {

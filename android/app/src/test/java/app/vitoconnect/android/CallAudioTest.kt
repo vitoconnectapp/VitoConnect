@@ -296,10 +296,10 @@ class CallAudioTest {
     }
 
     private val key = hex("404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f")
-    private val payload = hex("7863616c6c206f707573206672616d65")
-    private val first = hex("05000000001eefac86eb7c9242798ae4954850fa8b7c654ca9f52c95227d93f866322808df")
-    private val second = hex("0500000001a39088d16674cc65c144b33e7e4518ac09ac646485aad0fad543b9cd3b689a86")
-    private val fromIphone = hex("05000000005e8e261bfd00994bd48e607b615f62fc17c9442abaf25a3752bf6a363eafc783")
+    private val payload = hex("7669746f636f6e6e656374206f707573206672616d65")
+    private val first = hex("050000000010e5b985e433935c699ab0d35541e29db88ccc9ee93bb23cdc1da44ef7d7a254c1117b038864")
+    private val second = hex("0500000001ad9a9dd2693bcd7bd154e778635400baa11462d5e51e9c1e61d09248da5c99f0c8d6a217029a")
+    private val fromIphone = hex("050000000050843318f24f9855c49e343d7c4e7aead41da7654d176142c0ca5bf56b303e00ec7557ff81f2")
 
     private fun android() = Wire.AudioSeal(key, Wire.AudioSeal.ANDROID_TO_IPHONE, Wire.AudioSeal.IPHONE_TO_ANDROID)
     private fun iphone() = Wire.AudioSeal(key, Wire.AudioSeal.IPHONE_TO_ANDROID, Wire.AudioSeal.ANDROID_TO_IPHONE)

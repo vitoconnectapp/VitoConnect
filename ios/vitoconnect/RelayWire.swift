@@ -9,7 +9,7 @@ func relayEndAllowed(_ capability: Bool?) -> Bool { capability != false }
 
 enum RelayWire {
     static let limit = 65_536
-    static let codePrefix = "xcall:v1:"
+    static let codePrefix = "vitoconnect:v1:"
     static let compactReady = advertiseDownlinkCodec([
         "type": "ready", "rc": "1", "diagnostics": "iphone_receiver", "persistent_call": "1",
         "lan_audio_prepare": "1", "lan_audio_dial": "1", "lan_audio_keep": "1"
@@ -32,7 +32,7 @@ enum RelayWire {
 
     static func cocBindingProof(token: Data, initiator: Bool) -> Data {
         let role = initiator ? "client" : "server"
-        return Data(HMAC<SHA256>.authenticationCode(for: Data("xcall/v2/audio-coc/\(role)".utf8),
+        return Data(HMAC<SHA256>.authenticationCode(for: Data("vitoconnect/v2/audio-coc/\(role)".utf8),
                                                    using: SymmetricKey(data: token)))
     }
 
@@ -61,7 +61,7 @@ enum RelayWire {
 
     static func receiverHello(_ request: Data, keys: [Data]) throws -> Data {
         guard request.count == 66, (1...2).contains(keys.count) else { throw WireError.malformed }
-        let authenticated = Data("xcall/v1/receiver".utf8) + request
+        let authenticated = Data("vitoconnect/v1/receiver".utf8) + request
         return keys.reduce(into: request) { hello, key in
             hello.append(contentsOf: HMAC<SHA256>.authenticationCode(for: authenticated,
                 using: SymmetricKey(data: key)).prefix(16))
@@ -222,7 +222,7 @@ struct SecureLink {
         let key = SymmetricKey(data: smsLanKey)
         func derive(_ direction: String) -> SymmetricKey {
             SymmetricKey(data: Data(HMAC<SHA256>.authenticationCode(
-                for: Data("xcall/v1/sms-lan/\(direction)".utf8), using: key)))
+                for: Data("vitoconnect/v1/sms-lan/\(direction)".utf8), using: key)))
         }
         outgoing = derive("c2a")
         incoming = derive("a2c")
@@ -238,22 +238,22 @@ struct SecureLink {
         let preSharedKey = SymmetricKey(data: secret)
         guard HMAC<SHA256>.isValidAuthenticationCode(
             Data(response.suffix(32)),
-            authenticating: Data("xcall/v1/android".utf8) + transcript,
+            authenticating: Data("vitoconnect/v1/android".utf8) + transcript,
             using: preSharedKey
         ) else { throw WireError.malformed }
         let remote = try P256.KeyAgreement.PublicKey(x963Representation: serverBytes)
         let shared = try clientKey.sharedSecretFromKeyAgreement(with: remote)
         let salt = Data(HMAC<SHA256>.authenticationCode(
-            for: Data("xcall/v1/kdf".utf8) + transcript, using: preSharedKey
+            for: Data("vitoconnect/v1/kdf".utf8) + transcript, using: preSharedKey
         ))
         outgoing = shared.hkdfDerivedSymmetricKey(
-            using: SHA256.self, salt: salt, sharedInfo: Data("xcall/v1/c2a".utf8), outputByteCount: 32
+            using: SHA256.self, salt: salt, sharedInfo: Data("vitoconnect/v1/c2a".utf8), outputByteCount: 32
         )
         incoming = shared.hkdfDerivedSymmetricKey(
-            using: SHA256.self, salt: salt, sharedInfo: Data("xcall/v1/a2c".utf8), outputByteCount: 32
+            using: SHA256.self, salt: salt, sharedInfo: Data("vitoconnect/v1/a2c".utf8), outputByteCount: 32
         )
         next = shared.hkdfDerivedSymmetricKey(
-            using: SHA256.self, salt: salt, sharedInfo: Data("xcall/v1/next".utf8), outputByteCount: 32
+            using: SHA256.self, salt: salt, sharedInfo: Data("vitoconnect/v1/next".utf8), outputByteCount: 32
         ).withUnsafeBytes { Data($0) }
     }
 

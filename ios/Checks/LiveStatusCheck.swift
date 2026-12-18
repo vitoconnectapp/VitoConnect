@@ -176,11 +176,11 @@ enum LiveStatusCheck {
         let rawPhone = WidgetConnection.HistoryAction(kind: .call, section: .calls, token: "+12025550123")
         precondition(WidgetConnection.HistoryAction(url: rawPhone.url) == nil)
 
-        let normal = "group.app.xcall.relay"
-        precondition(WidgetConnection.groupIdentifiers(bundleID: "app.xcall.relay.widgets", configured: normal) == [normal])
-        for bundleID in ["app.xcall.relay.TEAM", "app.xcall.relay.TEAM.widgets"] {
+        let normal = "group.app.vitoconnect.ios"
+        precondition(WidgetConnection.groupIdentifiers(bundleID: "app.vitoconnect.ios.widgets", configured: normal) == [normal])
+        for bundleID in ["app.vitoconnect.ios.TEAM", "app.vitoconnect.ios.TEAM.widgets"] {
             precondition(WidgetConnection.groupIdentifiers(bundleID: bundleID, configured: normal) ==
-                         ["group.app.xcall.relay.TEAM", normal])
+                         ["group.app.vitoconnect.ios.TEAM", normal])
         }
     }
 }

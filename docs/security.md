@@ -1,11 +1,11 @@
-# vitoconnect security and device verification
+# VitoConnect security and device verification
 
 The Android phone owner controls the relay. Android provides the approved call, SMS and contact data. Authenticated sessions carry enabled categories to the linked receiver over Bluetooth or the internet. The iPhone keeps its local copy in app-private storage. Both apps support unlinking, which should be performed on both phones when decommissioning a pair.
 
 ```mermaid
 flowchart LR
   Data[Android phone data] -->|Owner-approved categories| Relay[Visible Android relay]
-  Relay <-->|Authenticated encrypted BLE| Phone[vitoconnect receiver on iPhone or Android]
+  Relay <-->|Authenticated encrypted BLE| Phone[VitoConnect receiver on iPhone or Android]
   Phone -->|Protected copy| Cache[iPhone storage]
   Phone -->|System-controlled preview| Notifications[iOS notifications]
 ```
@@ -23,7 +23,7 @@ flowchart LR
 
 ## Call control and call audio
 
-Call control uses Android's answer-calls and phone permissions under the separate **Call control** switch. Call audio needs a component that vitoconnect starts through the phone's own Wireless debugging connection. It runs as the shell user until Android restarts, because Android lets that user capture call audio. On phones with Android's call audio interception devices, it can also send the iPhone microphone into the call.
+Call control uses Android's answer-calls and phone permissions under the separate **Call control** switch. Call audio needs a component that VitoConnect starts through the phone's own Wireless debugging connection. It runs as the shell user until Android restarts, because Android lets that user capture call audio. On phones with Android's call audio interception devices, it can also send the iPhone microphone into the call.
 
 | Risk | Control | Check |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ Call control uses Android's answer-calls and phone permissions under the separat
 | Nearby observer hears a call | Each call gets a fresh 32-byte audio key over the authenticated link. Packets use AES-256-GCM with direction-separated nonces and replay rejection. | Capture BLE traffic during a call and verify that no audio is recoverable |
 | Audio reaches the iPhone without the owner's intent | Only a call answered or placed from the iPhone moves its audio. Calls answered on Android keep their audio there. | Answer on Android while linked and verify that the iPhone shows the call ended elsewhere |
 | Caller identity appears on the iPhone lock screen | The iOS call screen shows the name and number when **Caller number** is enabled, like a normal phone call. Fallback call notifications stay generic. | Ring a locked iPhone with and without **Caller number** |
-| The component outlives the owner's wish | Restarting Android stops it. Removing vitoconnect under **Paired devices** in Wireless debugging prevents restarts. | Restart Android and verify that call audio reports stopped |
+| The component outlives the owner's wish | Restarting Android stops it. Removing VitoConnect under **Paired devices** in Wireless debugging prevents restarts. | Restart Android and verify that call audio reports stopped |
 
 An onlooker who captures the live pairing QR obtains the pairing credential. Treat it like a password and unpair on Android if it is exposed. Separate session keys protect earlier captured traffic from later exposure of the pairing credential. Device access, Android battery policy, iOS background limits and intentional radio interference affect availability.
 

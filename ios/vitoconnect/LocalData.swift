@@ -772,7 +772,7 @@ enum LocalVault {
 
     private static let query: [String: Any] = [
         kSecClass as String: kSecClassGenericPassword,
-        kSecAttrService as String: "app.xcall.relay.pairing",
+        kSecAttrService as String: "app.vitoconnect.ios.pairing",
         kSecAttrAccount as String: "android"
     ]
 
@@ -1091,7 +1091,7 @@ enum LocalVault {
         let files = FileManager.default
         var directory = try files.url(for: .applicationSupportDirectory, in: .userDomainMask,
                                       appropriateFor: nil, create: true)
-            .appendingPathComponent("Xcall", isDirectory: true)
+            .appendingPathComponent("VitoConnect", isDirectory: true)
         try files.createDirectory(at: directory, withIntermediateDirectories: true)
         var attributes = URLResourceValues()
         attributes.isExcludedFromBackup = true

@@ -8,7 +8,7 @@ import com.google.android.material.button.MaterialButton
 internal class SenderSupportActivity : SupportActivity() {
     override fun customize(screen: View, feedback: MaterialButton, star: MaterialButton) {
         feedback.setOnClickListener { button ->
-            val channel = Intent(Intent.ACTION_VIEW, "https://t.me/vitoconnectapp".toUri())
+            val channel = Intent(Intent.ACTION_VIEW, "https://t.me/mhdi_fa8".toUri())
             runCatching { startActivity(channel) }.onFailure { (button as MaterialButton).text = button.hint }
         }
     }

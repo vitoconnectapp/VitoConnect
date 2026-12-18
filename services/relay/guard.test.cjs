@@ -22,7 +22,7 @@ const {verifyTicket}=require('./ticket.mjs')
 const {overflow}=require('./overflow.cjs')
 const key=generateKeyPairSync('ed25519').privateKey.export({format:'pem',type:'pkcs8'})
 const id=randomBytes(32).toString('base64')
-const room='a'.repeat(64),auth='EZ s '+room
+const room='a'.repeat(64),auth='VC s '+room
 const ip='192.0.2.1'
 function fixture(t,real=false){
   const guard=new Access(':memory:',key,real?undefined:async()=>({role:'s',key:id,method:'play'}))
@@ -34,8 +34,8 @@ test('challenge and signed socket ticket each work once and only for the chosen 
   const {nonce}=g.challenge(id,ip)
   const {ticket}=await g.issue({id,nonce,auth},ip)
   await assert.rejects(g.issue({id,nonce,auth},ip))
-  assert.equal(await g.redeem(ticket,'EZ r '+room),null)
-  assert.equal(await g.redeem(ticket,'EZ s '+'0'.repeat(64)),null)
+  assert.equal(await g.redeem(ticket,'VC r '+room),null)
+  assert.equal(await g.redeem(ticket,'VC s '+'0'.repeat(64)),null)
   assert.ok(await g.redeem(ticket,auth))
   assert.equal(await g.redeem(ticket,auth),null)
   assert.equal(await verifyTicket(ticket,auth),null)
@@ -45,7 +45,7 @@ test('unverified installation, incorrect role and stale nonce get no ticket',asy
   const {nonce}=g.challenge(id,ip)
   await assert.rejects(g.issue({id,nonce,auth,platform:'android',pkg:'app.vitoconnect.android'},ip))
   const f=fixture(t)
-  await assert.rejects(f.issue({id,nonce:f.challenge(id,ip).nonce,auth:'EZ r '+room},ip))
+  await assert.rejects(f.issue({id,nonce:f.challenge(id,ip).nonce,auth:'VC r '+room},ip))
   const expired=f.challenge(id,ip).nonce
   f.pending.get(expired).exp=1
   await assert.rejects(f.issue({id,nonce:expired,auth},ip))
@@ -64,7 +64,7 @@ for(const platform of ['android','ios'])test(platform+' receiver signs a fresh c
     const payload=Buffer.from('vitoconnect/v2\n'+nonce+'\n'+id+'\n'+auth)
     let signature
     if(apple){
-      const data=Buffer.concat([hash('SB858X98F2.app.xcall.relay'),Buffer.from([0,0,0,0,counter])])
+      const data=Buffer.concat([hash('SB858X98F2.app.vitoconnect.ios'),Buffer.from([0,0,0,0,counter])])
       const sig=sign('sha256',hash(Buffer.concat([data,hash(payload)])),privateKey)
       // CBOR map with two byte strings in the App Attest assertion format.
       signature=Buffer.concat([Buffer.from([0xa2,0x69]),Buffer.from('signature'),Buffer.from([0x58,sig.length]),sig,
@@ -72,7 +72,7 @@ for(const platform of ['android','ios'])test(platform+' receiver signs a fresh c
     }else signature=sign('sha256',payload,privateKey)
     return g.issue({id,nonce,auth,platform,signature:signature.toString('base64'),publicKey:record.key,pkg:'app.vitoconnect.receiver'},ip)
   }
-  const receive='EZ r '+room
+  const receive='VC r '+room
   const {ticket}=await request(receive,1)
   assert.ok(await g.redeem(ticket,receive))
   if(apple)await assert.rejects(request(receive,1))

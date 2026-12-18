@@ -4,9 +4,9 @@ services:
     restart: unless-stopped
     command: ["node", "/app/standalone.cjs"]
     environment:
-      EZ_PROXY: "1"
-      EZ_TURN_METER: "1"
-      EZ_TURN_KEY_FILE: /run/vitoconnect/key
+      VITOCONNECT_PROXY: "1"
+      VITOCONNECT_TURN_METER: "1"
+      VITOCONNECT_TURN_KEY_FILE: /run/vitoconnect/key
     ports:
       - "127.0.0.1:8841:8841"
     user: "65534:65534"

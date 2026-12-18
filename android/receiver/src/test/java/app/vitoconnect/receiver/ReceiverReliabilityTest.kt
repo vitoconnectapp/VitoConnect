@@ -17,10 +17,10 @@ class ReceiverReliabilityTest {
     @Test fun connectionAdviceMatchesTheObservedFailure() {
         val reply = LinkSignal(LinkStage.ROUND_TRIP)
         assertNull(reply.recoveryHint(true))
-        assertEquals("ez_link_check_reply", reply.copy(issue = LinkIssue.TIMEOUT).recoveryHint(false))
-        assertEquals("ez_link_check_restricted", reply.copy(issue = LinkIssue.TIMEOUT).recoveryHint(true))
-        assertEquals("ez_link_check_allow", LinkSignal(LinkStage.PREREQUISITES, LinkIssue.PERMISSION_DENIED).recoveryHint(true))
-        assertEquals("ez_link_check_pair", LinkSignal(LinkStage.AUTHENTICATION, LinkIssue.AUTH_FAILED).recoveryHint(false))
+        assertEquals("vitoconnect_link_check_reply", reply.copy(issue = LinkIssue.TIMEOUT).recoveryHint(false))
+        assertEquals("vitoconnect_link_check_restricted", reply.copy(issue = LinkIssue.TIMEOUT).recoveryHint(true))
+        assertEquals("vitoconnect_link_check_allow", LinkSignal(LinkStage.PREREQUISITES, LinkIssue.PERMISSION_DENIED).recoveryHint(true))
+        assertEquals("vitoconnect_link_check_pair", LinkSignal(LinkStage.AUTHENTICATION, LinkIssue.AUTH_FAILED).recoveryHint(false))
     }
 
     @Test fun reconnectTapsShareTheOriginalScanDeadline() {

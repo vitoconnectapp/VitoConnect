@@ -82,7 +82,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         if IOSUpdatePolicy.requiresCachedUpdate { return "Update Required" }
         if relay.status != .connected { return "Connect to your Android to make calls." }
         if !relay.receivedCapabilities { return "Waiting for your Android to connect" }
-        if !relay.canDial { return "Turn on Call control in vitoconnect on Android to call from iPhone." }
+        if !relay.canDial { return "Turn on Call control in VitoConnect on Android to call from iPhone." }
         if relay.phoneCall != nil || relay.activeCall != nil || relay.hasPendingDial { return "Finish your current call first." }
         if relay.awaitingSIMStatus { return "Waiting for your Android to connect" }
         if relay.audioMode != .twoWay { return "Enable Two-way Call Audio in VitoConnect on the sending Android to make calls." }

@@ -65,9 +65,9 @@ internal object InternetRoutes {
 
     // Each group identifies one rendezvous room namespace. Aliases never create a second room.
     val hosts = listOf(
-        listOf("signal.nian.trade"),
-        listOf("connect.nian.trade", "vitoconnect-connect.ehsatnb.workers.dev"),
-        listOf("connect-backup.nian.trade", "vitoconnect-connect-backup.e1gszq85ysqhuo635nweegodhk-wo.workers.dev")
+        listOf("signal.vitoconnect.app"),
+        listOf("connect.vitoconnect.app", "vitoconnect-connect.vitoconnectapp.workers.dev"),
+        listOf("connect-backup.vitoconnect.app", "vitoconnect-connect-backup.vitoconnectapp.workers.dev")
     )
     private val probe = OkHttpClient.Builder().followRedirects(false).callTimeout(5, TimeUnit.SECONDS).build()
     private val handler by lazy { Handler(Looper.getMainLooper()) }
@@ -113,7 +113,7 @@ internal object InternetRoutes {
                 val role = if (app.packageName == "app.vitoconnect.android") "s" else "r"
                 val room = java.security.MessageDigest.getInstance("SHA-256")
                     .digest(java.util.UUID.randomUUID().toString().toByteArray()).joinToString("") { "%02x".format(it) }
-                RelayProof.issue(app, "EZ $role $room").getString("ticket").startsWith("v2.")
+                RelayProof.issue(app, "VC $role $room").getString("ticket").startsWith("v2.")
             }.getOrDefault(false)
             handler.post {
                 verified = ok

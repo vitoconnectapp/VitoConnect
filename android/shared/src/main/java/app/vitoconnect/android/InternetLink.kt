@@ -131,7 +131,7 @@ internal class InternetLink(
         authorize(first, initial = true)
     }
 
-    private val authorization get() = "EZ " + (if (sender) "s" else "r") + " " + secrets.keys.joinToString(" ")
+    private val authorization get() = "VC " + (if (sender) "s" else "r") + " " + secrets.keys.joinToString(" ")
 
     private fun authorize(index: Int, initial: Boolean = false) {
         if (ticketPending || stopped || socket != null) return
@@ -220,9 +220,9 @@ internal class InternetLink(
         if (index in usedHubs || now >= ticketDeadline) { authorize(index); return }
         usedHubs.add(index)
         val request = Request.Builder().url("wss://${InternetRoutes.host(index)}/v1/link")
-            .header("Authorization", authorization).header("X-EZ-Ticket", checkNotNull(ticket))
-            .apply { if (index == 0) header("X-EZ-Turn", "1") }
-            .apply { if (useRelay) header("X-EZ-Relay", "retry") }.build()
+            .header("Authorization", authorization).header("X-VC-Ticket", checkNotNull(ticket))
+            .apply { if (index == 0) header("X-VC-Turn", "1") }
+            .apply { if (useRelay) header("X-VC-Relay", "retry") }.build()
         if (!sender) {
             receiverIndex = index
             handler.removeCallbacks(switchHub)
@@ -321,11 +321,11 @@ internal class InternetLink(
         key = requireNotNull(secrets[room])
         matchedRoom = room
         val servers = mutableListOf(PeerConnection.IceServer.builder(
-            listOf("stun:turn.nian.trade:3478", "stun:stun.cloudflare.com:3478")).createIceServer())
+            listOf("stun:turn.vitoconnect.app:3478", "stun:stun.cloudflare.com:3478")).createIceServer())
         val independent = index == 0 && config.optString("provider") != "cloudflare"
         relayOffered = config.has("username")
         if (relayOffered) {
-            val host = if (independent) "turn.nian.trade" else "turn.cloudflare.com"
+            val host = if (independent) "turn.vitoconnect.app" else "turn.cloudflare.com"
             val fallback = if (independent) "turn:$host:3478?transport=tcp" else "turns:$host:443?transport=tcp"
             servers += PeerConnection.IceServer.builder(listOf("turn:$host:3478?transport=udp",
                 "turns:$host:5349?transport=tcp", fallback))

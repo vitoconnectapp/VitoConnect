@@ -102,7 +102,7 @@ struct CallBackMissedCallIntent: AppIntent {
         }
         _ = try await connectedSiriRelay()
         guard relay.canDial else {
-            return .result(dialog: "Allow call control in vitoconnect on Android.")
+            return .result(dialog: "Allow call control in VitoConnect on Android.")
         }
         guard relay.activeCall == nil, relay.phoneCall == nil else {
             return .result(dialog: "Finish your current call first.")
@@ -234,7 +234,7 @@ struct CallThroughAndroidIntent: AppIntent {
         }
         let relay = try await connectedSiriRelay()
         guard relay.canDial else {
-            return .result(dialog: "Allow call control in vitoconnect on Android.")
+            return .result(dialog: "Allow call control in VitoConnect on Android.")
         }
         guard relay.activeCall == nil, relay.phoneCall == nil else {
             return .result(dialog: "Finish your current call first.")
@@ -289,7 +289,7 @@ struct SendAndroidSMSIntent: AppIntent {
         }
         let relay = try await connectedSiriRelay()
         guard relay.canSendSMS else {
-            return .result(dialog: "Turn on Send SMS in vitoconnect on the sending phone.")
+            return .result(dialog: "Turn on Send SMS in VitoConnect on the sending phone.")
         }
         guard !relay.sendingSMS else {
             return .result(dialog: "VitoConnect is already sending an SMS. Try again when it finishes.")

@@ -261,7 +261,7 @@ open class ReceiverActivity : AppCompatActivity() {
         } else {
             ModalSheetBuilder(this).setMessage(R.string.r_scan_camera_permission)
                 .setPositiveButton(R.string.r_choose_qr) { _, _ -> choosePhoto() }
-                .setNeutralButton(R.string.ez_settings) { _, _ -> openAppSettings() }
+                .setNeutralButton(R.string.vitoconnect_settings) { _, _ -> openAppSettings() }
                 .setNegativeButton(android.R.string.cancel, null).show()
         }
     }
@@ -461,10 +461,10 @@ open class ReceiverActivity : AppCompatActivity() {
         toolbarBrand = brand
         addView(brand, Toolbar.LayoutParams(-2, -2, Gravity.START or Gravity.CENTER_VERTICAL))
         if (this@ReceiverActivity !is IncomingCallActivity) {
-            toolbarSettings = iconButton(R.drawable.ic_settings, getString(R.string.ez_settings)) { showSettings(true) }.apply {
+            toolbarSettings = iconButton(R.drawable.ic_settings, getString(R.string.vitoconnect_settings)) { showSettings(true) }.apply {
                 layoutParams = ViewGroup.LayoutParams(dp(48), dp(48))
             }
-            menu.add(0, SETTINGS, 0, R.string.ez_settings).apply {
+            menu.add(0, SETTINGS, 0, R.string.vitoconnect_settings).apply {
                 actionView = toolbarSettings
                 setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
             }
@@ -496,7 +496,7 @@ open class ReceiverActivity : AppCompatActivity() {
         addView(column().apply {
             gravity = Gravity.CENTER_HORIZONTAL
             setPaddingRelative(dp(24), dp(24), dp(24), dp(24))
-            pairingTitle = heading(getString(R.string.ez_pair_phones), R.style.TextAppearance_vitoconnect_DisplaySmall).apply {
+            pairingTitle = heading(getString(R.string.vitoconnect_pair_phones), R.style.TextAppearance_vitoconnect_DisplaySmall).apply {
                 gravity = Gravity.CENTER
                 setTextColor(Color.WHITE)
             }
@@ -519,7 +519,7 @@ open class ReceiverActivity : AppCompatActivity() {
 
             scanButton = pairingButton(getString(R.string.r_scan_qr), click = ::camera)
             photoButton = pairingButton(getString(R.string.r_choose_qr), secondary = true, click = ::choosePhoto)
-            cancelButton = pairingButton(getString(R.string.ez_cancel_pairing), secondary = true, click = ::cancelPairing)
+            cancelButton = pairingButton(getString(R.string.vitoconnect_cancel_pairing), secondary = true, click = ::cancelPairing)
             pairingRecovery = pairingButton("", click = ::recoverConnection)
             addView(scanButton, fullWidth(top = 20))
             addView(pairingRecovery, fullWidth(top = 20))
@@ -760,7 +760,7 @@ open class ReceiverActivity : AppCompatActivity() {
         val messages = activeTab == Destination.MESSAGES
         val selected = messages && selectingSms
         val dialog = ModalSheetBuilder(this).setTitle(activeTab.title)
-            .setNegativeButton(R.string.ez_close, null).create()
+            .setNegativeButton(R.string.vitoconnect_close, null).create()
         val actions = column()
         fun action(title: Int, enabled: Boolean = true, run: () -> Unit) {
             actions.addView(dialog.menuButton(getString(title)) {
@@ -781,7 +781,7 @@ open class ReceiverActivity : AppCompatActivity() {
                 action(R.string.sms_blocked) { setSmsFilter("blocked") }
             }
         }
-        if (!selected) action(R.string.ez_settings) { showSettings(true) }
+        if (!selected) action(R.string.vitoconnect_settings) { showSettings(true) }
         dialog.setBody(actions)
         dialog.show()
     }
@@ -903,7 +903,7 @@ open class ReceiverActivity : AppCompatActivity() {
         }
         if (activeTab == Destination.CALLS && !settingsBack.isEnabled &&
             state.paired && state.inCall == null && !state.pendingCall) {
-            support.remind(R.string.ez_support_prompt, R.string.ez_support_action, android.R.string.cancel, ::openSupport)
+            support.remind(R.string.vitoconnect_support_prompt, R.string.vitoconnect_support_action, android.R.string.cancel, ::openSupport)
         }
     }
 
@@ -1141,7 +1141,7 @@ open class ReceiverActivity : AppCompatActivity() {
             permissionNeeded -> bluetoothPermissionTitle()
             invalid -> R.string.r_pair_invalid_code
             timedOut -> R.string.r_pair_timed_out
-            else -> R.string.ez_pair_phones
+            else -> R.string.vitoconnect_pair_phones
         })
         pairingStatus.updateText(when {
             openingQR -> getString(R.string.r_reading_code)
@@ -1158,7 +1158,7 @@ open class ReceiverActivity : AppCompatActivity() {
         photoButton.isEnabled = !openingQR
         scanButton.setText(if (invalid || timedOut) R.string.r_pair_scan_again else R.string.r_scan_qr)
         photoButton.setText(when {
-            permissionNeeded -> R.string.ez_cancel
+            permissionNeeded -> R.string.vitoconnect_cancel
             timedOut -> R.string.r_pair_back
             else -> R.string.r_choose_qr
         })
@@ -1818,12 +1818,12 @@ open class ReceiverActivity : AppCompatActivity() {
     }
 
     private fun buildSettings() = ScrollView(this).apply {
-        ViewCompat.setAccessibilityPaneTitle(this, getString(R.string.ez_settings))
+        ViewCompat.setAccessibilityPaneTitle(this, getString(R.string.vitoconnect_settings))
         settingsContent = column().apply {
             setPaddingRelative(dp(24), dp(8), dp(24), dp(24))
-            addView(heading(getString(R.string.ez_settings), R.style.TextAppearance_vitoconnect_HeadlineLarge), fullWidth(bottom = 12))
+            addView(heading(getString(R.string.vitoconnect_settings), R.style.TextAppearance_vitoconnect_HeadlineLarge), fullWidth(bottom = 12))
             addView(column().apply {
-                addView(settingsHeading(R.string.ez_section_connection), fullWidth(bottom = 6))
+                addView(settingsHeading(R.string.vitoconnect_section_connection), fullWidth(bottom = 6))
                 settingsConnectionCard = card(16).apply {
                     setCardBackgroundColor(color(MaterialR.attr.colorPrimaryContainer))
                     addView(column().apply {
@@ -1846,13 +1846,13 @@ open class ReceiverActivity : AppCompatActivity() {
                     settingsRecovery = SettingRow(R.drawable.ic_bluetooth, "", click = ::recoverConnection)
                     addView(settingsRecovery)
                     routeSetting = SettingRow(R.drawable.receiver_internet,
-                        resources.getStringArray(R.array.ez_internet_route)[0], click = {
-                            internetOptions(R.array.ez_internet_route,
+                        resources.getStringArray(R.array.vitoconnect_internet_route)[0], click = {
+                            internetOptions(R.array.vitoconnect_internet_route,
                                 { ReceiverService.current?.internetState() ?: RouteState.INACTIVE },
                                 { ReceiverService.current?.tryInternet() ?: RouteState.INACTIVE },
                                 { ReceiverService.current?.internetPath() })
                         })
-                    val routeLabels = resources.getStringArray(R.array.ez_internet_route)
+                    val routeLabels = resources.getStringArray(R.array.vitoconnect_internet_route)
                     routeSetting.watchRoute {
                         val route = ReceiverService.current?.internetState() ?: RouteState.INACTIVE
                         routeSetting.updateDetail(routeLabels[route.label])
@@ -1863,7 +1863,7 @@ open class ReceiverActivity : AppCompatActivity() {
                 addView(settingsConnectionCard, fullWidth(bottom = 14))
                 // A server check only verifies this installation. It needs no pairing key.
                 serverCheckCard = settingsGroup {
-                    val labels = resources.getStringArray(R.array.ez_internet_route)
+                    val labels = resources.getStringArray(R.array.vitoconnect_internet_route)
                     lateinit var check: SettingRow
                     fun refresh() = check.updateDetail(InternetRoutes.report(labels).ifBlank { labels[21] })
                     check = SettingRow(R.drawable.receiver_internet, labels[13]) {
@@ -1879,12 +1879,12 @@ open class ReceiverActivity : AppCompatActivity() {
             })
 
             pairedSettings = column().apply {
-                addView(settingsHeading(R.string.ez_section_notifications), fullWidth())
+                addView(settingsHeading(R.string.vitoconnect_section_notifications), fullWidth())
                 addView(settingsGroup {
                     addView(SettingRow(R.drawable.ic_notifications, getString(R.string.r_calls_and_alerts),
                         opensPage = true, click = ::showAlerts).apply { updateDetail(getString(R.string.r_calls_and_alerts_detail)) })
                 }, fullWidth(top = 6, bottom = 18))
-                addView(settingsHeading(R.string.ez_tools_title), fullWidth())
+                addView(settingsHeading(R.string.vitoconnect_tools_title), fullWidth())
                 addView(settingsGroup {
                     senderBattery = SettingRow(R.drawable.ic_battery, getString(R.string.r_sender_battery), click = null)
                     addView(senderBattery)
@@ -1896,9 +1896,9 @@ open class ReceiverActivity : AppCompatActivity() {
                             isChecked = state.senderInternet == true
                             ModalSheetBuilder(this@ReceiverActivity)
                                 .setTitle(R.string.r_enable_internet)
-                                .setMessage(R.string.ez_tools_confirm_radio)
-                                .setNegativeButton(R.string.ez_cancel, null)
-                                .setPositiveButton(R.string.ez_continue) { _, _ ->
+                                .setMessage(R.string.vitoconnect_tools_confirm_radio)
+                                .setNegativeButton(R.string.vitoconnect_cancel, null)
+                                .setPositiveButton(R.string.vitoconnect_continue) { _, _ ->
                                     ReceiverService.current?.setSenderInternet(enabled)
                                 }.apply {
                                     if (enabled && state.senderInternetToggle == true) {
@@ -1921,7 +1921,7 @@ open class ReceiverActivity : AppCompatActivity() {
                         addView(internetSwitch, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(8) })
                     }
                     addView(enableInternet)
-                    addView(SettingRow(R.drawable.ic_status, getString(R.string.ez_tools_title), opensPage = true) {
+                    addView(SettingRow(R.drawable.ic_status, getString(R.string.vitoconnect_tools_title), opensPage = true) {
                         startActivity(Intent(this@ReceiverActivity, PhoneToolsActivity::class.java))
                     })
                 }, fullWidth(top = 6))
@@ -1931,7 +1931,7 @@ open class ReceiverActivity : AppCompatActivity() {
                 addView(networkNote, fullWidth(top = 8))
 
             }
-            addView(settingsHeading(R.string.ez_section_sharing), fullWidth())
+            addView(settingsHeading(R.string.vitoconnect_section_sharing), fullWidth())
             addView(settingsGroup {
                 syncSetting = SettingRow(R.drawable.receiver_sync, getString(R.string.r_sync), opensPage = true) {
                     ReceiverService.current?.sync()
@@ -1945,21 +1945,21 @@ open class ReceiverActivity : AppCompatActivity() {
                 })
             }, fullWidth(top = 6, bottom = 18))
             addView(pairedSettings, fullWidth(bottom = 18))
-            addView(settingsHeading(R.string.ez_section_advanced), fullWidth())
+            addView(settingsHeading(R.string.vitoconnect_section_advanced), fullWidth())
             addView(settingsGroup {
-                addView(SettingRow(R.drawable.ic_language, getString(R.string.ez_language), opensPage = true) {
-                    showVitoConnectLanguage(getString(R.string.ez_language))
+                addView(SettingRow(R.drawable.ic_language, getString(R.string.vitoconnect_language), opensPage = true) {
+                    showVitoConnectLanguage(getString(R.string.vitoconnect_language))
                 }.apply { updateDetail(languageName()) })
-                val appearanceOptions = R.array.ez_appearance_modes
+                val appearanceOptions = R.array.vitoconnect_appearance_modes
                 lateinit var appearance: SettingRow
-                appearance = SettingRow(R.drawable.ic_settings, getString(R.string.ez_appearance), opensPage = true) {
-                    showVitoConnectAppearance(R.string.ez_appearance, appearanceOptions) {
+                appearance = SettingRow(R.drawable.ic_settings, getString(R.string.vitoconnect_appearance), opensPage = true) {
+                    showVitoConnectAppearance(R.string.vitoconnect_appearance, appearanceOptions) {
                         appearance.updateDetail(appearanceName(appearanceOptions))
                     }
                 }.apply { updateDetail(appearanceName(appearanceOptions)) }
                 addView(appearance)
             }, fullWidth(top = 6, bottom = 18))
-            addView(settingsHeading(R.string.ez_section_troubleshooting), fullWidth())
+            addView(settingsHeading(R.string.vitoconnect_section_troubleshooting), fullWidth())
             addView(settingsGroup {
                 testSetting = SettingRow(R.drawable.receiver_check, getString(R.string.r_test)) { testConnection() }
                 addView(testSetting)
@@ -1973,21 +1973,21 @@ open class ReceiverActivity : AppCompatActivity() {
                             .setNeutralButton(R.string.r_battery_saver) { _, _ ->
                                 openSystemSettings(XiaomiBackground.batterySaver(packageName, getString(R.string.r_receiver_name)))
                             }
-                            .setNegativeButton(R.string.ez_close, null).show()
+                            .setNegativeButton(R.string.vitoconnect_close, null).show()
                     }.also { backgroundSetting = it })
                 }
                 addView(SettingRow(R.drawable.receiver_send, getString(R.string.r_share_call_audio_report),
                     opensPage = true, click = ::shareCallAudioReport))
             }, fullWidth(top = 6, bottom = 18))
-            addView(settingsHeading(R.string.ez_section_about), fullWidth())
+            addView(settingsHeading(R.string.vitoconnect_section_about), fullWidth())
             addView(settingsGroup {
                 if (!BuildConfig.PLAY_DISTRIBUTION) {
-                    addView(SettingRow(R.drawable.receiver_sync, getString(R.string.ez_update_check), opensPage = true) {
+                    addView(SettingRow(R.drawable.receiver_sync, getString(R.string.vitoconnect_update_check), opensPage = true) {
                         appUpdates.check()
-                    }.apply { updateDetail(getString(R.string.ez_update_detail)) })
+                    }.apply { updateDetail(getString(R.string.vitoconnect_update_detail)) })
                 }
-                addView(SettingRow(R.drawable.ic_support, getString(R.string.ez_support_title), opensPage = true,
-                    click = ::openSupport).apply { updateDetail(getString(R.string.ez_support_optional)) })
+                addView(SettingRow(R.drawable.ic_support, getString(R.string.vitoconnect_support_title), opensPage = true,
+                    click = ::openSupport).apply { updateDetail(getString(R.string.vitoconnect_support_optional)) })
             }, fullWidth(top = 6))
             forgetSettings = MaterialButton(androidx.appcompat.view.ContextThemeWrapper(
                 this@ReceiverActivity, R.style.ThemeOverlay_vitoconnect_TextButton)).apply {
@@ -1999,7 +1999,7 @@ open class ReceiverActivity : AppCompatActivity() {
             val packageInfo = packageManager.getPackageInfo(packageName, 0)
             packageInfo.versionName?.let { version ->
                 val installed = "$version (${PackageInfoCompat.getLongVersionCode(packageInfo)})"
-                addView(label(getString(R.string.ez_installed_version, installed),
+                addView(label(getString(R.string.vitoconnect_installed_version, installed),
                     R.style.TextAppearance_vitoconnect_BodyMedium, MaterialR.attr.colorOnSurfaceVariant).apply {
                     gravity = Gravity.CENTER
                 }, fullWidth(top = 16))
@@ -2049,7 +2049,7 @@ open class ReceiverActivity : AppCompatActivity() {
                     }
                     addView(microphoneSetting)
         }, fullWidth())
-        finishSetupAlerts = button(getString(R.string.ez_continue), R.drawable.receiver_forward) { showSettings(false) }
+        finishSetupAlerts = button(getString(R.string.vitoconnect_continue), R.drawable.receiver_forward) { showSettings(false) }
         addView(finishSetupAlerts, fullWidth(top = 16))
     }
 
@@ -2060,7 +2060,7 @@ open class ReceiverActivity : AppCompatActivity() {
     private val alwaysAskForCallSim get() = callSimPreferences.getBoolean("always_ask_sim", false)
 
     private fun callSimSetting(): SettingRow {
-        val options = intArrayOf(R.string.ez_sim_default, R.string.r_sim_always_ask)
+        val options = intArrayOf(R.string.vitoconnect_sim_default, R.string.r_sim_always_ask)
         lateinit var row: SettingRow
         row = SettingRow(R.drawable.tools_sim, getString(R.string.r_call_sim), opensPage = true) {
             ModalSheetBuilder(this).setTitle(R.string.r_call_sim)
@@ -2133,7 +2133,7 @@ open class ReceiverActivity : AppCompatActivity() {
         settingsContent.isVisible = !alertsOpen
         alertsContent.isVisible = alertsOpen
         ViewCompat.setAccessibilityPaneTitle(settingsScreen,
-            getString(if (alertsOpen) R.string.r_calls_and_alerts else R.string.ez_settings))
+            getString(if (alertsOpen) R.string.r_calls_and_alerts else R.string.vitoconnect_settings))
         pairedSettings.isVisible = paired
         forgetSettings.isVisible = paired
         settingsConnectionCard.isVisible = paired
@@ -2166,7 +2166,7 @@ open class ReceiverActivity : AppCompatActivity() {
                 it == getString(R.string.r_active_bt) || it == getString(R.string.r_sync_progress)
         }.orEmpty()
         val route = ReceiverService.current?.internetState() ?: RouteState.INACTIVE
-        routeSetting.updateDetail(resources.getStringArray(R.array.ez_internet_route)[route.label])
+        routeSetting.updateDetail(resources.getStringArray(R.array.vitoconnect_internet_route)[route.label])
         settingsLinkTitle.updateText(getString(title))
         settingsLinkDetail.updateText(detail)
         settingsLinkDetail.isVisible = detail.isNotEmpty()
@@ -2368,7 +2368,7 @@ open class ReceiverActivity : AppCompatActivity() {
     private fun confirmForget() {
         ModalSheetBuilder(this).setTitle(R.string.r_forget_sender_title)
             .setMessage(R.string.r_remove_details)
-            .setNegativeButton(R.string.ez_cancel, null).setDestructiveButton(R.string.ez_forget) { _, _ ->
+            .setNegativeButton(R.string.vitoconnect_cancel, null).setDestructiveButton(R.string.vitoconnect_forget) { _, _ ->
                 val running = ReceiverService.current
                 if (running != null) running.forget()
                 else runCatching { ReceiverVault(this).clear(); pairKey.forget() }.onSuccess {
@@ -2713,7 +2713,7 @@ open class ReceiverActivity : AppCompatActivity() {
                             failure = getString(audioIssue)
                             if (audioIssue == R.string.r_dial_microphone_needed && !shouldShowRequestPermissionRationale(permission.RECORD_AUDIO)) {
                                 ModalSheetBuilder(this).setMessage(audioIssue)
-                                    .setPositiveButton(R.string.ez_settings) { _, _ -> openAppSettings() }
+                                    .setPositiveButton(R.string.vitoconnect_settings) { _, _ -> openAppSettings() }
                                     .setNegativeButton(android.R.string.cancel, null).show()
                             }
                         } else {
@@ -2739,7 +2739,7 @@ open class ReceiverActivity : AppCompatActivity() {
             }
             if (callSimChoiceRequired(state.simRoutes, alwaysAskForCallSim)) {
                 val lines = state.simRoutes?.available(calls = true).orEmpty()
-                if (lines.isNotEmpty()) ModalSheetBuilder(this).setTitle(R.string.ez_sim_choose)
+                if (lines.isNotEmpty()) ModalSheetBuilder(this).setTitle(R.string.vitoconnect_sim_choose)
                     .setItems(lines.map { it.label }.toTypedArray()) { _, index -> confirmCall(lines[index].id) }
                     .setNegativeButton(android.R.string.cancel, null).show()
             } else confirmCall(simPicker.request)
@@ -2758,7 +2758,7 @@ open class ReceiverActivity : AppCompatActivity() {
             val valid = carrier || receiverDialNumber(typed) != null
             val mustChooseSim = !carrier && callSimChoiceRequired(state.simRoutes, alwaysAskForCallSim)
             val canChooseSim = state.simRoutes?.available(calls = true)?.isNotEmpty() == true
-            call.setText(if (carrier) R.string.ez_tools_ussd else R.string.r_call)
+            call.setText(if (carrier) R.string.vitoconnect_tools_ussd else R.string.r_call)
             val contactTitle = contact?.takeIf { typed == initial }.orEmpty()
             title.updateText(contactTitle)
             title.isVisible = contactTitle.isNotBlank()
@@ -2768,7 +2768,7 @@ open class ReceiverActivity : AppCompatActivity() {
                 !state.connected -> R.string.r_sender_disconnected
                 request != null || submitting -> R.string.r_dialing
                 state.inCall != null || state.pendingCall -> R.string.r_finish_other_call
-                carrier && state.phoneTools?.optBoolean("phone_allowed") != true -> R.string.ez_tools_phone_opt_in
+                carrier && state.phoneTools?.optBoolean("phone_allowed") != true -> R.string.vitoconnect_tools_phone_opt_in
                 !carrier && !state.canDial -> R.string.r_call_control_needed
                 !carrier && state.awaitingCallSimStatus -> R.string.r_wait_sender
                 else -> 0
@@ -3106,7 +3106,7 @@ open class ReceiverActivity : AppCompatActivity() {
             R.string.r_no_calls_detail),
         MESSAGES(R.string.r_messages, R.drawable.ic_sms, R.string.r_no_messages,
             R.string.r_no_messages_detail),
-        CONTACTS(R.string.ez_contacts, R.drawable.ic_contacts, R.string.r_no_contacts,
+        CONTACTS(R.string.vitoconnect_contacts, R.drawable.ic_contacts, R.string.r_no_contacts,
             R.string.r_no_contacts_detail)
     }
 

@@ -3,7 +3,7 @@
     <string name="s_ui_welcome_detail">تماس‌ها و پیامک‌های این گوشی اندرویدی را روی گوشی دوم دریافت کنید.</string>
     <string name="s_ui_start_guide">شروع راهنمای راه‌اندازی</string>
     <string name="s_ui_skip_setup">رد کردن راه‌اندازی</string>
-    <string name="s_ui_connection_intro">با ایزی‌کال روی گوشی دوم اسکن کنید.</string>
+    <string name="s_ui_connection_intro">با ویتوکانکت روی گوشی دوم اسکن کنید.</string>
     <string name="s_ui_guide_progress">%1$d از %2$d</string>
     <string name="s_ui_app_group">برنامه</string>
     <string name="s_ui_settings_audio">صدا را راه‌اندازی کنید، روش‌ها را ببینید یا آزمایش کنید.</string>

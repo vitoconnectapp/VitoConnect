@@ -66,7 +66,7 @@ final class ContactCopies: ObservableObject {
 }
 
 private actor ContactCopyStore {
-    private static let author = "app.xcall.vitoconnect-contacts"
+    private static let author = "app.vitoconnect.ios.contacts"
     /// Older versions marked copies with a visible URL field. New copies are tracked by identifier in the
     /// ledger only, and the marker is removed from older copies the next time they're reconciled.
     private static let markerPrefix = "x-vitoconnect-managed:"
@@ -116,7 +116,7 @@ private actor ContactCopyStore {
             var changed = Set<String>()
             if !ledger.entries.isEmpty {
                 guard let token = ledger.historyToken,
-                      let history = EZContactHistory.read(store: store, since: token, excludingAuthor: Self.author)
+                      let history = VCContactHistory.read(store: store, since: token, excludingAuthor: Self.author)
                 else { throw Failure.unverifiableHistory }
                 changed = history.changedIdentifiers
             }

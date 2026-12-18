@@ -57,8 +57,8 @@ class PhoneToolsUiTest {
                     screen.onActivity {
                         val direction = if (language == "fa") View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
                         assertEquals(direction, it.resources.configuration.layoutDirection)
-                        joinLabel = it.getString(R.string.ez_tools_wifi_join)
-                        openLabel = it.getString(R.string.ez_tools_wifi_open)
+                        joinLabel = it.getString(R.string.vitoconnect_tools_wifi_join)
+                        openLabel = it.getString(R.string.vitoconnect_tools_wifi_open)
                     }
                     if (!device.wait(Until.hasObject(By.text("Test Secure")), 3_000)) {
                         UiScrollable(UiSelector().scrollable(true)).scrollIntoView(UiSelector().text("Test Secure"))
@@ -100,9 +100,9 @@ class PhoneToolsUiTest {
         try {
             ActivityScenario.launch<PhoneToolsActivity>(Intent(context, PhoneToolsActivity::class.java)).use { screen ->
                 screen.onActivity { it.delegate.localNightMode = AppCompatDelegate.MODE_NIGHT_NO }
-                see(R.string.ez_tools_connect)
+                see(R.string.vitoconnect_tools_connect)
                 see(R.string.r_reconnect_now)
-                assertFalse(device.hasObject(By.text(context.getString(R.string.ez_tools_link))))
+                assertFalse(device.hasObject(By.text(context.getString(R.string.vitoconnect_tools_link))))
                 capture("disconnected")
 
                 screen.onActivity {
@@ -116,20 +116,20 @@ class PhoneToolsUiTest {
                     state.changed()
                 }
                 see(R.string.r_tools_sim_inactive)
-                see(R.string.ez_tools_link)
+                see(R.string.vitoconnect_tools_link)
                 assertFalse(device.hasObject(By.text(context.getString(R.string.r_reconnect_now))))
                 capture("light")
                 val carrier = requireNotNull(device.findObject(By.text("Test Operator")))
                 carrier.click()
-                see(R.string.ez_tools_network_type)
+                see(R.string.vitoconnect_tools_network_type)
                 device.pressBack()
 
-                val airplane = context.getString(R.string.ez_tools_airplane)
+                val airplane = context.getString(R.string.vitoconnect_tools_airplane)
                 if (!device.hasObject(By.desc(airplane))) {
                     UiScrollable(UiSelector().scrollable(true)).scrollIntoView(UiSelector().description(airplane))
                 }
                 requireNotNull(device.findObject(By.desc(airplane))).click()
-                see(R.string.ez_tools_confirm_airplane)
+                see(R.string.vitoconnect_tools_confirm_airplane)
                 device.pressBack()
                 assertFalse(requireNotNull(device.findObject(By.desc(airplane))).isChecked)
 
@@ -172,17 +172,17 @@ class PhoneToolsUiTest {
             .putExtra(PhoneToolsActivity.KEYPAD_SIM_EXPLICIT, true)
         try {
             ActivityScenario.launch<PhoneToolsActivity>(launch).use { screen ->
-                see(R.string.ez_sim_unavailable)
+                see(R.string.vitoconnect_sim_unavailable)
                 screen.recreate()
-                see(R.string.ez_sim_unavailable)
+                see(R.string.vitoconnect_sim_unavailable)
                 screen.onActivity {
                     ReceiverState.phoneTools!!.getJSONArray("lines").put(
                         JSONObject("""{"id":1,"label":"Test SIM 1","ussd":true}""")
                     )
                     ReceiverState.changed()
                 }
-                see(R.string.ez_sim_unavailable)
-                val carrierRow = By.text(context.getString(R.string.ez_tools_ussd_help))
+                see(R.string.vitoconnect_sim_unavailable)
+                val carrierRow = By.text(context.getString(R.string.vitoconnect_tools_ussd_help))
                 requireNotNull(device.wait(Until.findObject(carrierRow), 5_000)).click()
                 requireNotNull(device.wait(Until.findObject(By.text("Test SIM 2")), 5_000)).click()
                 assertTrue(device.wait(Until.hasObject(By.clazz("android.widget.EditText").text(code)), 5_000))

@@ -60,7 +60,7 @@ async function exchange(role,sdp) {
 function run(role) {
   return new Promise((resolve,reject)=>{
     const url = !local && role === 'r' && process.env.VITOCONNECT_TEST_RECEIVER || endpoint
-    const auth='EZ '+role+' '+room
+    const auth='VC '+role+' '+room
     let ticket
     if (local) {
       const prefix=['v2',Math.floor(Date.now()/1000)+60,randomBytes(16).toString('hex'),randomBytes(16).toString('hex')].join('.')
@@ -70,8 +70,8 @@ function run(role) {
       ticket=process.env['VITOCONNECT_TEST_TICKET_'+role.toUpperCase()]
       assert.ok(ticket,'Supply fresh sender and receiver tickets for this test room')
     }
-    const headers={Authorization:auth,'X-EZ-Ticket':ticket}
-    if(forceRelay) headers['X-EZ-Relay']='retry'
+    const headers={Authorization:auth,'X-VC-Ticket':ticket}
+    if(forceRelay) headers['X-VC-Relay']='retry'
     const ws = new WebSocket(url,{headers})
     peers.push(ws)
     let id

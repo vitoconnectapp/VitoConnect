@@ -1,9 +1,9 @@
 import Foundation
 
 enum WidgetDestination: String {
-    case calls = "app.xcall.relay.widget://calls"
-    case messages = "app.xcall.relay.widget://messages"
-    case status = "app.xcall.relay.widget://status"
+    case calls = "app.vitoconnect.ios.widget://calls"
+    case messages = "app.vitoconnect.ios.widget://messages"
+    case status = "app.vitoconnect.ios.widget://status"
 
     var url: URL { URL(string: rawValue)! }
 }

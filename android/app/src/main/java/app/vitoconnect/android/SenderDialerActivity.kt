@@ -418,7 +418,7 @@ internal class SenderDialerActivity : AppCompatActivity() {
                     val names = accounts.mapIndexed { index, account ->
                         sim.routes.lines.firstOrNull { sim.callAccount(it.id) == account }?.label
                             ?: runCatching { telecom.getPhoneAccount(account)?.label }.getOrNull()
-                            ?: getString(R.string.ez_sim_slot, index + 1)
+                            ?: getString(R.string.vitoconnect_sim_slot, index + 1)
                     }
                     ModalSheetBuilder(this).setTitle(R.string.s_native_sim)
                         .setItems(names.toTypedArray()) { _, index ->

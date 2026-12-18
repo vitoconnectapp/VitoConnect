@@ -44,7 +44,7 @@ class InternetRoutesTest {
         val routes = InternetRoutes
         val now = 5_000_000L
         assertEquals(0, routes.preferred(now))
-        assertEquals("signal.nian.trade", routes.host(0))
+        assertEquals("signal.vitoconnect.app", routes.host(0))
         val alias = routes.host(1)
         try {
             routes.opened(0, 130, now)
@@ -54,7 +54,7 @@ class InternetRoutesTest {
             routes.blockedUntil[1] = now + 60_000
             routes.rotate(1,alias)
             routes.rotate(1,alias)
-            assertEquals("vitoconnect-connect.ehsatnb.workers.dev", routes.host(1))
+            assertEquals("vitoconnect-connect.vitoconnectapp.workers.dev", routes.host(1))
             assertEquals(2, routes.preferred(now))
             assertEquals(1, routes.preferred(now + 60_000))
             assertEquals(0, routes.preferred(now + 300_000))

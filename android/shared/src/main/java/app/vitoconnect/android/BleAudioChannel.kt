@@ -173,7 +173,7 @@ internal class BleAudioChannel(
 
         fun bindingProof(token: ByteArray, initiator: Boolean): ByteArray {
             val role = if (initiator) "client" else "server"
-            return Wire.hmac(token, "xcall/v2/audio-coc/$role".toByteArray())
+            return Wire.hmac(token, "vitoconnect/v2/audio-coc/$role".toByteArray())
         }
 
         fun frame(bytes: ByteArray): ByteArray {

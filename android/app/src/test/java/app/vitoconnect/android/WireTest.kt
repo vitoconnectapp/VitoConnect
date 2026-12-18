@@ -110,7 +110,7 @@ class WireTest {
     @Test fun fixtureAndReplayProtection() {
         // The fixture's private keys are one and two, so the ECDH secret is the x coordinate of 2G.
         val session = Wire.derive(psk, server.copyOfRange(1, 33), client, server)
-        val encrypted = hex("0300000000000000008a1245c8a8e7912ad2ccaa36dca4af117cff601fec7b37602d6e56b33b8e5a4d")
+        val encrypted = hex("0300000000000000007044915eb8facc00155d2cd8133915272cd2458fd2cc3563b52b6087007c7168")
         val changed = encrypted.copyOf().apply { this[lastIndex] = (last().toInt() xor 1).toByte() }
 
         assertThrows(AEADBadTagException::class.java) { session.open(changed) }
@@ -118,7 +118,7 @@ class WireTest {
         assertThrows(IllegalArgumentException::class.java) { session.open(encrypted) }
 
         assertArrayEquals(
-            hex("0300000000000000009d5d3baeb1ced15982fc23d3a9aea7862392c2082463e9660b4f9a8e67af5ef3"),
+            hex("0300000000000000009c5f68b3a1fbf6384da5ef09b50e5eebc9db8e1ece3a264c0c16bc44e29c2c10"),
             session.seal(ready)
         )
     }
@@ -129,7 +129,7 @@ class WireTest {
         assertEquals(2.toByte(), response[0])
         assertEquals(4.toByte(), response[1])
         assertArrayEquals(
-            Wire.hmac(psk, "xcall/v1/android".toByteArray() + client + response.copyOfRange(1, 66)),
+            Wire.hmac(psk, "vitoconnect/v1/android".toByteArray() + client + response.copyOfRange(1, 66)),
             response.copyOfRange(66, 98)
         )
         val androidPoint = response.copyOfRange(1, 66)
@@ -145,7 +145,7 @@ class WireTest {
         val request = byteArrayOf(1) + client
         val rotated = ByteArray(32) { (it + 32).toByte() }
         val single = Wire.receiverHello(request, listOf(psk))
-        assertArrayEquals(request + hex("2885f635c034da92225f25cf055b5bc3"), single)
+        assertArrayEquals(request + hex("ae6b09f32a15e65464115959a8dca511"), single)
         val reconnect = Wire.receiverHello(request, listOf(psk, rotated))
         assertTrue(Wire.matchesReceiverHello(psk, reconnect))
         assertTrue(Wire.matchesReceiverHello(rotated, reconnect))

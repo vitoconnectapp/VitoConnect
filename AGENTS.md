@@ -1,18 +1,18 @@
-# EZcall project instructions
+# VitoConnect project instructions
 
 ## Workspace and Git
 
-- On the owner's Windows workspace, `G:\ezcall\applications` is the main checkout and `G:\ezcall\designs` holds editable design sources and exported publication graphics. Keep existing unfinished worktrees in `applications/.worktrees/<branch>` and retained snapshots and build artifacts in `applications/.local-archive`. Exclude `/.worktrees/` and `/.local-archive/` from the main checkout with the repository's local Git excludes.
+- On the owner's Windows workspace, `G:\vitoconnect\applications` is the main checkout and `G:\vitoconnect\designs` holds editable design sources and exported publication graphics. Keep existing unfinished worktrees in `.worktrees/<branch>` and retained snapshots and build artifacts in `.local-archive`. Exclude `/.worktrees/` and `/.local-archive/` from the main checkout with the repository's local Git excludes.
 - Do all new application work directly on local `main`. Use the main checkout for implementation, commits, verification, and release preparation. Create no new local development branches or worktrees. Existing unfinished worktrees keep their local branches until their intended changes are integrated into `main`.
 - Keep `main` as the sole long-lived branch on GitHub and preserve its branch protection. GitHub requires a pull request and the required checks for publication. Ask the owner before creating a temporary remote branch for a pull request, then remove that branch after merge.
 - Before removing a worktree, check its tracked changes, untracked and ignored files, and whether its intended changes are in the target branch. Preserve local changes and any artifacts that are still needed.
 
 ## Graphic design and Telegram
 
-- For all EZcall Telegram and Instagram artwork, including feed posts, Reels covers and Stories, use the [approved cloud server image](../designs/ezcall-cloud-server-telegram-v3.png) as the fixed visual reference. Inspect it before designing. Match its translucent icy blue 3D glass, rounded edges, highlights, lighting and blue brand background across formats. Change the subject to fit the topic and follow the [design guide](../designs/EZcall-Telegram-Design-Style.md) for layout. Keep this style until the owner explicitly changes it.
+- For all VitoConnect Telegram and Instagram artwork, including feed posts, Reels covers and Stories, use the [approved cloud server image](../designs/vitoconnect-cloud-server-telegram-v3.png) as the fixed visual reference. Inspect it before designing. Match its translucent icy blue 3D glass, rounded edges, highlights, lighting and blue brand background across formats. Change the subject to fit the topic and follow the [design guide](../designs/VitoConnect-Telegram-Design-Style.md) for layout. Keep this style until the owner explicitly changes it.
 
 - Use Meem (میم) for Persian text and DM Sans for English text in design assets. Apply both fonts to their respective text in bilingual designs. Preserve the typography of approved platform lockups documented in the style guide. These font choices apply only to graphic design deliverables. Application and website UI typography follows its own project conventions.
-- For an EZcall Telegram publication, first design the post image in VectorCraft. Save the editable `.vectorcraft` source and exported image under `G:\ezcall\designs`, then use that export in the Telegram post. If VectorCraft or a required design font is unavailable, report the blocker.
+- For a VitoConnect Telegram publication, first design the post image in VectorCraft. Save the editable `.vectorcraft` source and exported image under `G:\vitoconnect\designs`, then use that export in the Telegram post. If VectorCraft or a required design font is unavailable, report the blocker.
 - ImageGen is optional for supporting artwork such as a transparent cutout. When used, bring the asset into VectorCraft and complete the publication graphic there. Continue in VectorCraft if ImageGen is unavailable.
 
 ## Mobile app interfaces

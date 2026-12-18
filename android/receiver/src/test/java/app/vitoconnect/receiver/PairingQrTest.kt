@@ -11,7 +11,7 @@ import java.util.Base64
 class PairingQrTest {
     @Test fun readsPairingCodeFromRotatedFrameWithPaddedRows() {
         val key = ByteArray(32) { it.toByte() }
-        val code = "xcall:v1:" + Base64.getUrlEncoder().withoutPadding().encodeToString(key)
+        val code = "vitoconnect:v1:" + Base64.getUrlEncoder().withoutPadding().encodeToString(key)
         assertArrayEquals(key, scanFrame(code))
     }
 

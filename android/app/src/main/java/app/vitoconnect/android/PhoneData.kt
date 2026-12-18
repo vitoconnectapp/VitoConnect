@@ -17,7 +17,7 @@ internal enum class Feature(val title: Int, val permissions: Array<String>) {
     CONTROL(R.string.s_call_control, arrayOf(permission.ANSWER_PHONE_CALLS, permission.CALL_PHONE)),
     SMS(R.string.s_text_messages, arrayOf(permission.READ_SMS, permission.RECEIVE_SMS)),
     SEND_SMS(R.string.s_send_from_receiving, arrayOf(permission.SEND_SMS)),
-    CONTACTS(R.string.ez_contacts, arrayOf(permission.READ_CONTACTS)),
+    CONTACTS(R.string.vitoconnect_contacts, arrayOf(permission.READ_CONTACTS)),
     CONTACT_WRITE(R.string.s_contact_write, arrayOf(permission.WRITE_CONTACTS));
 
     val needsCallAlerts get() = this == CALLER || this == CALL_HISTORY || this == CONTROL

@@ -26,7 +26,7 @@ import java.util.zip.ZipFile
 // The shared Android sources are compiled against two different app resource namespaces.
 @SuppressLint("DiscouragedApi")
 private fun UpdateMessage.text(activity: AppCompatActivity, vararg args: Any): String {
-    val resource = "ez_update_${name.lowercase(Locale.ROOT)}"
+    val resource = "vitoconnect_update_${name.lowercase(Locale.ROOT)}"
     return activity.getString(activity.resources.getIdentifier(resource, "string", activity.packageName), *args)
 }
 

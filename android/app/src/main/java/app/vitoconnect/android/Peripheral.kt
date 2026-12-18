@@ -1251,7 +1251,7 @@ internal class Peripheral(
                     .setInterval(AdvertisingSetParameters.INTERVAL_LOW)
                     .setTxPowerLevel(AdvertisingSetParameters.TX_POWER_MEDIUM).build(),
                 AdvertiseData.Builder().addServiceUuid(service).build(),
-                AdvertiseData.Builder().addServiceData(service, "EZ".toByteArray(Charsets.US_ASCII))
+                AdvertiseData.Builder().addServiceData(service, "VC".toByteArray(Charsets.US_ASCII))
                     .setIncludeDeviceName(includeName).build(),
                 null, null, callback
             )

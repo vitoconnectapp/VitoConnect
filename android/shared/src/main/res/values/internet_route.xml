@@ -1,5 +1,5 @@
 <resources>
-    <string-array name="ez_internet_route">
+    <string-array name="vitoconnect_internet_route">
         <item>Internet connection</item>
         <item>Automatic</item>
         <item>Prefer Bluetooth</item>

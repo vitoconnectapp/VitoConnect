@@ -102,7 +102,7 @@ class WirelessPairing : BroadcastReceiver() {
 
     private fun tryPair(code: String, port: Int, attempt: PairingAttempt): Boolean = runCatching { pair(code, port, attempt) }
         .onFailure { error ->
-            Log.w("XcallPairing", generateSequence(error) { it.cause }.take(4)
+            Log.w("VitoConnectPairing", generateSequence(error) { it.cause }.take(4)
                 .joinToString(" caused by ") { it.javaClass.simpleName })
         }.getOrDefault(false)
 

@@ -1,7 +1,7 @@
 // Each hostname is an alias of one existing room namespace. Only the two public proof endpoints can reach the fixed issuer.
 const origins = new Map([
-  ['connect.nian.trade', 'vitoconnect-connect.ehsatnb.workers.dev'],
-  ['connect-backup.nian.trade', 'vitoconnect-connect-backup.e1gszq85ysqhuo635nweegodhk-wo.workers.dev']
+  ['connect.vitoconnect.app', 'vitoconnect-connect.vitoconnectapp.workers.dev'],
+  ['connect-backup.vitoconnect.app', 'vitoconnect-connect-backup.vitoconnectapp.workers.dev']
 ])
 
 export async function forward(request, upstream = fetch, limiter) {
@@ -20,7 +20,7 @@ export async function forward(request, upstream = fetch, limiter) {
     try {
       const body = await request.arrayBuffer()
       if (body.byteLength !== length) return reject(400)
-      const reply = await upstream('https://signal.nian.trade' + url.pathname, {
+      const reply = await upstream('https://signal.vitoconnect.app' + url.pathname, {
         method:'POST', redirect:'manual', headers:{'Content-Type':'application/json'}, body,
         signal:AbortSignal.timeout(12000)
       })
@@ -34,17 +34,17 @@ export async function forward(request, upstream = fetch, limiter) {
   if (url.pathname === '/v1/link') {
     const auth = request.headers.get('Authorization') || ''
     if (request.headers.get('Upgrade')?.toLowerCase() !== 'websocket' ||
-        !/^EZ [sr] [a-f0-9]{64}( [a-f0-9]{64})?$/.test(auth)) return reject(400)
+        !/^VC [sr] [a-f0-9]{64}( [a-f0-9]{64})?$/.test(auth)) return reject(400)
     // The destination sees a shared cross-zone IP. Give it a daily rate bucket without raw client IPs.
     const ip = request.headers.get('CF-Connecting-IP')
     if (ip) {
       const bucket = new TextEncoder().encode(Math.floor(Date.now()/86400000) + ':' + ip)
       const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bucket))
-      headers.set('X-EZ-Bucket', Array.from(hash.slice(0,16), b => b.toString(16).padStart(2,'0')).join(''))
+      headers.set('X-VC-Bucket', Array.from(hash.slice(0,16), b => b.toString(16).padStart(2,'0')).join(''))
     }
-    const ticket=request.headers.get('X-EZ-Ticket')
+    const ticket=request.headers.get('X-VC-Ticket')
     if (!ticket || ticket.length>200) return reject(401)
-    headers.set('X-EZ-Ticket',ticket)
+    headers.set('X-VC-Ticket',ticket)
     headers.set('Authorization', auth)
     headers.set('Upgrade', 'websocket')
     for (const name of ['Sec-WebSocket-Key', 'Sec-WebSocket-Version']) {

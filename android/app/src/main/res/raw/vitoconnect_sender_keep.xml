@@ -1,2 +1,2 @@
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@string/ez_link_check_*,@string/ez_test_passed,@string/ez_update_*" />
+    tools:keep="@string/vitoconnect_link_check_*,@string/vitoconnect_test_passed,@string/vitoconnect_update_*" />

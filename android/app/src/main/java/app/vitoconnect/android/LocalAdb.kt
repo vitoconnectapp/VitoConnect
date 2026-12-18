@@ -23,7 +23,7 @@ import javax.security.auth.x500.X500Principal
 
 // This phone's own Wireless debugging daemon, reached with the key that WirelessPairing registered.
 internal object LocalAdb {
-    private const val KEY = "xcall-local-adb-pairing-v2"
+    private const val KEY = "vitoconnect-local-adb-pairing-v2"
     private const val LAST_PORT = "verified_connect_port"
     private const val TAG = "VitoConnectAudioSetup"
     const val TLS_PAIRING = "_adb-tls-pairing._tcp."

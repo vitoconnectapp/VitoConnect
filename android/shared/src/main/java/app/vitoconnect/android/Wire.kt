@@ -40,17 +40,17 @@ internal object Wire {
 
     fun smsLanSession(key: ByteArray, central: Boolean = false): Session {
         require(key.size == 32)
-        val c2a = hmac(key, "xcall/v1/sms-lan/c2a".toByteArray())
-        val a2c = hmac(key, "xcall/v1/sms-lan/a2c".toByteArray())
+        val c2a = hmac(key, "vitoconnect/v1/sms-lan/c2a".toByteArray())
+        val a2c = hmac(key, "vitoconnect/v1/sms-lan/a2c".toByteArray())
         return if (central) Session(a2c, c2a, byteArrayOf()) else Session(c2a, a2c, byteArrayOf())
     }
 
     fun derive(psk: ByteArray, shared: ByteArray, client: ByteArray, server: ByteArray, central: Boolean = false): Session {
-        val salt = hmac(psk, "xcall/v1/kdf".toByteArray() + client + server)
+        val salt = hmac(psk, "vitoconnect/v1/kdf".toByteArray() + client + server)
         val prk = hmac(salt, shared)
-        val c2a = hmac(prk, "xcall/v1/c2a".toByteArray() + 1.toByte())
-        val a2c = hmac(prk, "xcall/v1/a2c".toByteArray() + 1.toByte())
-        val next = hmac(prk, "xcall/v1/next".toByteArray() + 1.toByte())
+        val c2a = hmac(prk, "vitoconnect/v1/c2a".toByteArray() + 1.toByte())
+        val a2c = hmac(prk, "vitoconnect/v1/a2c".toByteArray() + 1.toByte())
+        val next = hmac(prk, "vitoconnect/v1/next".toByteArray() + 1.toByte())
         return if (central) Session(a2c, c2a, next) else Session(c2a, a2c, next)
     }
 
@@ -82,7 +82,7 @@ internal object Wire {
     }
 
     private fun receiverTag(secret: ByteArray, request: ByteArray) =
-        hmac(secret, "xcall/v1/receiver".toByteArray() + request).copyOf(16)
+        hmac(secret, "vitoconnect/v1/receiver".toByteArray() + request).copyOf(16)
 
     class CentralHello {
         private val local = keyPair()
@@ -103,7 +103,7 @@ internal object Wire {
     }
 
     private fun proof(psk: ByteArray, client: ByteArray, server: ByteArray) =
-        hmac(psk, "xcall/v1/android".toByteArray() + client + server)
+        hmac(psk, "vitoconnect/v1/android".toByteArray() + client + server)
 
     private fun keyPair() = KeyPairGenerator.getInstance("EC").apply {
         initialize(ECGenParameterSpec("secp256r1"))

@@ -126,7 +126,7 @@ jobs:
           app="$RUNNER_TEMP/vitoconnectBuild/Build/Products/Release-iphoneos/vitoconnect.app"
           test "$(plutil -extract CFBundleDisplayName raw "$app/Info.plist")" = VitoConnect
           test "$(plutil -extract CFBundleIcons.CFBundlePrimaryIcon.CFBundleIconName raw "$app/Info.plist")" = VitoConnectAppIcon
-          test "$(plutil -extract CFBundleURLTypes.0.CFBundleURLSchemes.0 raw "$app/Info.plist")" = app.xcall.relay.widget
+          test "$(plutil -extract CFBundleURLTypes.0.CFBundleURLSchemes.0 raw "$app/Info.plist")" = app.vitoconnect.ios.widget
           test "$(plutil -extract CFBundleURLTypes.1.CFBundleURLSchemes.0 raw "$app/Info.plist")" = im
           test "$(plutil -extract INIntentsSupported.0 raw "$app/Info.plist")" = INStartCallIntent
           test "$(plutil -extract INIntentsRestrictedWhileLocked.0 raw "$app/Info.plist")" = INStartCallIntent

@@ -49,7 +49,7 @@ internal class ReceiverSupportActivity : SupportActivity() {
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         }, Toolbar.LayoutParams(dp(40), dp(40), Gravity.START or Gravity.CENTER_VERTICAL).apply { marginEnd = dp(8) })
         content.findViewWithTag<TextView>("supportHeading").apply {
-            setText(R.string.ez_support_title)
+            setText(R.string.vitoconnect_support_title)
             setTextAppearance(R.style.TextAppearance_vitoconnect_HeadlineLarge)
         }
         val intro = content.findViewWithTag<TextView>("supportIntro").apply { setText(R.string.r_support_intro) }
@@ -76,7 +76,7 @@ internal class ReceiverSupportActivity : SupportActivity() {
                     ModalSheetBuilder(this@ReceiverSupportActivity)
                         .setTitle(R.string.r_rate)
                         .setMessage(R.string.r_rate_stores_unavailable)
-                        .setPositiveButton(R.string.ez_support_feedback_action) { _, _ -> feedback.performClick() }
+                        .setPositiveButton(R.string.vitoconnect_support_feedback_action) { _, _ -> feedback.performClick() }
                         .setNeutralButton(R.string.r_open_beta) { _, _ ->
                             try {
                                 startActivity(Intent(Intent.ACTION_VIEW, "https://apps.apple.com/app/id6839342016".toUri()))
@@ -84,7 +84,7 @@ internal class ReceiverSupportActivity : SupportActivity() {
                                 feedback.text = feedback.hint
                             }
                         }
-                        .setNegativeButton(R.string.ez_cancel, null)
+                        .setNegativeButton(R.string.vitoconnect_cancel, null)
                         .show()
                 })
                 addView(star, LinearLayout.LayoutParams(-2, -2).apply { gravity = Gravity.CENTER_HORIZONTAL })

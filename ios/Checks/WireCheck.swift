@@ -61,7 +61,7 @@ struct WireCheck {
         try check(request == hex(vector.clientHello), "SEC1 client hellos match")
 
         let taggedHello = try RelayWire.receiverHello(request, keys: [secret])
-        try check(try taggedHello == request + hex("2885f635c034da92225f25cf055b5bc3"), "Receiver key tag agrees with Android")
+        try check(try taggedHello == request + hex("ae6b09f32a15e65464115959a8dca511"), "Receiver key tag agrees with Android")
         let rotated = try hex(vector.nextKey)
         let reconnect = try RelayWire.receiverHello(request, keys: [secret, rotated])
         try check(reconnect.prefix(taggedHello.count) == taggedHello && reconnect.count == 98,
@@ -103,9 +103,9 @@ struct WireCheck {
         let laterPacket = try hex(vector.a2cAudio1)
         let bindingToken = Data(0..<16)
         try check(try RelayWire.cocBindingProof(token: bindingToken, initiator: true) ==
-                  hex("c228d197db9ab9f49c1c486a1b7c11d4b2f6d261446ff39d13aa543b41930283"), "CoC client proof agrees with Android")
+                  hex("e0812924bb4a31ce4ed3875fdddd1dc590e6fda72b3d784c00eb6fe16f23cfa7"), "CoC client proof agrees with Android")
         try check(try RelayWire.cocBindingProof(token: bindingToken, initiator: false) ==
-                  hex("6f824a92284240844bb89454e35d54b507301dc5e918388acc829099638ce6fc"), "CoC server proof agrees with Android")
+                  hex("c7df17592fee8e9c807b42a7211d09d8cabef2df6b6978d15a30a70096417473"), "CoC server proof agrees with Android")
         let cocPacket = Data((0..<512).map { UInt8($0 % 251) })
         guard let cocFrame = CoCAudioFrames.encode(cocPacket) else { throw CheckFailure.invalidFixture }
         try check(cocFrame.prefix(2) == Data([2, 0]), "CoC length agrees with Android")
@@ -762,9 +762,9 @@ struct WireCheck {
     private static func checkSmsLAN() throws {
         var link = try SecureLink(smsLanKey: Data((0..<32).map(UInt8.init)))
         let proof = try link.seal(Data())
-        try check(try proof == hex("030000000000000000e719baa724504ea770569117be3e6a42"),
+        try check(try proof == hex("030000000000000000727c46b9288154b78d3e78b5dddd57ad"),
                   "SMS LAN client proof agrees with Android")
-        let message = try hex("0300000000000000002b6d52ef7c0aad79ea1a7efe1992dd68545034a02f81dcdbd38820036f")
+        let message = try hex("030000000000000000426836c3e87761e94d1ed7dd0d8e443e469db2fe6c39aa53c9bff8a91a")
         try check(try link.open(message) == Data("synthetic SMS".utf8), "SMS LAN payload agrees with Android")
         try reject("SMS LAN replay") { _ = try link.open(message) }
 

@@ -70,8 +70,8 @@ internal object AudioBridge {
     const val MODE_IN_CALL = 2
     const val MAX_TEXT = 8_000
 
-    private const val SERVER_LABEL = "xcall-audio/v1/server"
-    private const val CLIENT_LABEL = "xcall-audio/v1/client"
+    private const val SERVER_LABEL = "vitoconnect-audio/v1/server"
+    private const val CLIENT_LABEL = "vitoconnect-audio/v1/client"
     private const val MAX_PAYLOAD = 8_192
     private const val DTMF_TONE_SAMPLES = FRAME_SAMPLES * 8
 

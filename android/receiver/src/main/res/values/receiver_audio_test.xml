@@ -1,10 +1,10 @@
 <resources>
     <string name="r_share_call_audio_report">Share last call audio report</string>
-    <string name="r_call_audio_report_empty">Make a call with vitoconnect audio first. You can share the report here after the call.</string>
+    <string name="r_call_audio_report_empty">Make a call with VitoConnect audio first. You can share the report here after the call.</string>
     <string name="r_pair_connecting">Connecting…</string>
     <string name="r_pair_keep_nearby">Keep both phones nearby with Bluetooth on.</string>
     <string name="r_pair_invalid_code">QR code not recognized</string>
-    <string name="r_pair_scan_sender">Scan the QR code shown in vitoconnect Sender.</string>
+    <string name="r_pair_scan_sender">Scan the QR code shown in VitoConnect Sender.</string>
     <string name="r_pair_scan_again">Scan again</string>
     <string name="r_pair_timed_out">Pairing timed out</string>
     <string name="r_pair_back">Back to pairing</string>

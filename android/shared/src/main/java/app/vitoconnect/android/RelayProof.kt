@@ -67,11 +67,11 @@ internal object RelayProof {
     @Synchronized fun issue(context: Context, auth: String): JSONObject {
         val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
         val old = store.getCertificate(KEY)?.publicKey?.encoded?.let { b64(sha(it)) }.orEmpty()
-        var issuer = "signal.nian.trade"
+        var issuer = "signal.vitoconnect.app"
         fun challenge(id: String): JSONObject {
             val data = JSONObject().put("id", id)
             // Only retry the challenge. A proof consumes its nonce even on rejection.
-            for (host in listOf(issuer, "connect.nian.trade", "connect-backup.nian.trade").distinct()) {
+            for (host in listOf(issuer, "connect.vitoconnect.app", "connect-backup.vitoconnect.app").distinct()) {
                 try {
                     val response = post(host, "challenge", data)
                     issuer = host

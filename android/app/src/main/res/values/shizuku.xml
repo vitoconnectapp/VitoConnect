@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="s_shizuku_timeout">The Shizuku helper did not start in time. Allow Shizuku to run in the background, restart Shizuku and try again.</string>
-    <string name="s_shizuku_request_failed">Couldn’t complete the Shizuku request. Open Shizuku, check vitoconnect under Authorized applications and try again.</string>
+    <string name="s_shizuku_request_failed">Couldn’t complete the Shizuku request. Open Shizuku, check VitoConnect under Authorized applications and try again.</string>
     <string name="s_shizuku_limited">Shizuku has limited call audio access</string>
     <string name="s_shizuku_open">Open Shizuku</string>
     <string name="s_shizuku_check">Check that Shizuku 13 or later is running</string>
@@ -15,9 +15,9 @@
     <string name="s_audio_shizuku_detail">Version 13+ · root or debugging</string>
     <string name="s_audio_shizuku_start">Install and start Shizuku on this phone, then try again.</string>
     <string name="s_audio_shizuku_unsupported">Call audio requires Shizuku 13 or later running in root or Android debugging mode.</string>
-    <string name="s_audio_shizuku_denied">Allow vitoconnect under Authorized applications in Shizuku, then try again.</string>
-    <string name="s_audio_shizuku_failed">Couldn’t start call audio through Shizuku. Check that Shizuku is running and vitoconnect is authorized.</string>
+    <string name="s_audio_shizuku_denied">Allow VitoConnect under Authorized applications in Shizuku, then try again.</string>
+    <string name="s_audio_shizuku_failed">Couldn’t start call audio through Shizuku. Check that Shizuku is running and VitoConnect is authorized.</string>
     <string name="s_audio_root_name">Direct root</string>
-    <string name="s_audio_root_detail">Allow vitoconnect in your root manager to start call audio without Shizuku or Android debugging.</string>
+    <string name="s_audio_root_detail">Allow VitoConnect in your root manager to start call audio without Shizuku or Android debugging.</string>
     <string name="s_audio_root_failed">Couldn’t start call audio with root. Check the permission in your root manager or choose Shizuku, Wireless debugging, or USB.</string>
 </resources>

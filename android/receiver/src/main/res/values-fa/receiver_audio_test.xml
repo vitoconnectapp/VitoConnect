@@ -1,10 +1,10 @@
 <resources>
     <string name="r_share_call_audio_report">ارسال گزارش صدای آخرین تماس</string>
-    <string name="r_call_audio_report_empty">اول با صدای ایزی‌کال یک تماس بگیرید. پس از تماس می‌توانید گزارش را از همین‌جا بفرستید.</string>
+    <string name="r_call_audio_report_empty">اول با صدای ویتوکانکت یک تماس بگیرید. پس از تماس می‌توانید گزارش را از همین‌جا بفرستید.</string>
     <string name="r_pair_connecting">در حال اتصال…</string>
     <string name="r_pair_keep_nearby">هر دو گوشی را نزدیک هم نگه دارید و بلوتوث را روشن کنید.</string>
     <string name="r_pair_invalid_code">کد QR شناسایی نشد</string>
-    <string name="r_pair_scan_sender">کد QR نمایش‌داده‌شده در فرستندهٔ vitoconnect را اسکن کنید.</string>
+    <string name="r_pair_scan_sender">کد QR نمایش‌داده‌شده در فرستندهٔ ویتوکانکت را اسکن کنید.</string>
     <string name="r_pair_scan_again">اسکن دوباره</string>
     <string name="r_pair_timed_out">زمان جفت‌سازی تمام شد</string>
     <string name="r_pair_back">بازگشت به جفت‌سازی</string>

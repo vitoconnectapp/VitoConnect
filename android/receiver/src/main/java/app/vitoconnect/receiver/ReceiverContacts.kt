@@ -111,7 +111,7 @@ internal fun ReceiverActivity.editReceiverContact(contact: ReceivedContact?): Mo
     val dialog = ModalSheetBuilder(this)
         .setTitle(if (contact == null) R.string.r_contact_add else R.string.r_contact_edit)
         .setView(form)
-        .setNegativeButton(R.string.ez_cancel, null)
+        .setNegativeButton(R.string.vitoconnect_cancel, null)
         .setPositiveButton(R.string.r_contact_save, null).create()
     dialog.setOnShowListener {
         val save = dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE)

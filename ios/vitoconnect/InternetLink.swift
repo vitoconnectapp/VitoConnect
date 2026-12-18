@@ -75,9 +75,9 @@ final class InternetLink: NSObject, @preconcurrency RTCPeerConnectionDelegate, @
 
     // Never transmit a pairing identifier to an unverified domain.
     private static let hosts = [
-        ["signal.nian.trade"],
-        ["connect.nian.trade", "vitoconnect-connect.ehsatnb.workers.dev"],
-        ["connect-backup.nian.trade", "vitoconnect-connect-backup.e1gszq85ysqhuo635nweegodhk-wo.workers.dev"]
+        ["signal.vitoconnect.app"],
+        ["connect.vitoconnect.app", "vitoconnect-connect.vitoconnectapp.workers.dev"],
+        ["connect-backup.vitoconnect.app", "vitoconnect-connect-backup.vitoconnectapp.workers.dev"]
     ]
     static var hubCount: Int { hosts.count }
     private static var aliases = Array(repeating: 0, count: hubCount)
@@ -154,7 +154,7 @@ final class InternetLink: NSObject, @preconcurrency RTCPeerConnectionDelegate, @
 
     static func verifyInstallation() async -> Bool {
         let room = SHA256.hash(data: Data(UUID().uuidString.utf8)).map { String(format:"%02x",$0) }.joined()
-        return (try? await InternetLink().authorize("EZ r " + room)) != nil
+        return (try? await InternetLink().authorize("VC r " + room)) != nil
     }
 
     private func authorize(_ auth: String) async throws -> String {
@@ -166,10 +166,10 @@ final class InternetLink: NSObject, @preconcurrency RTCPeerConnectionDelegate, @
         guard service.isSupported else { throw WireError.malformed }
         let defaults = UserDefaults.standard
         var id = defaults.string(forKey: Self.keyName) ?? ""
-        var issuer = "signal.nian.trade"
+        var issuer = "signal.vitoconnect.app"
         var challenge: [String: Any] = [:]
         // Keep the proof on the selected route. Never replay a consumed nonce.
-        for host in [issuer, "connect.nian.trade", "connect-backup.nian.trade"] {
+        for host in [issuer, "connect.vitoconnect.app", "connect-backup.vitoconnect.app"] {
             try Task.checkCancellation()
             do {
                 challenge = try await proofRequest(host, "challenge", ["id":id])
@@ -212,7 +212,7 @@ final class InternetLink: NSObject, @preconcurrency RTCPeerConnectionDelegate, @
     func start(keys: [Data], hub: Int, quickFallback: Bool) {
         authorizing = Task { [weak self] in
             guard let self, !self.stopped else { return }
-            let auth = "EZ r " + keys.map { self.mac($0, "vitoconnect/v1/room").map { String(format:"%02x",$0) }.joined() }.joined(separator:" ")
+            let auth = "VC r " + keys.map { self.mac($0, "vitoconnect/v1/room").map { String(format:"%02x",$0) }.joined() }.joined(separator:" ")
             do {
                 let ticket = try await self.authorize(auth)
                 guard !self.stopped, !Task.isCancelled else { return }
@@ -227,11 +227,11 @@ final class InternetLink: NSObject, @preconcurrency RTCPeerConnectionDelegate, @
         let rooms = keys.map { mac($0, "vitoconnect/v1/room").map { String(format: "%02x", $0) }.joined() }
         let host = Self.hosts[hub][Self.aliases[hub]]
         var request = URLRequest(url: URL(string: "wss://\(host)/v1/link")!)
-        request.setValue("EZ r " + rooms.joined(separator: " "), forHTTPHeaderField: "Authorization")
-        request.setValue(ticket, forHTTPHeaderField: "X-EZ-Ticket")
-        if hub == 0 { request.setValue("1", forHTTPHeaderField: "X-EZ-Turn") }
+        request.setValue("VC r " + rooms.joined(separator: " "), forHTTPHeaderField: "Authorization")
+        request.setValue(ticket, forHTTPHeaderField: "X-VC-Ticket")
+        if hub == 0 { request.setValue("1", forHTTPHeaderField: "X-VC-Turn") }
         if hub == 0 && requestRelay {
-            request.setValue("retry", forHTTPHeaderField: "X-EZ-Relay")
+            request.setValue("retry", forHTTPHeaderField: "X-VC-Relay")
         }
         let config = URLSessionConfiguration.ephemeral
         config.timeoutIntervalForResource = 86400
@@ -332,11 +332,11 @@ final class InternetLink: NSObject, @preconcurrency RTCPeerConnectionDelegate, @
         let config = RTCConfiguration()
         config.sdpSemantics = .unifiedPlan
         config.candidateNetworkPolicy = .all
-        var servers = [RTCIceServer(urlStrings: ["stun:turn.nian.trade:3478", "stun:stun.cloudflare.com:3478"])]
+        var servers = [RTCIceServer(urlStrings: ["stun:turn.vitoconnect.app:3478", "stun:stun.cloudflare.com:3478"])]
         let independent = hub == 0 && hello.provider != "cloudflare"
         if let username = hello.username, let password = hello.credential {
             config.iceBackupCandidatePairPingInterval = 5000
-            let host = independent ? "turn.nian.trade" : "turn.cloudflare.com"
+            let host = independent ? "turn.vitoconnect.app" : "turn.cloudflare.com"
             let fallback = independent ? "turn:\(host):3478?transport=tcp" : "turns:\(host):443?transport=tcp"
             servers.append(RTCIceServer(urlStrings: ["turn:\(host):3478?transport=udp",
                 "turns:\(host):5349?transport=tcp", fallback],

@@ -75,9 +75,9 @@ internal class PairKey(context: Context) {
     }
 
     companion object {
-        private const val ALIAS = "xcall-pair-v1"
+        private const val ALIAS = "vitoconnect-pair-v1"
         fun random(): ByteArray = ByteArray(32).also { SecureRandom().nextBytes(it) }
-        private const val QR_PREFIX = "xcall:v1:"
+        private const val QR_PREFIX = "vitoconnect:v1:"
 
         fun parseQr(value: String): ByteArray? {
             if (!value.startsWith(QR_PREFIX) || value.length != QR_PREFIX.length + 43) return null

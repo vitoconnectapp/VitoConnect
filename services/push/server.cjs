@@ -259,7 +259,7 @@ function pushServer(database, deliver, clock = Date.now, reportReadKeyHash, opti
 }
 
 // Two attempts of at most 4.5 s each fit within the Sender's 9 s read timeout.
-function apnsSender(team, keyID, privateKey, {hosts = apnsHosts, timeout = 4500, topic = 'app.xcall.relay.voip'} = {}) {
+function apnsSender(team, keyID, privateKey, {hosts = apnsHosts, timeout = 4500, topic = 'app.vitoconnect.ios.voip'} = {}) {
     const key = privateKey instanceof KeyObject ? privateKey : createPrivateKey(privateKey);
     let jwt;
     let issued = 0;

@@ -156,7 +156,7 @@ internal class SenderSmsOutbox(private val context: Context) {
             if (runCatching {
                 for (index in parts.indices) {
                     callbacks += pending(Intent(context, SenderSmsAlarm::class.java).setAction(SENT)
-                        .setData(Uri.parse("xcall-schedule://sent/$id/$index")))
+                        .setData(Uri.parse("vitoconnect-schedule://sent/$id/$index")))
                 }
                 manager.sendMultipartTextMessage(address, null, parts, callbacks, null)
             }.isFailure) {

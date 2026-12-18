@@ -1,6 +1,6 @@
 # Third-party software | اجزای شخص ثالث
 
-The MIT license covers original ezcall code. Dependencies retain their upstream licenses and notices. مجوز MIT برای کد اصلی ایزی کال است. اجزای زیر تحت شرایط ناشران خود عرضه می‌شوند.
+The MIT license covers original VitoConnect code. Dependencies retain their upstream licenses and notices. مجوز MIT برای کد اصلی ویتوکانکت است. اجزای زیر تحت شرایط ناشران خود عرضه می‌شوند.
 
 | Component | Use | Upstream terms |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ The build declares its direct Android dependencies in the [Sender](android/app/b
 
 These sounds are distributed under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The app bundles mono PCM WAV versions with normalized peak levels and trimmed silence. Each name below maps to the original audio file.
 
-| Source | EasyCall tone and original filename |
+| Source | VitoConnect tone and original filename |
 | --- | --- |
 | [Interface Sounds by Kenney](https://opengameart.org/content/interface-sounds) | Bright Ping (`confirmation_001.ogg`), Digital Chime (`confirmation_002.ogg`), Echo Chime (`confirmation_004.ogg`), Glass Tap (`glass_004.ogg`), Pluck (`pluck_002.ogg`), Soft Pop (`bong_001.ogg`), Retro Blip (`select_004.ogg`) |
 | [UI Sound Effects by Robin Lamb](https://opengameart.org/content/ui-sound-effects-button-clicks-user-feedback-notifications) | Bell (`Ding.wav`), Low Bell (`ding_deep.wav`), Shimmer (`chimes.wav`) |

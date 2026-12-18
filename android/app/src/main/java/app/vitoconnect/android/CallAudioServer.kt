@@ -338,8 +338,8 @@ class CallAudioServer private constructor(private val token: ByteArray) {
         }
 
         fun begin() {
-            record?.let { input -> workers += thread(name = "xcall-downlink") { capture(input) } }
-            workers += thread(name = "xcall-uplink") { inject() }
+            record?.let { input -> workers += thread(name = "vitoconnect-downlink") { capture(input) } }
+            workers += thread(name = "vitoconnect-uplink") { inject() }
         }
 
         fun play(expected: Int, pcm: ByteArray, wifi: Boolean) {
@@ -512,7 +512,7 @@ class CallAudioServer private constructor(private val token: ByteArray) {
             threads.forEach { it.join((deadline - SystemClock.elapsedRealtime()).coerceAtLeast(1)) }
             // Releasing a stream that a blocked worker still reads or writes can crash in native code.
             if (threads.none(Thread::isAlive)) release()
-            else thread(name = "xcall-audio-release", isDaemon = true) {
+            else thread(name = "vitoconnect-audio-release", isDaemon = true) {
                 threads.forEach(Thread::join)
                 release()
             }
@@ -857,7 +857,7 @@ class CallAudioServer private constructor(private val token: ByteArray) {
         private fun startCheck() {
             val revision = readiness
             if (revision == 0 || checkedRevision == revision || monitor != null || !relaying()) return
-            val worker = thread(start = false, name = "xcall-uplink-check", isDaemon = true) {
+            val worker = thread(start = false, name = "vitoconnect-uplink-check", isDaemon = true) {
                 try {
                     when {
                         digital -> watchDigital(revision)
@@ -1643,7 +1643,7 @@ class CallAudioServer private constructor(private val token: ByteArray) {
     }.recoverCatching { AudioProcessContext.context.getSystemService(AudioManager::class.java) }.getOrNull()
 
     companion object {
-        const val TOKEN_ENV = "XCALL_AUDIO_TOKEN"
+        const val TOKEN_ENV = "VITOCONNECT_AUDIO_TOKEN"
         const val PROCESS_NAME = "vitoconnect_audio"
         private const val CALL_STREAM = AudioManager.STREAM_VOICE_CALL
         private const val AUDIO_READY_POLL_MS = 25L
@@ -1689,7 +1689,7 @@ class CallAudioServer private constructor(private val token: ByteArray) {
                     runCatching { socket.close() }
                     continue
                 }
-                thread(name = "xcall-audio-client") { server.serve(socket) }
+                thread(name = "vitoconnect-audio-client") { server.serve(socket) }
             }
         }
 

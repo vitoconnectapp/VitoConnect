@@ -32,24 +32,24 @@ internal class SimPicker(context: Context, private val calls: Boolean, private v
         visibility = if (routes == null && selected == null) View.GONE else View.VISIBLE
         val displayed = request ?: routes?.default(calls)
         val label = available.firstOrNull { it.id == displayed }?.label ?: context.getString(when {
-            request != null -> R.string.ez_sim_unavailable
-            !canUse -> R.string.ez_sim_choose
-            else -> R.string.ez_sim_system
+            request != null -> R.string.vitoconnect_sim_unavailable
+            !canUse -> R.string.vitoconnect_sim_choose
+            else -> R.string.vitoconnect_sim_system
         })
-        text = context.getString(R.string.ez_sim_current, label)
+        text = context.getString(R.string.vitoconnect_sim_current, label)
         isEnabled = ready && available.isNotEmpty() && (available.size > 1 || selected != null || available.single().id != displayed)
     }
 
     private fun open() {
         val routes: SimRoutes = ReceiverState.simRoutes ?: return
         val available = routes.available(calls)
-        val choices = listOf(context.getString(R.string.ez_sim_default)) + available.map { it.label }
+        val choices = listOf(context.getString(R.string.vitoconnect_sim_default)) + available.map { it.label }
         val checked = if (selected == null) 0 else available.indexOfFirst { it.id == selected }.let { if (it < 0) -1 else it + 1 }
-        ModalSheetBuilder(context).setTitle(R.string.ez_sim_choose)
+        ModalSheetBuilder(context).setTitle(R.string.vitoconnect_sim_choose)
             .setSingleChoiceItems(choices.toTypedArray(), checked) { dialog, which ->
                 selected = available.getOrNull(which - 1)?.id
                 dialog.dismiss()
                 changed()
-            }.setNegativeButton(R.string.ez_cancel, null).show()
+            }.setNegativeButton(R.string.vitoconnect_cancel, null).show()
     }
 }

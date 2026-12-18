@@ -81,9 +81,9 @@ export async function mint(env,challenge) {
 
 export function limitKey(headers) {
   const ip = headers.get('CF-Connecting-IP') || 'unknown'
-  const bucket = headers.get('X-EZ-Bucket')
-  if (ip === '2a06:98c0:3600::103' && headers.get('CF-Worker') === 'nian.trade' &&
-      /^[a-f0-9]{32}$/.test(bucket || '')) return 'nian:' + bucket
+  const bucket = headers.get('X-VC-Bucket')
+  if (ip === '2a06:98c0:3600::103' && headers.get('CF-Worker') === 'vitoconnect.app' &&
+      /^[a-f0-9]{32}$/.test(bucket || '')) return 'vitoconnect:' + bucket
   return ip
 }
 
@@ -99,13 +99,13 @@ export default {
       if (!env.ADMIN || env.ADMIN.length<40 || !same(req.headers.get('Authorization'),'Bearer '+env.ADMIN)) return fail(403)
     } else if (path === '/v1/link') {
       if (req.method!=='GET'|| req.headers.get('Upgrade')?.toLowerCase()!=='websocket' ||
-          !/^EZ [sr] [a-f0-9]{64}( [a-f0-9]{64})?$/.test(req.headers.get('Authorization')||'')) return fail(400)
+          !/^VC [sr] [a-f0-9]{64}( [a-f0-9]{64})?$/.test(req.headers.get('Authorization')||'')) return fail(400)
       const keys=req.headers.get('Authorization').split(' ').slice(2)
       if (new Set(keys).size !== keys.length) return fail(400)
-      if (!req.headers.has('X-EZ-Ticket')) return fail(401)
+      if (!req.headers.has('X-VC-Ticket')) return fail(401)
       if (!env.LIMITER || !(await env.LIMITER.limit({key:limitKey(req.headers)})).success)
         return fail(429)
-      if (!await verifyTicket(req.headers.get('X-EZ-Ticket'),req.headers.get('Authorization'))) return fail(401)
+      if (!await verifyTicket(req.headers.get('X-VC-Ticket'),req.headers.get('Authorization'))) return fail(401)
     } else return fail(404)
     return env.HUB.get(env.HUB.idFromName('vitoconnect-v1')).fetch(req)
   }
@@ -150,7 +150,7 @@ export class Hub {
       return json({...state,pending,accepting,active:accepting?active(this.pool,state,now).map(s=>s.name):[]})
     }
     const auth=req.headers.get('Authorization')
-    const proof=await verifyTicket(req.headers.get('X-EZ-Ticket'),auth)
+    const proof=await verifyTicket(req.headers.get('X-VC-Ticket'),auth)
     if (!proof) return fail(401)
     const [_,role,...keys]=auth.split(' ')
     const sql=this.ctx.storage.sql

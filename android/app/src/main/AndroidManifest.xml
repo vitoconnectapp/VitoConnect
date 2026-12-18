@@ -83,7 +83,7 @@
         <activity android:name="app.vitoconnect.android.SenderSupportActivity" android:exported="false" />
         <provider android:name="app.vitoconnect.android.UpdateFileProvider" android:authorities="${applicationId}.updates"
             android:exported="false" android:grantUriPermissions="true">
-            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/ez_update_paths" />
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/vitoconnect_update_paths" />
         </provider>
         <service android:name=".RelayService"
             android:exported="false"
